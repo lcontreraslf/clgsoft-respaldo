@@ -32,52 +32,73 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 
 ---
 
-## 3. Fases de Evolución
+## 3. Fase Actual — Implementación de Dominio
 
-### Fase 1: Integración de Datos Reales
+El objetivo principal de esta fase es validar la arquitectura existente con datos reales de negocio, migrando gradualmente desde mocks hacia una persistencia real y construyendo los primeros flujos productivos.
 
-- **Objetivo:** Sustituir gradualmente los mocks por queries Drizzle en los módulos existentes.
-- **Módulos Críticos:** `ecommerce-dashboard` y `analytics-dashboard`.
-- **Resultado:** Flujo completo `Page -> Service -> Repository -> DB`.
+### Migración de Módulos a DB
 
-### Fase 2: Expansión del Dominio de Negocio
+Migrar módulos existentes desde mocks a Postgres garantizando el patrón `Page -> Service -> Repository -> DB`.
 
-- **Entidades Proyectadas:** `clients`, `projects`, `tasks`, `documents`.
-- **Auditoría:** Implementación de `audit_logs` automáticos para mutaciones críticas.
+- [ ] `modules/ecommerce-dashboard`
+- [ ] `modules/analytics-dashboard`
+
+### Primera Entidad de Negocio Real: `clients`
+
+Implementar el módulo completo para la gestión de clientes como validación del sistema SaaS.
+
+- **Esquema:** Tabla `clients` con `id`, `organization_id`, `name`, `email`, `phone`, `notes` y timestamps.
+- **Componentes:** Contratos Zod, Repositorio, Servicio y UI CRUD básico.
+
+### Primer Flujo Completo de Producto
+
+Validación integral de todas las capas (`Auth -> Tenancy -> DB -> UI`):
+
+1. Login de usuario.
+2. Navegación al dashboard.
+3. Creación de un cliente nuevo.
+4. Listado y edición de clientes.
+
+### Auditoría en Operaciones Reales
+
+Validación del `activityLogger` registrando mutaciones reales:
+
+- Registro de creación, actualización y eliminación de clientes.
+
+---
+
+## 4. Fase Siguiente — Expansión de Dominio
+
+- **Nuevas Entidades:** `projects`, `tasks`, `documents`.
 - **Soft Deletes:** Implementación de borrado lógico por seguridad de datos.
-
-### Fase 3: Sistema de Roles y Permisos (RBAC)
-
-- **Extensión de Memberships:** Pasar de roles fijos a un sistema de `permissions`.
-- **Roles Base:** `owner`, `admin`, `member`, `viewer`.
-- **Middleware de Acceso:** Validación de permisos a nivel de Repository.
-
-### Fase 4: Background Jobs y Asincronía
-
-- **Tecnología:** Introducción de Redis + BullMQ.
-- **Casos de Uso:** Generación de reportes pesados, procesamiento de imágenes y envío masivo de notificaciones.
-
-### Fase 5: Estrategia de Monetización (SaaS Features)
-
-- **Feature Flags:** Control de acceso a módulos basado en el plan de la organización.
-- **Limites:** Cuotas de uso (ej. "Máximo 10 proyectos en plan Basic").
+- **RBAC Extendido:** Sistema de permisos detallado dentro de las membresías.
 
 ---
 
-## 4. Checklist de Producción (Back-to-Green)
+## 5. Fase Hardening / Pre-Producción
 
-- [ ] **Migraciones:** Pipelines de CI/CD para `db:migrate`.
-- [ ] **Backup:** Estrategia de snapshots diarios en PostgreSQL.
-- [ ] **Observabilidad:** Integración de `Pino` para logs estructurados.
-- [ ] **Seguridad:** Implementación de `Rate Limiting` en rutas de autenticación.
-- [ ] **Storage:** Migración a Cloudflare R2 o S3 para archivos estáticos de clientes.
+**Prioridad:** Estabilización y optimización técnica una vez validado el dominio de producto.
 
----
-
-## 5. Regla de Oro del Desarrollador
-
-> **"Pages nunca hablan con la Base de Datos. Los Repositories son la única puerta de entrada y salida de información. El contexto organizacional vive en el servidor, nunca se confía en el cliente."**
+- [ ] **Migraciones:** Pipelines de CI/CD para herramientas de migración (`db:migrate`).
+- [ ] **Backup:** Estrategia de snapshots automáticos diarios en PostgreSQL.
+- [ ] **Observabilidad:** Logs estructurados con sistemas de monitoreo.
+- [ ] **Rate Limiting:** Protección contra abuso en APIs y autenticación.
+- [ ] **Storage R2/S3:** Persistencia de archivos de clientes en la nube.
 
 ---
 
-_Última actualización: Marzo 2026_
+## 6. Fase de Producción y Escalamiento
+
+- **Feature Flags:** Control de accesos según el plan del tenant.
+- **Cuotas de Uso:** Límites de negocio por organización.
+- **Background Jobs:** BullMQ para procesamiento asíncrono pesado.
+
+---
+
+## 7. Regla de Oro del Desarrollador
+
+> **"La prioridad es usar la arquitectura validada para construir producto. Las optimizaciones y el hardening no deben preceder a la validación del dominio real."**
+
+---
+
+_Última actualización: Marzo 2026 - Enfoque: Product First_
