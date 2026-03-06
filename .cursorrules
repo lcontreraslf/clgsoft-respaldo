@@ -8,6 +8,7 @@
     "Fuerza el uso del contexto de organización; sin valores por defecto para IDs de tenant.",
     "Usa Zod para la validación de entrada/salida e inferencia de tipos.",
     "Todos los comentarios en el código deben estar en español.",
-    "MANTÉN LA RAÍZ LIMPIA: No guardes archivos .txt, .log o temporales en la raíz del proyecto. Usa la carpeta /tmp o elimínalos tras su uso."
+    "MANTÉN LA RAÍZ LIMPIA: No guardes archivos .txt, .log o temporales en la raíz del proyecto. Usa la carpeta /tmp o elimínalos tras su uso.",
+    "PROTOCOLO DE GIT: Cuando el usuario diga 'Actualiza Repo', inicia el proceso de commit detallado en español. Antes de realizar el push, pregunta obligatoriamente '¿Ejecuto Git Push?' y espera a que el usuario responda 'Ejecuta'."
   ]
 }
