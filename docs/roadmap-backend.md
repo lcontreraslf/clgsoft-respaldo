@@ -48,6 +48,7 @@ Migrar módulos existentes desde mocks a Postgres garantizando el patrón `Page 
 Implementar el módulo completo para la gestión de clientes como validación del sistema SaaS.
 
 - **Esquema:** Tabla `clients` con `id`, `organization_id`, `name`, `email`, `phone`, `notes` y timestamps.
+- **Documentación:** Ver [Especificación de Clientes](file:///c:/clg-soft/docs/data-model/saas-b2b-core.md#clients) y [Diagrama ER](file:///c:/clg-soft/docs/data-model/erd.mmd).
 - **Componentes:** Contratos Zod, Repositorio, Servicio y UI CRUD básico.
 
 ### Primer Flujo Completo de Producto

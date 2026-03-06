@@ -1,0 +1,170 @@
+erDiagram
+  ORGANIZATIONS ||--o{ ORGANIZATION_MEMBERSHIPS : has
+  USERS ||--o{ ORGANIZATION_MEMBERSHIPS : belongs_to
+
+  ORGANIZATIONS ||--|| ORGANIZATION_SETTINGS : has
+
+  ORGANIZATIONS ||--o{ AUDIT_LOGS : records
+  USERS ||--o{ AUDIT_LOGS : acts_as
+
+  ORGANIZATIONS ||--o{ CLIENTS : owns
+  ORGANIZATIONS ||--o{ PROJECTS : owns
+  ORGANIZATIONS ||--o{ TASKS : owns
+  ORGANIZATIONS ||--o{ PROJECT_MEMBERS : owns
+  ORGANIZATIONS ||--o{ TIME_ENTRIES : owns
+  ORGANIZATIONS ||--o{ DOCUMENTS : owns
+  ORGANIZATIONS ||--o{ EVENTS_OUTBOX : emits
+
+  CLIENTS ||--o{ PROJECTS : has
+
+  PROJECTS ||--o{ TASKS : contains
+  PROJECTS ||--o{ PROJECT_MEMBERS : assigns
+  USERS ||--o{ PROJECT_MEMBERS : participates
+
+  TASKS ||--o{ TIME_ENTRIES : logs
+  USERS ||--o{ TIME_ENTRIES : creates
+
+  CLIENTS ||--o{ DOCUMENTS : attaches
+  PROJECTS ||--o{ DOCUMENTS : attaches
+  USERS ||--o{ DOCUMENTS : uploads
+
+  ORGANIZATIONS {
+    uuid id PK
+    text name
+    text slug "UNIQUE"
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  USERS {
+    uuid id PK
+    text email "UNIQUE"
+    text name
+    text avatar_url
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  ORGANIZATION_MEMBERSHIPS {
+    uuid id PK
+    uuid organization_id FK
+    uuid user_id FK
+    text role
+    timestamptz created_at
+    "UNIQUE(user_id, organization_id)" unique_membership
+  }
+
+  ORGANIZATION_SETTINGS {
+    uuid id PK
+    uuid organization_id FK "UNIQUE"
+    jsonb branding
+    jsonb features
+    jsonb limits
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  AUDIT_LOGS {
+    uuid id PK
+    uuid organization_id FK
+    uuid actor_user_id FK
+    text action
+    text entity_type
+    text entity_id
+    jsonb metadata
+    text ip
+    text user_agent
+    text request_id
+    timestamptz created_at
+  }
+
+  CLIENTS {
+    uuid id PK
+    uuid organization_id FK
+    text name
+    text email
+    text phone
+    text notes
+    timestamptz created_at
+    timestamptz updated_at
+    timestamptz deleted_at
+  }
+
+  PROJECTS {
+    uuid id PK
+    uuid organization_id FK
+    uuid client_id FK
+    text name
+    text status
+    date start_date
+    date end_date
+    timestamptz created_at
+    timestamptz updated_at
+    timestamptz deleted_at
+  }
+
+  TASKS {
+    uuid id PK
+    uuid organization_id FK
+    uuid project_id FK
+    text title
+    text description
+    text status
+    text priority
+    date due_date
+    timestamptz created_at
+    timestamptz updated_at
+    timestamptz deleted_at
+  }
+
+  PROJECT_MEMBERS {
+    uuid id PK
+    uuid organization_id FK
+    uuid project_id FK
+    uuid user_id FK
+    text role
+    timestamptz created_at
+    "UNIQUE(project_id, user_id)" unique_project_member
+  }
+
+  TIME_ENTRIES {
+    uuid id PK
+    uuid organization_id FK
+    uuid user_id FK
+    uuid project_id FK
+    uuid task_id FK
+    timestamptz started_at
+    timestamptz ended_at
+    int duration_minutes
+    text notes
+    timestamptz created_at
+    timestamptz updated_at
+    timestamptz deleted_at
+  }
+
+  DOCUMENTS {
+    uuid id PK
+    uuid organization_id FK
+    uuid client_id FK
+    uuid project_id FK
+    uuid uploaded_by_user_id FK
+    text filename
+    text mime_type
+    bigint size_bytes
+    text storage_provider
+    text storage_key
+    timestamptz created_at
+    timestamptz deleted_at
+  }
+
+  EVENTS_OUTBOX {
+    uuid id PK
+    uuid organization_id FK
+    text event_type
+    jsonb payload
+    text status
+    int attempts
+    timestamptz next_retry_at
+    timestamptz created_at
+    timestamptz updated_at
+  }

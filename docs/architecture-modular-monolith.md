@@ -60,6 +60,16 @@ Componentes de UI reutilizables (botones, entradas, tarjetas) que no están vinc
 
 ---
 
+## 3. Modelo de Datos (Data Model)
+
+La definición detallada de las entidades y relaciones se encuentra en la sección dedicada:
+
+- [Especificación Core SaaS B2B](file:///c:/clg-soft/docs/data-model/saas-b2b-core.md)
+- [Diagrama Entidad-Relación (Mermaid)](file:///c:/clg-soft/docs/data-model/erd.mmd)
+- [Notas de Migración](file:///c:/clg-soft/docs/data-model/migrations-notes.md)
+
+---
+
 ## 3. Patrones de Comunicación
 
 ```text
