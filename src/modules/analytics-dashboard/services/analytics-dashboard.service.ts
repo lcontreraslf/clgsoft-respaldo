@@ -2,6 +2,6 @@ import { analyticsDashboardRepository } from '../repositories/analytics-dashboar
 import type { AnalyticsDashboardData } from '../contracts/analytics-dashboard.contract'
 
 export const getAnalyticsDashboardData =
-    async (): Promise<AnalyticsDashboardData> => {
-        return analyticsDashboardRepository.getDashboardData()
+    async (organizationId: string): Promise<AnalyticsDashboardData> => {
+        return analyticsDashboardRepository.getDashboardData(organizationId)
     }

@@ -10,12 +10,7 @@ import { EcommerceDashboardDataSchema } from '../contracts/ecommerce-dashboard.c
  * En un escenario real, esto realizaría JOINs/consultas SQL reales.
  */
 export class DbEcommerceDashboardRepository implements EcommerceDashboardRepository {
-    async getDashboardData(organizationId?: string): Promise<EcommerceDashboardData> {
-        // Forzar organizationId a nivel de DB
-        if (!organizationId) {
-            throw new Error('se requiere organizationId para consultas a la DB')
-        }
-
+    async getDashboardData(organizationId: string): Promise<EcommerceDashboardData> {
         console.log(`[DB Repository] Obteniendo datos para la org: ${organizationId}`)
 
         // TODO: Implementar consultas SQL reales usando 'db'

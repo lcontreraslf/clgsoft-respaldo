@@ -4,8 +4,11 @@ import AdsPerformance from './_components/AdsPerformance'
 import LeadPerformance from './_components/LeadPerformance'
 import getMarketingDashboard from '@/server/actions/getMarketingDashboard'
 
+import { requireOrganizationContext } from '@/server/tenancy'
+
 export default async function Page() {
-    const data = await getMarketingDashboard()
+    const { organization } = await requireOrganizationContext()
+    const data = await getMarketingDashboard(organization.id)
 
     return (
         <div className="flex flex-col gap-4">

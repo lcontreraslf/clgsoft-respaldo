@@ -6,8 +6,11 @@ import TopProduct from './_components/TopProduct'
 import RevenueByChannel from './_components/RevenueByChannel'
 import getEcommerceDashboard from '@/server/actions/getEcommerceDashboard'
 
+import { requireOrganizationContext } from '@/server/tenancy'
+
 export default async function Page() {
-    const data = await getEcommerceDashboard()
+    const { organization } = await requireOrganizationContext()
+    const data = await getEcommerceDashboard(organization.id)
     return (
         <div>
             <div className="flex flex-col gap-4 max-w-full overflow-x-hidden">

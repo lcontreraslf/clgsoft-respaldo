@@ -1,8 +1,7 @@
-import { eCommerceData } from '@/mock/data/dashboardData'
+import { getEcommerceDashboardData } from '@/modules/ecommerce-dashboard/services/ecommerce-dashboard.service'
 
-async function getEcommerceDashboard() {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return eCommerceData as any
+async function getEcommerceDashboard(organizationId: string) {
+    return await getEcommerceDashboardData(organizationId)
 }
 
 export default getEcommerceDashboard

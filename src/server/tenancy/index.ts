@@ -57,15 +57,7 @@ export const getCurrentOrganizationContext = async (): Promise<OrganizationConte
     })
 
     if (!membership || !membership.organization) {
-        // Fallback o Mock para la fase inicial de migración
-        return {
-            organization: {
-                id: 'mock-org-id', // Placeholder
-                name: 'Mock Org',
-                slug: 'mock-org'
-            },
-            role: 'owner'
-        }
+        return null
     }
 
     return {

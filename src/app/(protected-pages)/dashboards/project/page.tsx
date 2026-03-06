@@ -6,8 +6,11 @@ import ProjectOverview from './_components/ProjectOverview'
 import RecentActivity from './_components/RecentActivity'
 import getProjectDashboard from '@/server/actions/getProjectDashboard'
 
+import { requireOrganizationContext } from '@/server/tenancy'
+
 export default async function Page() {
-    const data = await getProjectDashboard()
+    const { organization } = await requireOrganizationContext()
+    const data = await getProjectDashboard(organization.id)
 
     return (
         <div className="flex flex-col gap-4">

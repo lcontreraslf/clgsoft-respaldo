@@ -6,14 +6,14 @@ import { EcommerceDashboardDataSchema, type EcommerceDashboardData } from '../co
  * Esta capa abstrae la fuente de datos (actualmente mocks, más adelante DB).
  */
 export interface EcommerceDashboardRepository {
-    getDashboardData(organizationId?: string): Promise<EcommerceDashboardData>
+    getDashboardData(organizationId: string): Promise<EcommerceDashboardData>
 }
 
 /**
  * Implementación de Mock (Simulacro) del repositorio del Tablero de Comercio Electrónico.
  */
 export class MockEcommerceDashboardRepository implements EcommerceDashboardRepository {
-    async getDashboardData(organizationId?: string): Promise<EcommerceDashboardData> {
+    async getDashboardData(organizationId: string): Promise<EcommerceDashboardData> {
         // En un escenario real, organizationId filtraría la consulta
         return EcommerceDashboardDataSchema.parse(eCommerceData)
     }

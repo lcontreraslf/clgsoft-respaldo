@@ -8,7 +8,7 @@ import { DbEcommerceDashboardRepository } from './db-ecommerce-dashboard.reposit
  */
 export const getEcommerceDashboardRepository = (): EcommerceDashboardRepository => {
     // Lógica para seleccionar el repositorio basado en entorno o bandera
-    const useDb = process.env.NEXT_PUBLIC_USE_DB === 'true'
+    const useDb = process.env.USE_DB === 'true'
     
     if (useDb) {
         return new DbEcommerceDashboardRepository()

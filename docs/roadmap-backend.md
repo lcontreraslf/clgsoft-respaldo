@@ -15,11 +15,10 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 - **ORM:** Drizzle ORM con Postgres.js.
 - **Infraestructura:** Docker + Kamal (Ready for Deployment).
 
-**Arquitectura Implementada:**
-
-- **Multi-tenancy:** Aislamiento de datos mediante `organization_id` en el esquema.
-- **Contexto Server-Side:** Resolución automática de Tenant y Usuario mediante `getCurrentOrganizationContext`.
-- **Patrón Repository:** Capa de acceso a datos blindada para evitar fugas de lógica de persistencia.
+- **Multi-tenancy:** Aislamiento de datos mediante `organization_id` estricto (no opcional).
+- **Contexto Server-Side:** Resolución automática y obligatoria de Tenant y Usuario.
+- **Hardening v1:** Eliminación de fallbacks de seguridad (`mock-org-id`) y migración a variables de servidor (`USE_DB`).
+- **Patrón Repository:** Capa de acceso a datos blindada y tipada para multi-tenancy.
 
 ---
 
@@ -102,4 +101,4 @@ Validación del `activityLogger` registrando mutaciones reales:
 
 ---
 
-_Última actualización: Marzo 2026 - Enfoque: Product First_
+_Última actualización: Marzo 2026 - Enfoque: Hardening v1 Completo & Product First_
