@@ -91,3 +91,10 @@
 - [x] Hacer que RSC llame directamente a los **Services** de lectura.
 - [x] Mejorar factory de repositorios: lanzar error en prod si falta `USE_DB`.
 - [x] Validar flujos de lectura y estado de compilación.
+
+## Fase 15 — Blindaje Definitivo (Status & Application-Level RLS) [x]
+
+- [x] Añadir enum `organization_status` y columna `status` a tabla `organizations`.
+- [x] Modificar la resolución de sesión (`findFirst`) para exigir `status === 'active'`.
+- [x] Escribir script heurístico / estático (`scripts/tenant-audit.ts`) para escanear `src/modules/*` buscando omisiones de `organizationId`.
+- [x] Integrar `tenant-audit.ts` como paso `prebuild` en `package.json` para bloquear despliegues inseguros.
