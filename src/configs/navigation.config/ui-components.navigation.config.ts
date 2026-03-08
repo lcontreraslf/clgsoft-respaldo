@@ -4,7 +4,7 @@ import {
     NAV_ITEM_TYPE_COLLAPSE,
     NAV_ITEM_TYPE_ITEM,
 } from '@/constants/navigation.constant'
-import { ADMIN, USER } from '@/constants/roles.constant'
+import { OWNER, ADMIN, MEMBER, VIEWER } from '@/constants/roles.constant'
 import type { NavigationTree } from '@/@types/navigation'
 
 const uiComponentNavigationConfig: NavigationTree[] = [
@@ -15,7 +15,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
         translateKey: 'nav.uiComponents',
         icon: 'uiComponents',
         type: NAV_ITEM_TYPE_TITLE,
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             horizontalMenu: {
                 layout: 'tabs',
@@ -30,7 +30,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.uiComponentsCommon.common',
                 icon: 'common',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey: 'nav.uiComponentsCommon.commonDesc',
@@ -45,7 +45,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsCommon.button',
                         icon: 'uiCommonButton',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -62,7 +62,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsCommon.grid',
                         icon: 'uiCommonGrid',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey: 'nav.uiComponentsCommon.gridDesc',
@@ -78,7 +78,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsCommon.typography',
                         icon: 'uiCommonTypography',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -95,7 +95,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsCommon.icons',
                         icon: 'uiCommonIcons',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -114,7 +114,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.uiComponentsFeedback.feedback',
                 icon: 'feedback',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey: 'nav.uiComponentsFeedback.feedbackDesc',
@@ -129,7 +129,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsFeedback.alert',
                         icon: 'uiFeedbackAlert',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -146,7 +146,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsFeedback.dialog',
                         icon: 'uiFeedbackDialog',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -163,7 +163,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsFeedback.drawer',
                         icon: 'uiFeedbackDrawer',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -180,7 +180,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsFeedback.progress',
                         icon: 'uiFeedbackProgress',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -197,7 +197,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsFeedback.skeleton',
                         icon: 'uiFeedbackSkeleton',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -214,7 +214,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsFeedback.spinner',
                         icon: 'uiFeedbackSpinner',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -231,7 +231,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsFeedback.toast',
                         icon: 'uiFeedbackToast',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -250,7 +250,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.uiComponentsDataDisplay.dataDisplay',
                 icon: 'dataDisplay',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey:
@@ -266,7 +266,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsDataDisplay.avatar',
                         icon: 'uiDataDisplayAvatar',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -283,7 +283,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsDataDisplay.badge',
                         icon: 'uiDataDisplayBadge',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -300,7 +300,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsDataDisplay.calendar',
                         icon: 'uiDataDisplayCalendar',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -317,7 +317,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsDataDisplay.cards',
                         icon: 'uiDataDisplayCard',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -334,7 +334,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsDataDisplay.carousel',
                         icon: 'uiDataDisplayCarousel',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -351,7 +351,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsDataDisplay.table',
                         icon: 'uiDataDisplayTable',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -368,7 +368,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsDataDisplay.tag',
                         icon: 'uiDataDisplayTag',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -385,7 +385,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsDataDisplay.timeline',
                         icon: 'uiDataDisplayTimeline',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -402,7 +402,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsDataDisplay.tooltip',
                         icon: 'uiDataDisplayTooltip',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -421,7 +421,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.uiComponentsForms.forms',
                 icon: 'forms',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey: 'nav.uiComponentsForms.formsDesc',
@@ -436,7 +436,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.checkbox',
                         icon: 'uiFormsCheckbox',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -453,7 +453,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.datePicker',
                         icon: 'uiFormsDatepicker',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -470,7 +470,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.formControl',
                         icon: 'uiFormsFormControl',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -487,7 +487,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.input',
                         icon: 'uiFormsInput',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey: 'nav.uiComponentsForms.inputDesc',
@@ -503,7 +503,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.inputGroup',
                         icon: 'uiFormsInputGroup',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -520,7 +520,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.radio',
                         icon: 'uiFormsRadio',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey: 'nav.uiComponentsForms.radioDesc',
@@ -536,7 +536,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.segment',
                         icon: 'uiFormsSegment',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -553,7 +553,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.select',
                         icon: 'uiFormsSelect',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -570,7 +570,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.slider',
                         icon: 'uiFormsSlider',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -587,7 +587,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.switcher',
                         icon: 'uiFormsSwitcher',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -604,7 +604,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.timeInput',
                         icon: 'uiFormsTimePicker',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -621,7 +621,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsForms.upload',
                         icon: 'uiFormsUpload',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -640,7 +640,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.uiComponentsNavigation.navigation',
                 icon: 'navigation',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey:
@@ -656,7 +656,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsNavigation.dropdown',
                         icon: 'uiNavigationDropdown',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -673,7 +673,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsNavigation.menu',
                         icon: 'uiNavigationMenu',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -690,7 +690,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsNavigation.pagination',
                         icon: 'uiNavigationPagination',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -707,7 +707,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsNavigation.steps',
                         icon: 'uiNavigationSteps',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -724,7 +724,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsNavigation.tabs',
                         icon: 'uiNavigationTabs',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -743,7 +743,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.uiComponentsGraph.graph',
                 icon: 'graph',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey: 'nav.uiComponentsGraph.graphDesc',
@@ -758,7 +758,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsGraph.charts',
                         icon: 'uiGraphChart',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey:
@@ -775,7 +775,7 @@ const uiComponentNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.uiComponentsGraph.maps',
                         icon: 'uiGraphMaps',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         meta: {
                             description: {
                                 translateKey: 'nav.uiComponentsGraph.mapsDesc',

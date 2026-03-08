@@ -28,12 +28,38 @@ export async function GET(request: NextRequest) {
     }
 }
 
-export async function DELETE(request: NextRequest) {
-    const { articleIds } = await request.json()
+import { z } from 'zod'
+import { getAuthSession } from '@/server/auth'
 
-    const data = articleList.getList()
+const deleteSchema = z.object({
+    articleIds: z.array(z.string()).min(1),
+})
+
+export async function DELETE(request: NextRequest) {
+    const session = await getAuthSession()
+    
+    // Auth Check
+    if (!session || !session.user) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    // Role Check (solo ADMIN puede borrar, y asumiendo roles globales o tenancy roles, limitamos a admin/roles permitidos)
+    const isAdmin = session.user.authority?.includes('admin') || session.user.authority?.includes('owner')
+    if (!isAdmin) {
+        return NextResponse.json({ error: 'Forbidden. Requiere permisos de admin' }, { status: 403 })
+    }
 
     try {
+        const body = await request.json()
+        const validation = deleteSchema.safeParse(body)
+        
+        if (!validation.success) {
+            return NextResponse.json({ error: 'Invalid payload' }, { status: 400 })
+        }
+
+        const { articleIds } = validation.data
+        const data = articleList.getList()
+
         const filteredData = data.filter(
             (item) => !articleIds.includes(item.id),
         )
@@ -43,6 +69,6 @@ export async function DELETE(request: NextRequest) {
         return NextResponse.json({})
     } catch (error) {
         console.log(error)
-        return NextResponse.json({ error: error }, { status: 500 })
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
     }
 }

@@ -1,10 +1,10 @@
-import { ADMIN, USER } from '@/constants/roles.constant'
+import { OWNER, ADMIN, MEMBER, VIEWER } from '@/constants/roles.constant'
 import type { Routes } from '@/@types/routes'
 
 const authDemoRoute: Routes = {
     '/auth/sign-in-simple': {
         key: 'authentication.signInSimple',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -13,7 +13,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/sign-in-side': {
         key: 'authentication.signInSide',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -22,7 +22,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/sign-in-split': {
         key: 'authentication.signInSplit',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -31,7 +31,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/sign-up-simple': {
         key: 'authentication.signUpSimple',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -40,7 +40,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/sign-up-side': {
         key: 'authentication.signUpSide',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -49,7 +49,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/sign-up-split': {
         key: 'authentication.signUpSplit',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -58,7 +58,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/reset-password-simple': {
         key: 'authentication.resetPasswordSimple',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -67,7 +67,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/reset-password-side': {
         key: 'authentication.resetPasswordSide',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -76,7 +76,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/reset-password-split': {
         key: 'authentication.resetPasswordSplit',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -85,7 +85,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/forgot-password-simple': {
         key: 'authentication.forgotPasswordSimple',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -94,7 +94,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/forgot-password-side': {
         key: 'authentication.forgotPasswordSide',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -103,7 +103,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/forgot-password-split': {
         key: 'authentication.forgotPasswordSplit',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -112,7 +112,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/otp-verification-simple': {
         key: 'authentication.otpVerificationSimple',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -121,7 +121,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/otp-verification-side': {
         key: 'authentication.otpVerificationSide',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',
@@ -130,7 +130,7 @@ const authDemoRoute: Routes = {
     },
     '/auth/otp-verification-split': {
         key: 'authentication.otpVerificationSplit',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             layout: 'blank',
             pageContainerType: 'gutterless',

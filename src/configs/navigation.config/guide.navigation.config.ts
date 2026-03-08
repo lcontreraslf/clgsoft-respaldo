@@ -3,7 +3,7 @@ import {
     NAV_ITEM_TYPE_TITLE,
     NAV_ITEM_TYPE_ITEM,
 } from '@/constants/navigation.constant'
-import { ADMIN, USER } from '@/constants/roles.constant'
+import { OWNER, ADMIN, MEMBER, VIEWER } from '@/constants/roles.constant'
 import type { NavigationTree } from '@/@types/navigation'
 
 const guideNavigationConfig: NavigationTree[] = [
@@ -14,7 +14,7 @@ const guideNavigationConfig: NavigationTree[] = [
         translateKey: 'nav.guide.guide',
         icon: 'guide',
         type: NAV_ITEM_TYPE_TITLE,
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         subMenu: [
             {
                 key: 'guide.documentation',
@@ -23,7 +23,7 @@ const guideNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.guide.documentation',
                 icon: 'documentation',
                 type: NAV_ITEM_TYPE_ITEM,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey: 'nav.guide.documentationDesc',
@@ -39,7 +39,7 @@ const guideNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.guide.sharedComponentDoc',
                 icon: 'sharedComponentDoc',
                 type: NAV_ITEM_TYPE_ITEM,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey: 'nav.guide.sharedComponentDocDesc',
@@ -55,7 +55,7 @@ const guideNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.guide.utilsDoc',
                 icon: 'utilsDoc',
                 type: NAV_ITEM_TYPE_ITEM,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey: 'nav.guide.utilsDocDesc',
@@ -71,7 +71,7 @@ const guideNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.guide.changeLog',
                 icon: 'changeLog',
                 type: NAV_ITEM_TYPE_ITEM,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey: 'nav.guide.changeLogDesc',

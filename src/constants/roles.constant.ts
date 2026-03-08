@@ -1,2 +1,4 @@
+export const OWNER = 'owner'
 export const ADMIN = 'admin'
-export const USER = 'user'
+export const MEMBER = 'member'
+export const VIEWER = 'viewer'

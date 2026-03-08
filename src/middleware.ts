@@ -4,7 +4,7 @@ import authConfig from '@/configs/auth.config'
 import {
     authRoutes as _authRoutes,
     publicRoutes as _publicRoutes,
-    // protectedRoutes
+    protectedRoutes
 } from '@/configs/routes.config'
 import { REDIRECT_URL_KEY } from '@/constants/app.constant'
 import appConfig from '@/configs/app.config'
@@ -52,17 +52,17 @@ export default auth((req) => {
         )
     }
 
-    /** Uncomment this and `import { protectedRoutes } from '@/configs/routes.config'` if you want to enable role based access */
-    // if (isSignedIn && nextUrl.pathname !== '/access-denied' && !nextUrl.pathname.startsWith(appConfig.apiPrefix)) {
-    //     const routeMeta = protectedRoutes[nextUrl.pathname]
-    //     const existingRoute = routeMeta
-    //     const includedRole = routeMeta?.authority.some((role) => req.auth?.user?.authority.includes(role))
-    //     if (existingRoute && !includedRole) {
-    //         return Response.redirect(
-    //             new URL('/access-denied', nextUrl),
-    //         )
-    //     }
-    // }
+    /** Validar Acceso Basado en Roles (RBAC) y Organización (Pendiente inyectar JWT Claim de tenant en Fase 4) */
+    if (isSignedIn && nextUrl.pathname !== '/access-denied' && !nextUrl.pathname.startsWith(appConfig.apiPrefix)) {
+        const routeMeta = protectedRoutes[nextUrl.pathname]
+        const existingRoute = routeMeta
+        const includedRole = routeMeta?.authority.some((role) => req.auth?.user?.authority?.includes(role))
+        if (existingRoute && !includedRole) {
+            return Response.redirect(
+                new URL('/access-denied', nextUrl),
+            )
+        }
+    }
 })
 
 export const config = {

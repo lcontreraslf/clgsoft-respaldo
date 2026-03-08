@@ -9,7 +9,7 @@ const result = envSchema.safeParse(process.env)
 if (!result.success) {
     console.error('❌ Variables de entorno inválidas:', result.error.format())
     // En producción deberíamos lanzar error, en desarrollo podríamos solo advertir
-    if (process.env.NODE_ONLY === 'production') {
+    if (process.env.NODE_ENV === 'production') {
         throw new Error('Variables de entorno inválidas')
     }
 }

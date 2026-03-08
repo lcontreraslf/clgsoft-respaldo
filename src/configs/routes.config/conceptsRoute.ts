@@ -1,18 +1,18 @@
 import { lazy } from 'react'
-import { ADMIN, USER } from '@/constants/roles.constant'
+import { OWNER, ADMIN, MEMBER, VIEWER } from '@/constants/roles.constant'
 import type { Routes } from '@/@types/routes'
 
 const conceptsRoute: Routes = {
     '/concepts/ai/chat': {
         key: 'concepts.ai.chat',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
         },
     },
     '/concepts/ai/image': {
         key: 'concepts.ai.image',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
             pageBackgroundType: 'plain',
@@ -20,14 +20,14 @@ const conceptsRoute: Routes = {
     },
     '/concepts/projects/scrum-board': {
         key: 'concepts.projects.scrumBoard',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
         },
     },
     '/concepts/projects/project-list': {
         key: 'concepts.projects.projectList',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
             pageBackgroundType: 'plain',
@@ -35,14 +35,14 @@ const conceptsRoute: Routes = {
     },
     '/concepts/projects/tasks': {
         key: 'concepts.projects.projectTasks',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
         },
     },
     '/concepts/projects/project-details/[slug]': {
         key: 'concepts.projects.projectDetails',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
             pageBackgroundType: 'plain',
@@ -51,7 +51,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/projects/tasks/[slug]': {
         key: 'concepts.projects.projectIssue',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
         },
@@ -59,11 +59,11 @@ const conceptsRoute: Routes = {
     },
     '/concepts/customers/customer-list': {
         key: 'concepts.customers.customerList',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
     },
     '/concepts/customers/customer-edit/[slug]': {
         key: 'concepts.customers.customerEdit',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             header: {
                 title: 'Edit customer',
@@ -77,7 +77,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/customers/customer-create': {
         key: 'concepts.customers.customerCreate',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             header: {
                 title: 'Create customer',
@@ -90,7 +90,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/customers/customer-details/[slug]': {
         key: 'concepts.customers.customerDetails',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
         },
@@ -98,11 +98,11 @@ const conceptsRoute: Routes = {
     },
     '/concepts/products/product-list': {
         key: 'concepts.products.productList',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
     },
     '/concepts/products/product-edit/[slug]': {
         key: 'concepts.products.productEdit',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             header: {
                 title: 'Edit product',
@@ -116,7 +116,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/products/product-create': {
         key: 'concepts.products.productCreate',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             header: {
                 title: 'Create product',
@@ -129,14 +129,14 @@ const conceptsRoute: Routes = {
     },
     '/concepts/orders/order-list': {
         key: 'concepts.orders.orderList',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
         },
     },
     '/concepts/orders/order-create': {
         key: 'concepts.orders.orderCreate',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             header: {
                 title: 'Create order',
@@ -149,7 +149,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/orders/order-edit/[slug]': {
         key: 'concepts.orders.orderEdit',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             header: {
                 title: 'Edit order',
@@ -162,7 +162,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/orders/order-details/[slug]': {
         key: 'concepts.orders.orderDetails',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             header: {
                 contained: true,
@@ -185,7 +185,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/account/settings': {
         key: 'concepts.account.settings',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             header: {
                 title: 'Settings',
@@ -195,21 +195,21 @@ const conceptsRoute: Routes = {
     },
     '/concepts/account/activity-log': {
         key: 'concepts.account.activityLog',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
         },
     },
     '/concepts/account/pricing': {
         key: 'concepts.account.pricing',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
         },
     },
     '/concepts/account/roles-permissions': {
         key: 'concepts.account.rolesPermissions',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
             pageBackgroundType: 'plain',
@@ -217,7 +217,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/help-center/support-hub': {
         key: 'concepts.helpCenter.supportHub',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'gutterless',
             pageBackgroundType: 'plain',
@@ -225,7 +225,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/help-center/article/[slug]': {
         key: 'concepts.helpCenter.article',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         dynamicRoute: true,
         meta: {
             pageContainerType: 'contained',
@@ -234,7 +234,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/help-center/edit-article/[slug]': {
         key: 'concepts.helpCenter.editArticle',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         dynamicRoute: true,
         meta: {
             pageBackgroundType: 'plain',
@@ -243,7 +243,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/help-center/manage-article': {
         key: 'concepts.helpCenter.manageArticle',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageBackgroundType: 'plain',
             footer: false,
@@ -251,7 +251,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/file-manager': {
         key: 'concepts.fileManager',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
             pageBackgroundType: 'plain',
@@ -259,7 +259,7 @@ const conceptsRoute: Routes = {
     },
     '/concepts/calendar': {
         key: 'concepts.calendar',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
             pageBackgroundType: 'plain',
@@ -267,14 +267,14 @@ const conceptsRoute: Routes = {
     },
     '/concepts/mail': {
         key: 'concepts.mail',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
         },
     },
     '/concepts/chat': {
         key: 'concepts.chat',
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',
         },

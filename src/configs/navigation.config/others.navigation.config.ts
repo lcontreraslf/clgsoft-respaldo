@@ -2,7 +2,7 @@ import {
     NAV_ITEM_TYPE_TITLE,
     NAV_ITEM_TYPE_ITEM,
 } from '@/constants/navigation.constant'
-import { ADMIN, USER } from '@/constants/roles.constant'
+import { OWNER, ADMIN, MEMBER, VIEWER } from '@/constants/roles.constant'
 import type { NavigationTree } from '@/@types/navigation'
 
 const othersNavigationConfig: NavigationTree[] = [
@@ -13,7 +13,7 @@ const othersNavigationConfig: NavigationTree[] = [
         translateKey: 'nav.others.others',
         icon: 'others',
         type: NAV_ITEM_TYPE_TITLE,
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         subMenu: [
             {
                 key: 'others.accessDenied',
@@ -22,7 +22,7 @@ const othersNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.others.accessDenied',
                 icon: 'accessDenied',
                 type: NAV_ITEM_TYPE_ITEM,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey: 'nav.others.accessDeniedDesc',
@@ -38,7 +38,7 @@ const othersNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.others.landing',
                 icon: 'landing',
                 type: NAV_ITEM_TYPE_ITEM,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 meta: {
                     description: {
                         translateKey: 'nav.others.landingDesc',

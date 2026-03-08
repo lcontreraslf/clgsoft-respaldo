@@ -4,7 +4,7 @@ import {
     NAV_ITEM_TYPE_COLLAPSE,
     NAV_ITEM_TYPE_ITEM,
 } from '@/constants/navigation.constant'
-import { ADMIN, USER } from '@/constants/roles.constant'
+import { OWNER, ADMIN, MEMBER, VIEWER } from '@/constants/roles.constant'
 import type { NavigationTree } from '@/@types/navigation'
 
 const authNavigationConfig: NavigationTree[] = [
@@ -15,7 +15,7 @@ const authNavigationConfig: NavigationTree[] = [
         translateKey: 'nav.authentication.authentication',
         icon: 'authentication',
         type: NAV_ITEM_TYPE_TITLE,
-        authority: [ADMIN, USER],
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             horizontalMenu: {
                 layout: 'default',
@@ -29,7 +29,7 @@ const authNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.authentication.signIn',
                 icon: 'signIn',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 subMenu: [
                     {
                         key: 'authentication.signInSimple',
@@ -38,7 +38,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.signInSimple',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                     {
@@ -48,7 +48,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.signInSide',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                     {
@@ -58,7 +58,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.signInSplit',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                 ],
@@ -70,7 +70,7 @@ const authNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.authentication.signUp',
                 icon: 'signUp',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 subMenu: [
                     {
                         key: 'authentication.signUpSimple',
@@ -79,7 +79,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.signUpSimple',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                     {
@@ -89,7 +89,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.signUpSide',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                     {
@@ -99,7 +99,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.signUpSplit',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                 ],
@@ -111,7 +111,7 @@ const authNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.authentication.forgotPassword',
                 icon: 'forgotPassword',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 subMenu: [
                     {
                         key: 'authentication.forgotPasswordSimple',
@@ -120,7 +120,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.forgotPasswordSimple',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                     {
@@ -130,7 +130,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.forgotPasswordSide',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                     {
@@ -140,7 +140,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.forgotPasswordSplit',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                 ],
@@ -152,7 +152,7 @@ const authNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.authentication.resetPassword',
                 icon: 'resetPassword',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 subMenu: [
                     {
                         key: 'authentication.resetPasswordSimple',
@@ -161,7 +161,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.resetPasswordSimple',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                     {
@@ -171,7 +171,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.resetPasswordSide',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                     {
@@ -181,7 +181,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.resetPasswordSplit',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                 ],
@@ -193,7 +193,7 @@ const authNavigationConfig: NavigationTree[] = [
                 translateKey: 'nav.authentication.otpVerification',
                 icon: 'otpVerification',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, USER],
+                authority: [OWNER, ADMIN, MEMBER, VIEWER],
                 subMenu: [
                     {
                         key: 'authentication.otpVerificationSimple',
@@ -203,7 +203,7 @@ const authNavigationConfig: NavigationTree[] = [
                             'nav.authentication.otpVerificationSimple',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                     {
@@ -213,7 +213,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.otpVerificationSide',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                     {
@@ -223,7 +223,7 @@ const authNavigationConfig: NavigationTree[] = [
                         translateKey: 'nav.authentication.otpVerificationSplit',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, USER],
+                        authority: [OWNER, ADMIN, MEMBER, VIEWER],
                         subMenu: [],
                     },
                 ],
