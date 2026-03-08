@@ -1,7 +1,7 @@
 import { getAuthSession } from '../auth'
 import { db } from '../db/client'
 import { organizationMemberships, organizations } from '../db/schema'
-import { eq, and } from 'drizzle-orm'
+import { eq, and, asc } from 'drizzle-orm'
 
 /**
  * Tipos Principales de Multi-tenant
@@ -49,24 +49,35 @@ export const getCurrentOrganizationContext = async (): Promise<OrganizationConte
 
     // Intenta encontrar la membresía del usuario
     // En un SaaS real, podríamos usar un encabezado 'x-organization-id' o una propiedad de sesión
-    const membership = await db.query.organizationMemberships.findFirst({
-        where: eq(organizationMemberships.userId, user.id),
-        with: {
-            organization: true
-        }
-    })
+    const results = await db
+        .select({
+            membership: organizationMemberships,
+            organization: organizations,
+        })
+        .from(organizationMemberships)
+        .innerJoin(organizations, eq(organizationMemberships.organizationId, organizations.id))
+        .where(
+            and(
+                eq(organizationMemberships.userId, user.id),
+                eq(organizations.status, 'active')
+            )
+        )
+        .orderBy(asc(organizationMemberships.createdAt))
+        .limit(1)
 
-    if (!membership || !membership.organization) {
+    const result = results[0]
+
+    if (!result) {
         return null
     }
 
     return {
         organization: {
-            id: membership.organization.id,
-            name: membership.organization.name,
-            slug: membership.organization.slug,
+            id: result.organization.id,
+            name: result.organization.name,
+            slug: result.organization.slug,
         },
-        role: membership.role as OrganizationRole,
+        role: result.membership.role as OrganizationRole,
     }
 }
 

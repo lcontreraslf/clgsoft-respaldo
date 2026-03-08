@@ -4,13 +4,13 @@ import RecentOrder from './_components/RecentOrder'
 import SalesTarget from './_components/SalesTarget'
 import TopProduct from './_components/TopProduct'
 import RevenueByChannel from './_components/RevenueByChannel'
-import getEcommerceDashboard from '@/server/actions/getEcommerceDashboard'
+import { getEcommerceDashboardData } from '@/modules/ecommerce-dashboard/services/ecommerce-dashboard.service'
 
 import { requireOrganizationContext } from '@/server/tenancy'
 
 export default async function Page() {
     const { organization } = await requireOrganizationContext()
-    const data = await getEcommerceDashboard(organization.id)
+    const data = await getEcommerceDashboardData(organization.id)
     return (
         <div>
             <div className="flex flex-col gap-4 max-w-full overflow-x-hidden">

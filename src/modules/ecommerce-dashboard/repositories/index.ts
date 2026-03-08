@@ -8,6 +8,10 @@ import { DbEcommerceDashboardRepository } from './db-ecommerce-dashboard.reposit
  */
 export const getEcommerceDashboardRepository = (): EcommerceDashboardRepository => {
     // Lógica para seleccionar el repositorio basado en entorno o bandera
+    if (process.env.NODE_ENV === 'production' && process.env.USE_DB !== 'true') {
+        throw new Error('Configuración Crítica Faltante: USE_DB debe ser true en producción.')
+    }
+    
     const useDb = process.env.USE_DB === 'true'
     
     if (useDb) {

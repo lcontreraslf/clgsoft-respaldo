@@ -21,12 +21,22 @@ export const organizationRoleEnum = pgEnum('organization_role', [
 ])
 
 /**
+ * Enum para Estado de Organización
+ */
+export const organizationStatusEnum = pgEnum('organization_status', [
+    'active',
+    'suspended',
+    'archived',
+])
+
+/**
  * Tabla de Organizaciones
  */
 export const organizations = pgTable('organizations', {
     id: uuid('id').defaultRandom().primaryKey(),
     name: varchar('name', { length: 255 }).notNull(),
     slug: varchar('slug', { length: 255 }).notNull().unique(),
+    status: organizationStatusEnum('status').default('active').notNull(),
     logoUrl: text('logo_url'),
     createdAt: timestamp('created_at').defaultNow().notNull(),
     updatedAt: timestamp('updated_at').defaultNow().notNull(),

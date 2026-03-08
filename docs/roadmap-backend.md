@@ -2,6 +2,8 @@
 
 Este documento define la estrategia técnica y el camino de evolución para el backend de la plataforma, basado en una arquitectura de **Monolito Modular** multi-tenant.
 
+> **Nota:** Para el seguimiento granular y táctico de cada fase sprint a sprint, consulta el [**Task Manifest (Seguimiento de Fases)**](file:///c:/clg-soft/docs/task-manifest.md).
+
 ## 1. Estado Actual del Sistema
 
 El proyecto ha superado la fase de prototipado y cuenta con una base sólida para escalar.
