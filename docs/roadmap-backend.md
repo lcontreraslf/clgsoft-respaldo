@@ -21,6 +21,8 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 - **Contexto Server-Side:** Resolución automática y obligatoria de Tenant y Usuario.
 - **Hardening v1 (Auditoría Externa):** Eliminación de fallbacks de seguridad (`mock-org-id`) y migración a variables de servidor (`USE_DB`).
 - **Remediación (Fases 16-21):** Hardening Codex & Antigravity IDE completado (RBAC, API Guards, CSP, Tenant Switcher, Logging Estructurado).
+- **Expansión de Dominio (Fases 22-26):** Implementación de módulos CRM, Talent & HR, Marketing y Governance.
+- **Navegación & DX:** Sistema de rutas unificado y automatización del entorno de desarrollo.
 - **Patrón Repository:** Capa de acceso a datos blindada y tipada para multi-tenancy.
 
 ---
@@ -49,9 +51,9 @@ Migrar módulos existentes desde mocks a Postgres garantizando el patrón `Page 
 
 Implementar el módulo completo para la gestión de clientes como validación del sistema SaaS.
 
-- **Esquema:** Tabla `clients` con `id`, `organization_id`, `name`, `email`, `phone`, `notes` y timestamps.
-- **Documentación:** Ver [Especificación de Clientes](file:///c:/clg-soft/docs/data-model/saas-b2b-core.md#clients) y [Diagrama ER](file:///c:/clg-soft/docs/data-model/erd.mmd).
-- **Componentes:** Contratos Zod, Repositorio, Servicio y UI CRUD básico.
+- [x] **Esquema:** Tabla `clients` con `id`, `organization_id`, `name`, `email`, `phone`, `notes` y timestamps. [x]
+- [x] **Documentación:** Ver [Especificación de Clientes](file:///c:/clg-soft/docs/data-model/saas-b2b-core.md#clients) y [Diagrama ER](file:///c:/clg-soft/docs/data-model/erd.mmd). [x]
+- [x] **Componentes:** Contratos Zod, Repositorio, Servicio y UI CRUD básico. [x]
 
 ### Primer Flujo Completo de Producto
 
@@ -70,8 +72,9 @@ Validación del `activityLogger` registrando mutaciones reales:
 
 ---
 
-## 4. Fase Siguiente — Expansión de Dominio
+## 4. Fase Siguiente — Expansión de Dominio (En Curso)
 
+- **Módulos Implementados:** `Talent & HR`, `Marketing`, `Governance` (Fase funcional completada).
 - **Nuevas Entidades:** `projects`, `tasks`, `documents`.
 - **Soft Deletes:** Implementación de borrado lógico por seguridad de datos.
 - **RBAC Extendido:** Sistema de permisos detallado dentro de las membresías.

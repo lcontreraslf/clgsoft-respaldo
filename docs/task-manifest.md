@@ -113,3 +113,36 @@
 
 - [x] 3.1 Selector Explícito de Tenant Activo
 - [x] 3.2 Logging Estructurado
+
+## Fase 22 — Módulo CRM (Clientes) [x]
+
+- [x] Implementar `CRM > Clientes > Lista` (Adaptación de Customer List) [x]
+- [x] Implementar `CRM > Clientes > Crear` (Formulario de creación con validación) [x]
+- [x] Configurar navegación y traducciones para CRM [x]
+
+## Fase 23 — Módulo Talent & HR [x]
+
+- [x] Implementar `Talent & HR > Employees` (Tabla de gestión de empleados) [x]
+- [x] Implementar `Talent & HR > Performance` (Dashboard de rendimiento) [x]
+- [x] Implementar `Talent & HR > Skills` (Matriz de habilidades) [x]
+- [x] Configurar navegación y traducciones para Talent & HR [x]
+
+## Fase 24 — Módulo Marketing [x]
+
+- [x] Implementar `Marketing > Leads` (Captura y gestión de prospectos) [x]
+- [x] Implementar `Marketing > Campaigns` (Dashboard de campañas activas) [x]
+- [x] Implementar `Marketing > Assets` (Repositorio de recursos con Upload) [x]
+- [x] Configurar navegación y traducciones para Marketing [x]
+
+## Fase 25 — Módulo Governance [x]
+
+- [x] Implementar `Governance > Policies` (Repositorio de documentos normativos) [x]
+- [x] Implementar `Governance > Compliance` (Panel de seguimiento de cumplimiento) [x]
+- [x] Implementar `Governance > Audit Logs` (Historial de actividades del sistema) [x]
+- [x] Configurar navegación y traducciones para Governance [x]
+
+## Fase 26 — Hotfix: Navegación y DX (Developer Experience) [x]
+
+- [x] Corregir resaltado (highlight) azul en Dashboard, Projects y subsecciones [x]
+- [x] Corregir resaltado (highlight) azul en CRM, Talent, Marketing y Governance [x]
+- [x] Configurar apertura automática del navegador con `npm run dev` (Concurrent + Wait-on) [x]
