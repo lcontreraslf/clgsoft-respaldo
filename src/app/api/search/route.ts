@@ -3,10 +3,31 @@ import { logger } from '@/server/lib/logger'
 import { NextResponse, NextRequest } from 'next/server'
 import { searchQueryPoolData } from '@/mock/data/commonData'
 import wildCardSearch from '@/utils/wildCardSearch'
+import { withAuth } from '@/server/lib/api-guard'
+import { paginationSchema } from '@/lib/schemas/pagination'
 
 export async function GET(request: NextRequest) {
+    const auth = await withAuth()
+    if (auth.error) {
+        return NextResponse.json({ error: auth.error }, { status: auth.status })
+    }
+
     const searchParams = request.nextUrl.searchParams
     const query = searchParams.get('query') as any
+
+    // Validar query de búsqueda
+    if (!query || query.length < 2) {
+        return NextResponse.json({ error: 'Query too short', status: 400 })
+    }
+    
+    const params = paginationSchema.safeParse({
+        pageIndex: Number(searchParams.get('pageIndex')) || 1,
+        pageSize: Number(searchParams.get('pageSize')) || 20,
+    })
+    
+    if (!params.success) {
+        return NextResponse.json({ error: 'Invalid query params', status: 400 })
+    }
 
     try {
         const result = wildCardSearch(searchQueryPoolData, query, 'title')

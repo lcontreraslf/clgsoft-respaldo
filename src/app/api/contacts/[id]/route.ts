@@ -10,8 +10,13 @@ export async function GET(
 ) {
     const id = (await params).id
 
-    const auth = await withAuth()
-    if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status })
+    const auth = await withAuth({ requireOrganization: true })
+    if (auth.error) {
+        return NextResponse.json({ error: auth.error }, { status: auth.status })
+    }
+
+    const { organization } = auth
+    // TODO: Usar organization.id para filtrar datos reales
 
     try {
         const groupsId = ['16', '17', '18']

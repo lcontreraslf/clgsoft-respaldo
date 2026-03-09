@@ -1,9 +1,25 @@
 import { logger } from '@/server/lib/logger'
 import { NextResponse, NextRequest } from 'next/server'
 import { fileListData } from '@/mock/data/filesData'
+import { withAuth } from '@/server/lib/api-guard'
+import { paginationSchema } from '@/lib/schemas/pagination'
 
 export async function GET(request: NextRequest) {
+    const auth = await withAuth()
+    if (auth.error) {
+        return NextResponse.json({ error: auth.error }, { status: auth.status })
+    }
+
     const searchParams = request.nextUrl.searchParams
+    const params = paginationSchema.safeParse({
+        pageIndex: Number(searchParams.get('pageIndex')) || 1,
+        pageSize: Number(searchParams.get('pageSize')) || 20,
+    })
+    
+    if (!params.success) {
+        return NextResponse.json({ error: 'Invalid query params', status: 400 })
+    }
+
     const id = searchParams.get('id')
 
     const directoryList = fileListData.filter(

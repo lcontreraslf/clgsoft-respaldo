@@ -115,3 +115,42 @@ export const organizationMembershipsRelations = relations(organizationMembership
         references: [organizations.id],
     }),
 }))
+
+/**
+ * Tabla de Contactos
+ */
+export const contacts = pgTable('contacts', {
+    id: uuid('id').defaultRandom().primaryKey(),
+    organizationId: uuid('organization_id')
+        .notNull()
+        .references(() => organizations.id, { onDelete: 'cascade' }),
+    name: varchar('name', { length: 255 }).notNull(),
+    email: varchar('email', { length: 255 }).notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+})
+
+/**
+ * Tabla de Clientes
+ */
+export const customers = pgTable('customers', {
+    id: uuid('id').defaultRandom().primaryKey(),
+    organizationId: uuid('organization_id')
+        .notNull()
+        .references(() => organizations.id, { onDelete: 'cascade' }),
+    name: varchar('name', { length: 255 }).notNull(),
+    email: varchar('email', { length: 255 }).notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+})
+
+/**
+ * Tabla de Productos
+ */
+export const products = pgTable('products', {
+    id: uuid('id').defaultRandom().primaryKey(),
+    organizationId: uuid('organization_id')
+        .notNull()
+        .references(() => organizations.id, { onDelete: 'cascade' }),
+    name: varchar('name', { length: 255 }).notNull(),
+    price: varchar('price', { length: 255 }), // Usamos varchar por simplicidad inicial, mock usa strings comúnmente en UI
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+})
