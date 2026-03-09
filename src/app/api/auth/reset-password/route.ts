@@ -1,3 +1,4 @@
+import { logger } from '@/server/lib/logger'
 import { NextResponse } from 'next/server'
 
 export async function POST() {
@@ -5,7 +6,7 @@ export async function POST() {
         /** implement reset password logic here */
         return NextResponse.json(true)
     } catch (error) {
-        console.log(error)
+        logger.error(error, 'Error in Handler')
         return NextResponse.json({ error: error }, { status: 500 })
     }
 }

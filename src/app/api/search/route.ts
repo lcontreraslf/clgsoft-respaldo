@@ -1,3 +1,4 @@
+import { logger } from '@/server/lib/logger'
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse, NextRequest } from 'next/server'
 import { searchQueryPoolData } from '@/mock/data/commonData'
@@ -29,7 +30,7 @@ export async function GET(request: NextRequest) {
 
         return NextResponse.json(data)
     } catch (error) {
-        console.log(error)
+        logger.error(error, 'Error in Handler')
         return NextResponse.json({ error: error }, { status: 500 })
     }
 }

@@ -1,3 +1,4 @@
+import { logger } from '@/server/lib/logger'
 import { NextResponse, NextRequest } from 'next/server'
 import { projectListData, projectDetailsData } from '@/mock/data/projectsData'
 
@@ -16,7 +17,7 @@ export async function GET(
 
         return NextResponse.json({ ...projectDetailsData, ...project })
     } catch (error) {
-        console.log(error)
+        logger.error(error, 'Error in Handler')
         return NextResponse.json({ error: error }, { status: 500 })
     }
 }

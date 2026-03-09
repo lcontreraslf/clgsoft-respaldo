@@ -1,3 +1,4 @@
+import { logger } from '@/server/lib/logger'
 import { NextRequest, NextResponse } from 'next/server'
 import { imageData, generatedImageData } from '@/mock/data/aiData'
 import sleep from '@/utils/sleep'
@@ -23,7 +24,7 @@ export async function GET(request: NextRequest) {
 
         return NextResponse.json(response)
     } catch (error) {
-        console.log(error)
+        logger.error(error, 'Error in Handler')
         return NextResponse.json({ error: error }, { status: 500 })
     }
 }

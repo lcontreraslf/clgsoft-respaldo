@@ -98,3 +98,18 @@
 - [x] Modificar la resolución de sesión (`findFirst`) para exigir `status === 'active'`.
 - [x] Escribir script heurístico / estático (`scripts/tenant-audit.ts`) para escanear `src/modules/*` buscando omisiones de `organizationId`.
 - [x] Integrar `tenant-audit.ts` como paso `prebuild` en `package.json` para bloquear despliegues inseguros.
+
+## Fase 19 — Remediación Crítica (Auth APIs - Antigravity IDE) [x]
+
+- [x] 1.1 Crear `api-guard.ts` centralizado
+- [x] 1.2 Proteger endpoints sensibles (`billing`, `profile`, `contacts`, `customers`, `products`)
+
+## Fase 20 — Hardening de Seguridad (Antigravity IDE) [x]
+
+- [x] 2.1 Endurecer CSP en `next.config.mjs`
+- [x] 2.2 Añadir HSTS y headers adicionales
+
+## Fase 21 — Mejoras Opcionales (Antigravity IDE) [x]
+
+- [x] 3.1 Selector Explícito de Tenant Activo
+- [x] 3.2 Logging Estructurado

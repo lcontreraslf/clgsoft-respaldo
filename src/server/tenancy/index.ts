@@ -21,6 +21,7 @@ export interface AuthenticatedUserContext {
     id: string
     email: string
     name?: string
+    activeTenantId?: string
 }
 
 /**
@@ -35,20 +36,24 @@ export const getCurrentUserContext = async (): Promise<AuthenticatedUserContext 
         id: session.user.id,
         email: session.user.email,
         name: session.user.name || undefined,
+        activeTenantId: session.user.activeTenantId,
     }
 }
 
 /**
  * Resuelve el contexto de la organización para el usuario actual.
- * Por ahora, devuelve la primera organización a la que pertenece el usuario,
- * o puede expandirse para usar un header/cookie/subdominio.
+ * Prioriza el `activeTenantId` de la sesión JWT, de lo contrario devuelve el más antiguo.
  */
 export const getCurrentOrganizationContext = async (): Promise<OrganizationContext | null> => {
     const user = await getCurrentUserContext()
     if (!user) return null
 
-    // Intenta encontrar la membresía del usuario
-    // En un SaaS real, podríamos usar un encabezado 'x-organization-id' o una propiedad de sesión
+    const baseWhere = and(
+        eq(organizationMemberships.userId, user.id),
+        eq(organizations.status, 'active'),
+        user.activeTenantId ? eq(organizations.id, user.activeTenantId) : undefined
+    )
+
     const results = await db
         .select({
             membership: organizationMemberships,
@@ -56,12 +61,7 @@ export const getCurrentOrganizationContext = async (): Promise<OrganizationConte
         })
         .from(organizationMemberships)
         .innerJoin(organizations, eq(organizationMemberships.organizationId, organizations.id))
-        .where(
-            and(
-                eq(organizationMemberships.userId, user.id),
-                eq(organizations.status, 'active')
-            )
-        )
+        .where(baseWhere)
         .orderBy(asc(organizationMemberships.createdAt))
         .limit(1)
 

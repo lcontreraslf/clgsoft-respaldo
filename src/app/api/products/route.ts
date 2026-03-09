@@ -1,6 +1,8 @@
+import { logger } from '@/server/lib/logger'
 import { NextResponse, NextRequest } from 'next/server'
 import getProducts from '@/server/actions/getProducts'
 import { z } from 'zod'
+import { withAuth } from '@/server/lib/api-guard'
 
 const querySchema = z.object({
     pageIndex: z.coerce.number().min(1).default(1),
@@ -11,6 +13,9 @@ const querySchema = z.object({
 })
 
 export async function GET(request: NextRequest) {
+    const auth = await withAuth()
+    if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status })
+
     const searchParams = request.nextUrl.searchParams
 
     try {
@@ -33,7 +38,7 @@ export async function GET(request: NextRequest) {
         })
         return NextResponse.json(response)
     } catch (error) {
-        console.log(error)
+        logger.error(error, 'Error in Handler')
         return NextResponse.json({ error: error }, { status: 500 })
     }
 }

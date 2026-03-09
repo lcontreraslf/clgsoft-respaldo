@@ -36,10 +36,16 @@ export default {
         }),
     ],
     callbacks: {
-        async jwt({ token, user }) {
+        async jwt({ token, user, trigger, session }) {
+            // Update session if requested from client
+            if (trigger === 'update' && session?.activeTenantId) {
+                token.activeTenantId = session.activeTenantId
+            }
+
             // Persistir la autoridad en el token justo después del inicio de sesión
             if (user) {
                 token.authority = user.authority
+                token.activeTenantId = user.activeTenantId
             }
             return token
         },
@@ -51,6 +57,7 @@ export default {
                     ...session.user,
                     id: token.sub,
                     authority: token.authority,
+                    activeTenantId: token.activeTenantId,
                 },
             }
         },

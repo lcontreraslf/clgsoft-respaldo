@@ -1,6 +1,8 @@
+import { logger } from '@/server/lib/logger'
 import { NextResponse, NextRequest } from 'next/server'
 import { userDetailData } from '@/mock/data/usersData'
 import { groupsData } from '@/mock/data/chatData'
+import { withAuth } from '@/server/lib/api-guard'
 
 export async function GET(
     _: NextRequest,
@@ -8,7 +10,8 @@ export async function GET(
 ) {
     const id = (await params).id
 
-    console.log('contact id:', id)
+    const auth = await withAuth()
+    if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status })
 
     try {
         const groupsId = ['16', '17', '18']
@@ -19,7 +22,7 @@ export async function GET(
 
         return NextResponse.json(userDetails)
     } catch (error) {
-        console.log(error)
+        logger.error(error, 'Error in Handler')
         return NextResponse.json({ error: error }, { status: 500 })
     }
 }

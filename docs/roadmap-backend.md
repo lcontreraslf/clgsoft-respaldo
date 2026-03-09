@@ -20,7 +20,7 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 - **Multi-tenancy:** Aislamiento de datos mediante `organization_id` estricto (no opcional).
 - **Contexto Server-Side:** Resolución automática y obligatoria de Tenant y Usuario.
 - **Hardening v1 (Auditoría Externa):** Eliminación de fallbacks de seguridad (`mock-org-id`) y migración a variables de servidor (`USE_DB`).
-- **Remediación Codex (Fases 16-18):** RBAC activado en middleware, DoS Limits con Zod, Múltiple Security Headers agregados y Proxy Allowlist en su lugar.
+- **Remediación (Fases 16-21):** Hardening Codex & Antigravity IDE completado (RBAC, API Guards, CSP, Tenant Switcher, Logging Estructurado).
 - **Patrón Repository:** Capa de acceso a datos blindada y tipada para multi-tenancy.
 
 ---
@@ -104,4 +104,4 @@ Validación del `activityLogger` registrando mutaciones reales:
 
 ---
 
-_Última actualización: Marzo 2026 - Enfoque: Hardening Codex Completo & Product First_
+_Última actualización: Marzo 2026 - Enfoque: Hardening Codex & Antigravity IDE Completo & Product First_

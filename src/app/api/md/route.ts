@@ -1,3 +1,4 @@
+import { logger } from '@/server/lib/logger'
 import { NextResponse, NextRequest } from 'next/server'
 
 const BASE_PATH =
@@ -32,7 +33,7 @@ export async function GET(request: NextRequest) {
 
         return NextResponse.json({ content: md })
     } catch (error) {
-        console.log(error)
+        logger.error(error, 'Error in Handler')
         return NextResponse.json(
             { error: 'Failed to get markdown' },
             { status: 500 },

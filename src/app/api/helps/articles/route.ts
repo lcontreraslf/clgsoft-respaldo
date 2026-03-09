@@ -1,3 +1,4 @@
+import { logger } from '@/server/lib/logger'
 import { NextResponse, NextRequest } from 'next/server'
 import { articleListData, articleList } from '@/mock/data/helpCenterData'
 import wildCardSearch from '@/utils/wildCardSearch'
@@ -23,7 +24,7 @@ export async function GET(request: NextRequest) {
 
         return NextResponse.json(articles)
     } catch (error) {
-        console.log(error)
+        logger.error(error, 'Error in Handler')
         return NextResponse.json({ error: error }, { status: 500 })
     }
 }
@@ -68,7 +69,7 @@ export async function DELETE(request: NextRequest) {
 
         return NextResponse.json({})
     } catch (error) {
-        console.log(error)
+        logger.error(error, 'Error in Handler')
         return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
     }
 }
