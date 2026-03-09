@@ -28,6 +28,6 @@ export async function GET(
         return NextResponse.json(userDetails)
     } catch (error) {
         logger.error(error, 'Error in Handler')
-        return NextResponse.json({ error: error }, { status: 500 })
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
     }
 }

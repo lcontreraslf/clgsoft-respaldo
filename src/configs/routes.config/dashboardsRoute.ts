@@ -23,8 +23,8 @@ const dashboardsRoute: Routes = {
             pageContainerType: 'contained',
         },
     },
-    '/dashboards/analytic': {
-        key: 'dashboard.analytic',
+    '/dashboards/analytics': {
+        key: 'dashboard.analytics',
         authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
             pageContainerType: 'contained',

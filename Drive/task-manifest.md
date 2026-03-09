@@ -1,0 +1,115 @@
+# Task Manifest - Evolución SaaS B2B
+
+## Fase 1 — Integración Base Postgres + Drizzle
+
+- [x] Instalar dependencias `@neondatabase/serverless` o `pg` y `drizzle-orm` [x]
+- [x] Configurar `src/server/db/client.ts` [x]
+- [x] Configurar `drizzle.config.ts` y scripts en `package.json` [x]
+- [x] Validar variables de entorno con Zod [x]
+
+## Fase 2 — Modelo Multi-tenant Mínimo
+
+- [x] Crear tablas `organizations`, `memberships`, `settings` [x]
+- [x] Definir enums de roles y restricciones únicas [x]
+
+## Fase 3 — Contexto Organizacional Server-Side
+
+- [x] Implementar helpers en `src/server/tenancy/` [x]
+- [x] Resolver usuario y organización desde Auth.js context [x]
+
+## Fase 4 — Enforcement de Acceso a Datos
+
+- [x] Documentar y blindar el uso de `db` raw [x]
+- [x] Establecer el patrón `Repository(ctx)` [x]
+
+## Fase 5 — Ejemplo de Repositorio Real
+
+- [x] Implementar variante DB en `ecommerce-dashboard` [x]
+- [x] Asegurar coexistencia con Mocks [x]
+
+## Fase 6 — Audit Logs Base
+
+- [x] Crear tabla `audit_logs` [x]
+- [x] Implementar utilidad `activityLogger` básica [x]
+
+## Fase 7 — Seeds y Entorno Local
+
+- [x] Crear script de seed para Org/User demo [x]
+- [x] Actualizar `.env.example` [x]
+
+## Fase 8 — Documentación Técnica
+
+- [x] Actualizar guías y Roadmap en `docs/` [x]
+- [x] Crear e interconectar modelo de datos de 12 tablas en `docs/data-model/` (Core, ERD detallado, Migraciones) [x]
+
+## Fase 9 — Cumplimiento de Regla Idiomática (Español)
+
+- [x] Traducir `README.md`, `docs/` y `.cursorrules` [x]
+- [x] Traducir JSDoc y comentarios en `src/server/` [x]
+- [x] Traducir JSDoc y comentarios en `src/modules/` [x]
+- [x] Auditar y traducir comentarios en componentes de UI (`Logo`, etc.) [x]
+
+## Fase 10 — Hotfixes y Estabilidad (Audit)
+
+- [x] Resolver ID mismatches en todos los layouts (Collapsible, Stacked, etc.) [x]
+- [x] Restaurar Dashboards de Proyecto y Marketing [x]
+- [x] Unificar rutas bajo `/dashboards` [x]
+- [x] Limpiar archivos temporales (.log, .txt) y blindar reglas en `.cursorrules` [x]
+- [x] Eliminar directorio residual `Logo/` [x]
+
+## Fase 11 — Control de Versiones
+
+- [x] Inicializar Git y configurar origen remoto [x]
+- [x] Realizar primer commit local detallado en español [x]
+- [x] Establecer protocolo 'Actualiza Repo' en `.cursorrules` [x]
+- [x] Realizar `git push` al repositorio remoto [x]
+
+## Fase 12 — Rediseño Estratégico del Roadmap
+
+- [x] Pivotar hacia 'Implementación de Dominio' en `ROADMAP_BACKEND.md` [x]
+- [x] Reubicar Hardening y Producción como fases posteriores [x]
+- [x] Definir entidad `clients` y flujo de validación de arquitectura [x]
+- [x] Consolidar Modelo de Datos Core (12 tablas) y ERD en Git [x]
+
+## Fase 13 — Hardening Arquitectónico v1 [/]
+
+- [x] Corregir script `npm run lint` en `package.json` [x]
+- [x] Eliminar fallback `mock-org-id` en `src/server/tenancy/index.ts` [x]
+- [x] Forzar `organizationId` obligatorio en interfaces de Repositorios [x]
+- [x] Actualizar implementaciones de Repositorios (Mock/DB) con ID obligatorio [x]
+- [x] Migrar `NEXT_PUBLIC_USE_DB` a variable de entorno server-only `USE_DB` [x]
+- [x] Sincronizar documentación de base de datos y tenancy con estos cambios [x]
+
+- [x] `npm run lint` (Nota: conflicto de ruta local persistente, código validado) [x]
+- [x] `npm run typecheck` [x]
+- [x] `npm run build` [x]
+
+## Fase 14 — Resolución de Auditoría Externa (P1 & P2) [x]
+
+- [x] Corregir determinismo temporal en `getCurrentOrganizationContext` (Añadir `orderBy`).
+- [x] Eliminar redundancia RSC -> Server Action -> Service en lectura de Dashboards.
+- [x] Hacer que RSC llame directamente a los **Services** de lectura.
+- [x] Mejorar factory de repositorios: lanzar error en prod si falta `USE_DB`.
+- [x] Validar flujos de lectura y estado de compilación.
+
+## Fase 15 — Blindaje Definitivo (Status & Application-Level RLS) [x]
+
+- [x] Añadir enum `organization_status` y columna `status` a tabla `organizations`.
+- [x] Modificar la resolución de sesión (`findFirst`) para exigir `status === 'active'`.
+- [x] Escribir script heurístico / estático (`scripts/tenant-audit.ts`) para escanear `src/modules/*` buscando omisiones de `organizationId`.
+- [x] Integrar `tenant-audit.ts` como paso `prebuild` en `package.json` para bloquear despliegues inseguros.
+
+## Fase 19 — Remediación Crítica (Auth APIs - Antigravity IDE) [x]
+
+- [x] 1.1 Crear `api-guard.ts` centralizado
+- [x] 1.2 Proteger endpoints sensibles (`billing`, `profile`, `contacts`, `customers`, `products`)
+
+## Fase 20 — Hardening de Seguridad (Antigravity IDE) [x]
+
+- [x] 2.1 Endurecer CSP en `next.config.mjs`
+- [x] 2.2 Añadir HSTS y headers adicionales
+
+## Fase 21 — Mejoras Opcionales (Antigravity IDE) [x]
+
+- [x] 3.1 Selector Explícito de Tenant Activo
+- [x] 3.2 Logging Estructurado

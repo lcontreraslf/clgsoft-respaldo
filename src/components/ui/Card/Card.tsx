@@ -1,3 +1,4 @@
+'use client'
 import classNames from 'classnames'
 import { useConfig } from '../ConfigProvider'
 import type { CommonProps } from '../@types/common'

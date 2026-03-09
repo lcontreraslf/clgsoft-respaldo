@@ -37,8 +37,8 @@ const ProjectDetailsActivity = () => {
         setIsLoading(true)
         const resp = await apiGetLogs<
             GetProjectDetailsActitvityResponse,
-            { activityIndex: number }
-        >({ activityIndex })
+            { pageIndex: number; pageSize: number }
+        >({ pageIndex: activityIndex, pageSize: 3 })
         setActivities((prevActivities) => [...prevActivities, ...resp.data])
         seLoadable(resp.loadable)
         setIsLoading(false)

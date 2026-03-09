@@ -44,8 +44,8 @@ const ActivityLog = () => {
         setIsLoading(true)
         const resp = await apiGetLogs<
             GetActivityLogResponse,
-            { activityIndex: number }
-        >({ activityIndex: index })
+            { pageIndex: number; pageSize: number }
+        >({ pageIndex: index, pageSize: 3 })
         setActivities([...activities, ...resp.data])
         setLoadable(resp.loadable)
         setIsLoading(false)
@@ -62,9 +62,9 @@ const ActivityLog = () => {
         }
     }
 
-    const handleLoadMore = () => {
+    const handleLoadMore = async () => {
         setActivityIndex((prevIndex) => prevIndex + 1)
-        getLogs(activityIndex + 1)
+        const nextData = await getLogs(activityIndex + 1)
     }
 
     const handleCheckboxChange = (bool: boolean) => {

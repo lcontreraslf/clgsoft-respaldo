@@ -7,6 +7,34 @@
             "project": "Project",
             "marketing": "Marketing"
         },
+        "workspace": {
+            "workspace": "Workspace",
+            "dashboard": "Dashboard",
+            "projects": "Projects",
+            "projectCreate": "Create Project"
+        },
+        "crm": {
+            "crm": "CRM",
+            "clients": "Clients"
+        },
+        "talentHr": {
+            "talentHr": "Talent & HR",
+            "employees": "Employees",
+            "performance": "Performance",
+            "skills": "Skills"
+        },
+        "marketing": {
+            "marketing": "Marketing",
+            "leads": "Leads",
+            "campaigns": "Campaigns",
+            "assets": "Assets"
+        },
+        "governance": {
+            "governance": "Governance",
+            "policies": "Policies",
+            "compliance": "Compliance",
+            "auditLogs": "Audit Logs"
+        },
         "concepts": "Concepts",
         "conceptsAi": {
             "ai": "AI",

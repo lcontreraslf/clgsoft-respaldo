@@ -4,7 +4,7 @@ import getLogs from '@/server/actions/getLogs'
 import type { Activities } from './types'
 
 export default async function Page() {
-    const resp = await getLogs()
+    const resp = await getLogs(1, 3)
 
     return (
         <ActivityLogProvider

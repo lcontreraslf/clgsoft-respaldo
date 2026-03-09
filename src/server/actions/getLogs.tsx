@@ -1,15 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { logData } from '@/mock/data/logData'
 
-const getLogs = async (activityIndex: number = 1, filter?: string[]) => {
+const getLogs = async (pageIndex: number = 1, pageSize: number = 20, filter?: string[]) => {
     let loadable = true
-    const maxGetItem = 3
-    const count = (activityIndex - 1) * maxGetItem
+    const count = (pageIndex - 1) * pageSize
     let logs = logData
     if (count >= logs.length) {
         loadable = false
     }
-    logs = logs.slice(count, activityIndex * maxGetItem)
+    logs = logs.slice(count, pageIndex * pageSize)
 
     if (filter) {
         logs = structuredClone(logs).map((log) => {

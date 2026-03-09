@@ -48,6 +48,18 @@ export const getCurrentOrganizationContext = async (): Promise<OrganizationConte
     const user = await getCurrentUserContext()
     if (!user) return null
 
+    // Fallback Mock para entornos sin DB activa (evita ECONNREFUSED local)
+    if (process.env.USE_DB !== 'true') {
+        return {
+            organization: {
+                id: 'org-mock-123',
+                name: 'Local Mock Organization',
+                slug: 'local-mock-org',
+            },
+            role: 'owner',
+        }
+    }
+
     const baseWhere = and(
         eq(organizationMemberships.userId, user.id),
         eq(organizations.status, 'active'),

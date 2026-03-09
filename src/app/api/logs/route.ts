@@ -24,16 +24,14 @@ export async function GET(request: NextRequest) {
     }
 
     const { pageIndex, pageSize, sort, order } = params.data
-    // TODO: Usar estos valores para paginar resultados
 
-    const activityIndex = searchParams.get('activityIndex') as any
     const filter = searchParams.get('filter') as any
 
     try {
-        const response = await getLogs(activityIndex, filter)
+        const response = await getLogs(pageIndex, pageSize, filter)
         return NextResponse.json(response)
     } catch (error) {
         logger.error(error, 'Error in Handler')
-        return NextResponse.json({ error: error }, { status: 500 })
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
     }
 }

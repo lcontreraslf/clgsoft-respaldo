@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import uniqueId from 'lodash/uniqueId'
 import dayjs from 'dayjs'
 import sleep from '@/utils/sleep'
+import { withAuth } from '@/server/lib/api-guard'
 
 export async function POST(req: NextRequest) {
+    const auth = await withAuth()
+    if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status })
+
     const { prompt } = await req.json()
 
     const userPrompt = prompt.toLocaleLowerCase()

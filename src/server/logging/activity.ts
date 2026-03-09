@@ -20,6 +20,9 @@ export const activityLogger = {
             metadata?: Record<string, any>
         }
     ) {
+        if (process.env.USE_DB !== 'true') {
+            return
+        }
         try {
             await db.insert(auditLogs).values({
                 organizationId: ctx.organization.id as any, // Conversión a uuid

@@ -20,28 +20,39 @@ export async function withAuth(options?: {
         return { error: 'Unauthorized', status: 401 }
     }
 
-    // 2. Verificar rol (si se requiere)
-    if (options?.requiredRole) {
-        const rolesToCheck = Array.isArray(options.requiredRole) 
-            ? options.requiredRole 
-            : [options.requiredRole]
-        const userRoles = session.user.authority || []
-        
-        const hasRole = rolesToCheck.some(role => userRoles.includes(role))
-        
-        if (!hasRole) {
-            return { error: 'Forbidden. Requiere permisos superiores.', status: 403 }
-        }
-    }
-
-    // 3. Verificar organización (si se requiere)
     let organization = null
+    let orgRole = null
+
+    // 2. Cargar contexto de organización (si se exige)
     if (options?.requireOrganization) {
         const orgCtx = await getCurrentOrganizationContext()
         if (!orgCtx) {
             return { error: 'Organization context required', status: 403 }
         }
         organization = orgCtx.organization
+        orgRole = orgCtx.role
+    }
+
+    // 3. Verificar rol (Contextual vs Global)
+    if (options?.requiredRole) {
+        const rolesToCheck = Array.isArray(options.requiredRole) 
+            ? options.requiredRole 
+            : [options.requiredRole]
+        
+        let hasRole = false
+        
+        if (options.requireOrganization && orgRole) {
+            // RBAC Contextual (Evaluamos contra el rol local de la organización)
+            hasRole = rolesToCheck.includes(orgRole)
+        } else {
+            // RBAC Global (Evaluamos contra 'session.user.authority' del JWT)
+            const userRoles = session.user.authority || []
+            hasRole = rolesToCheck.some(role => userRoles.includes(role))
+        }
+        
+        if (!hasRole) {
+            return { error: 'Forbidden. Requiere permisos superiores.', status: 403 }
+        }
     }
 
     return { session, organization }

@@ -3,7 +3,7 @@
   "version": "1.2.7",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack & open-cli http://localhost:3000",
+    "dev": "concurrently \"next dev --turbopack\" \"wait-on http://localhost:3000 && open-cli http://localhost:3000\"",
     "prebuild": "npx tsx scripts/tenant-audit.ts",
     "build": "next build",
     "gcp-build": "NODE_OPTIONS='--max-old-space-size=8192' npm run build",
@@ -100,6 +100,7 @@
     "@typescript-eslint/parser": "^8.5.0",
     "autoprefixer": "^10.4.20",
     "color": "^4.2.3",
+    "concurrently": "^9.2.1",
     "drizzle-kit": "^0.31.9",
     "eslint": "^9",
     "eslint-config-next": "16.1.4",
@@ -111,7 +112,8 @@
     "postcss-nesting": "^13.0.0",
     "prettier": "^3.4.2",
     "tailwindcss": "^4.0.4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wait-on": "^9.0.4"
   },
   "lint-staged": {
     "src/**/*.{ts,tsx}": [

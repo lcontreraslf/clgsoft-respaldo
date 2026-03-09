@@ -2,8 +2,12 @@ import { logger } from '@/server/lib/logger'
 import { NextRequest, NextResponse } from 'next/server'
 import { imageData, generatedImageData } from '@/mock/data/aiData'
 import sleep from '@/utils/sleep'
+import { withAuth } from '@/server/lib/api-guard'
 
 export async function GET(request: NextRequest) {
+    const auth = await withAuth()
+    if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status })
+
     try {
         const searchParams = request.nextUrl.searchParams
         const index = parseInt(searchParams.get('index') || '0')
@@ -25,11 +29,14 @@ export async function GET(request: NextRequest) {
         return NextResponse.json(response)
     } catch (error) {
         logger.error(error, 'Error in Handler')
-        return NextResponse.json({ error: error }, { status: 500 })
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
     }
 }
 
 export async function POST(req: NextRequest) {
+    const auth = await withAuth()
+    if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status })
+
     const { prompt } = await req.json()
 
     const imageSet = generatedImageData[

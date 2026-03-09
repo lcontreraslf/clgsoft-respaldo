@@ -9,6 +9,18 @@ export const getUserOrganizations = async () => {
     const user = await getCurrentUserContext()
     if (!user) return []
 
+    // Fallback Mock para entornos sin DB activa (evita ECONNREFUSED local)
+    if (process.env.USE_DB !== 'true') {
+        return [
+            {
+                id: 'org-mock-123',
+                name: 'Local Mock Organization',
+                slug: 'local-mock-org',
+                role: 'owner',
+            }
+        ]
+    }
+
     const results = await db
         .select({
             id: organizations.id,
