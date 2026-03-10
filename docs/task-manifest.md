@@ -214,7 +214,26 @@ _Pendiente — Conectar DB cloud y crear tabla clients_
 - [x] npm run typecheck ✅
 - [x] npm run build ✅
 
-## Fase 33 — Módulo CRM Completo
+## Fase 33 — Normalización Módulo CRM [x]
+
+- [x] Absorber lógica de server/actions/getCustomers y getCustomer en customers.service.ts
+- [x] Corregir firma create() en customers.repository.ts (organizationId explícito)
+- [x] Incluir organizationId en createCustomerSchema (contracts)
+- [x] Redirigir 6 páginas CRM de @/server/actions → @/modules/crm/services
+- [x] typecheck y build: 0 errores
+- Commit: 2790ec7
+
+## Fase 34 — Corrección Hook Husky [x]
+
+- [x] Diagnosticar encoding UTF-16 LE con BOM en .husky/pre-commit
+- [x] Convertir a UTF-8 sin BOM + LF
+- [x] Agregar shebang #!/usr/bin/env sh
+- [x] Remover npm run lint (cuelga, pendiente diagnóstico separado)
+- [x] Crear .gitattributes con eol=lf para hooks
+- [x] Verificar hook con commit de prueba exitoso
+- Commit: 086775e
+
+## Fase 35 — Módulo CRM Completo
 
 _Pendiente — Etapa 1_
 
@@ -227,7 +246,7 @@ _Pendiente — Etapa 1_
 - [ ] npm run typecheck ✅
 - [ ] npm run build ✅
 
-## Fase 34 — Primer Flujo Productivo
+## Fase 36 — Primer Flujo Productivo
 
 _Pendiente — Etapa 1_
 
@@ -236,3 +255,4 @@ _Pendiente — Etapa 1_
 - [ ] Test multi-tenant
 - [ ] npm run typecheck ✅
 - [ ] npm run build ✅
+
