@@ -173,4 +173,63 @@
 
 - [x] Eliminar archivos temporales de la raíz
 - [x] Actualizar `docs/roadmap.md` y `docs/task-manifest.md`
-- [ ] Protocolo 'Actualiza Repo' completado
+- [x] Protocolo 'Actualiza Repo' completado
+
+---
+
+## Fase 30 — Fixes Post-Auditoría v2
+
+- [x] Corregido `[slug]` → `[id]` en workspaceRoute.ts
+- [x] Agregada ruta `/workspace/projects` faltante
+- [x] Corregido typo `getSrcumboardMembers` → `getScrumboardMembers`
+- [x] Archivados configs de navegación huérfanos (dashboards, marketing, talent, concepts)
+- [x] Limpiado protectedRoutes legacy (uiComponents, authDemo, guide)
+- [x] npm run typecheck ✅
+- [x] npm run build ✅
+
+## Fase 31 — Eliminación de Referencias al Template Ecme
+
+- [x] package.json → name: "clg-soft"
+- [x] APP_NAME → "CLG Soft"
+- [x] page-meta.config.ts → title y description actualizados
+- [x] Split.tsx → texto actualizado
+- [x] Landing pages archivadas en documentation/pages/landing/
+- [x] npm run typecheck ✅
+- [x] npm run build ✅
+
+---
+
+## Fase 32 — Schema Drizzle: Primera Entidad Real
+
+_Pendiente — Etapa 1_
+
+- [ ] Verificar estado actual de tablas en DB
+- [ ] Definir schema tabla `clients`
+- [ ] Contratos Zod con validación RUT chileno
+- [ ] `npm run db:push`
+- [ ] Verificar aislamiento `organization_id`
+- [ ] npm run typecheck ✅
+- [ ] npm run build ✅
+
+## Fase 33 — Módulo CRM Completo
+
+_Pendiente — Etapa 1_
+
+- [ ] Repository real
+- [ ] Service real
+- [ ] UI conectada a DB
+- [ ] CRUD completo
+- [ ] Soft delete
+- [ ] Audit log en mutaciones
+- [ ] npm run typecheck ✅
+- [ ] npm run build ✅
+
+## Fase 34 — Primer Flujo Productivo
+
+_Pendiente — Etapa 1_
+
+- [ ] Flujo end-to-end: Login → Cliente → CRUD
+- [ ] requireOrganizationContext() en CRM
+- [ ] Test multi-tenant
+- [ ] npm run typecheck ✅
+- [ ] npm run build ✅

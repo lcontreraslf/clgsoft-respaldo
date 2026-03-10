@@ -92,3 +92,26 @@ Página (Server Component)
 | `billing`    | 2     | 📌 Roadmap         | DTE/SII diferenciador Chile |
 | `marketing`  | 2     | ❄️ Congelado       | Solo si clientes lo piden   |
 | `talent-hr`  | 3     | ❄️ Congelado       | Evaluar vs Buk/Workbeat     |
+
+---
+
+## 5. Estado de Implementación por Módulo
+
+| Módulo       | Etapa | UI      | Service | Repository | DB  | Estado         |
+| ------------ | ----- | ------- | ------- | ---------- | --- | -------------- |
+| `crm`        | 1     | ✅ Mock | ✅      | ✅ Mock    | ❌  | 🔨 En progreso |
+| `workspace`  | 1     | ✅ Mock | ❌      | ❌         | ❌  | 📋 Planificado |
+| `governance` | 1     | ✅ Mock | ❌      | ❌         | ❌  | 📋 Planificado |
+| `team`       | 1     | ❌      | ❌      | ❌         | ❌  | 📋 Planificado |
+| `billing`    | 2     | ❌      | ❌      | ❌         | ❌  | ❄️ Congelado   |
+| `marketing`  | 2     | ❌      | ❌      | ❌         | ❌  | ❄️ Congelado   |
+| `talent-hr`  | 3     | ❌      | ❌      | ❌         | ❌  | ❄️ Congelado   |
+
+### Leyenda
+
+- ✅ — Implementado
+- ✅ Mock — Implementado con datos de prueba
+- ❌ — Pendiente
+- 🔨 — En progreso
+- 📋 — Planificado
+- ❄️ — Congelado hasta validación

@@ -42,25 +42,130 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 > vale más que 8 módulos a medio terminar. Construir para el caso real,
 > no para el caso imaginario."
 
-### Etapa 1 — Construir Ahora
+### Estado Actual del Proyecto (Post Fase 31)
 
-- [ ] Módulo `crm`: Clientes con RUT chileno, giro SII, contactos
-- [ ] Módulo `workspace`: Proyectos asociados a clientes + Tareas (Kanban)
-- [ ] Módulo `team`: Gestión liviana del equipo interno
-- [ ] Módulo `governance`: Exponer UI (backend ya implementado)
+#### Base consolidada
 
-### Etapa 2 — Cuando haya usuarios reales
+- ✅ Arquitectura modular limpia
+- ✅ Identidad CLG Soft aplicada
+- ✅ UI funcionando con mocks
+- ✅ Multi-tenancy implementado
+- ✅ Auth.js configurado
+- ✅ Drizzle ORM instalado
+- ❌ Sin tablas reales en DB
+- ❌ Sin datos reales
 
-- [ ] Módulo `billing`: Cotizaciones y Facturas DTE (diferenciador Chile)
-- [ ] Módulo `marketing`: Solo si clientes lo demandan explícitamente
-- [ ] Entidades: `time_entries`, `documents`, `events_outbox`
+---
 
-### Etapa 3 — Escala o Venta del Producto
+#### Etapa 1 — Conectar la DB (Próxima)
 
-- [ ] Módulo `talent-hr`: Evaluar vs Buk/Workbeat antes de construir
-- [ ] Feature flags por plan de tenant
-- [ ] Cuotas de uso por organización
-- [ ] Background jobs (BullMQ)
+**Fase 32 — Schema Drizzle: Primera Entidad Real**
+
+- [ ] Verificar tablas existentes: organizations, users, memberships
+- [ ] Tabla `clients` con RUT chileno, giro SII, soft delete
+- [ ] Contratos Zod con validación de RUT chileno
+- [ ] Migración: `npm run db:push`
+- [ ] Verificar aislamiento por `organization_id`
+
+**Fase 33 — Módulo CRM Completo**
+
+- [ ] Repository real (reemplaza mock)
+- [ ] Service real conectado al repository
+- [ ] UI conectada a DB real
+- [ ] CRUD completo: listar, crear, editar, eliminar
+- [ ] Soft delete (`deleted_at`)
+- [ ] Audit log en cada mutación
+
+**Fase 34 — Primer Flujo Productivo Validado**
+
+- [ ] Login → Dashboard → Crear cliente → Listar → Editar
+- [ ] `requireOrganizationContext()` en páginas CRM
+- [ ] Test del flujo completo end-to-end
+- [ ] Confirmar aislamiento multi-tenant funcionando
+
+---
+
+#### Etapa 2 — Expansión de Dominio
+
+**Fase 35 — Schema + Módulo Workspace/Projects**
+
+- [ ] Tabla `projects` asociada a `clients`
+- [ ] CRUD proyectos con miembros
+- [ ] Repository y service reales
+
+**Fase 36 — Schema + Módulo Workspace/Tasks**
+
+- [ ] Tabla `tasks` asociada a `projects`
+- [ ] Kanban funcional con datos reales
+- [ ] Estados: todo/doing/done
+
+**Fase 37 — Governance Real**
+
+- [ ] `audit_logs` conectado a DB
+- [ ] Registro automático de mutaciones CRM
+- [ ] UI de audit logs con datos reales
+
+---
+
+#### Etapa 3 — Hardening para Producción
+
+**Fase 38 — Seguridad**
+
+- [ ] Fix endpoints auth (forgot/reset/sign-up)
+- [ ] Zod en todos los endpoints API
+- [ ] `requireOrganizationContext()` en todas las páginas
+
+**Fase 39 — Observabilidad**
+
+- [ ] Logging estructurado real
+- [ ] Rate limiting en APIs
+- [ ] Manejo de errores consistente
+
+**Fase 40 — Deployment**
+
+- [ ] Variables de entorno de producción
+- [ ] Docker + Kamal configurado
+- [ ] CI/CD pipeline
+- [ ] Primer deploy real
+
+---
+
+#### Etapa 4 — Producto (Con Usuarios Reales)
+
+**Fase 41+ — Time Entries**
+
+- [ ] Tabla `time_entries`
+- [ ] Registro de horas por proyecto/tarea
+- [ ] Reportes de tiempo por cliente
+
+**Fase 42+ — Documents**
+
+- [ ] Tabla `documents`
+- [ ] Storage real (R2/S3)
+- [ ] Archivos por cliente y proyecto
+
+**Fase 43+ — Billing (Diferenciador Chile)**
+
+- [ ] Cotizaciones
+- [ ] Facturas electrónicas DTE/SII
+- [ ] Seguimiento de pagos
+
+**Fase 44+ — Events Outbox**
+
+- [ ] Tabla `events_outbox`
+- [ ] Emails y notificaciones
+- [ ] Webhooks
+
+---
+
+#### Regla de Oro para Cada Fase
+
+> Cada fase debe terminar con:
+>
+> - ✅ `npm run typecheck` sin errores
+> - ✅ `npm run build` exitoso
+> - ✅ Flujo funcional end-to-end verificado
+> - ✅ Commiteado en GitHub
 
 ---
 
