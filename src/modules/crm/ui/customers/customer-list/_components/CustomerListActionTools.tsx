@@ -32,9 +32,7 @@ const CustomerListActionTools = () => {
             <Button
                 variant="solid"
                 icon={<TbUserPlus className="text-xl" />}
-                onClick={() =>
-                    router.push('/concepts/customers/customer-create')
-                }
+                onClick={() => router.push('/crm/clients/create')}
             >
                 Add new
             </Button>

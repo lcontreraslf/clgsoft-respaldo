@@ -30,7 +30,7 @@ const NameColumn = ({ row }: { row: Customer }) => {
             <Avatar size={40} shape="circle" src={row.img} />
             <Link
                 className={`hover:text-primary ml-2 rtl:mr-2 font-semibold text-gray-900 dark:text-gray-100`}
-                href={`/concepts/customers/customer-details/${row.id}`}
+                href={`/crm/clients/details/${row.id}`}
             >
                 {row.name}
             </Link>
@@ -93,11 +93,11 @@ const CustomerListTable = ({
     const { onAppendQueryParams } = useAppendQueryParams()
 
     const handleEdit = (customer: Customer) => {
-        router.push(`/concepts/customers/customer-edit/${customer.id}`)
+        router.push(`/crm/clients/edit/${customer.id}`)
     }
 
     const handleViewDetails = (customer: Customer) => {
-        router.push(`/concepts/customers/customer-details/${customer.id}`)
+        router.push(`/crm/clients/details/${customer.id}`)
     }
 
     const columns: ColumnDef<Customer>[] = useMemo(

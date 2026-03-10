@@ -31,7 +31,7 @@ const CustomerEdit = ({ data }: CustomerEditProps) => {
         toast.push(<Notification type="success">Changes Saved!</Notification>, {
             placement: 'top-center',
         })
-        router.push('/concepts/customers/customer-list')
+        router.push('/crm/clients/list')
     }
 
     const getDefaultValues = () => {
@@ -62,7 +62,7 @@ const CustomerEdit = ({ data }: CustomerEditProps) => {
             <Notification type="success">Customer deleted!</Notification>,
             { placement: 'top-center' },
         )
-        router.push('/concepts/customers/customer-list')
+        router.push('/crm/clients/list')
     }
 
     const handleDelete = () => {

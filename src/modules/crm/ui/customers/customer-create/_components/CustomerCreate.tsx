@@ -27,7 +27,7 @@ const CustomerEdit = () => {
             <Notification type="success">Customer created!</Notification>,
             { placement: 'top-center' },
         )
-        router.push('/concepts/customers/customer-list')
+        router.push('/crm/clients/list')
     }
 
     const handleConfirmDiscard = () => {
@@ -36,7 +36,7 @@ const CustomerEdit = () => {
             <Notification type="success">Customer discardd!</Notification>,
             { placement: 'top-center' },
         )
-        router.push('/concepts/customers/customer-list')
+        router.push('/crm/clients/list')
     }
 
     const handleDiscard = () => {

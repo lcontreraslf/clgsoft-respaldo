@@ -71,7 +71,7 @@ const ProfileSection = ({ data = {} }: ProfileSectionProps) => {
 
     const handleDelete = () => {
         setDialogOpen(false)
-        router.push('/concepts/customers/customer-list')
+        router.push('/crm/clients/list')
         toast.push(
             <Notification title={'Successfully Deleted'} type="success">
                 Customer successfuly deleted
@@ -84,7 +84,7 @@ const ProfileSection = ({ data = {} }: ProfileSectionProps) => {
     }
 
     const handleEdit = () => {
-        router.push(`/concepts/customers/customer-edit/${data.id}`)
+        router.push(`/crm/clients/edit/${data.id}`)
     }
 
     return (

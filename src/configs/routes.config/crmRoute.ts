@@ -16,6 +16,22 @@ const crmRoute: Routes = {
             pageContainerType: 'contained',
         },
     },
+    '/crm/clients/details/[id]': {
+        key: 'crm.clients.details',
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
+        meta: {
+            pageContainerType: 'contained',
+        },
+        dynamicRoute: true,
+    },
+    '/crm/clients/edit/[id]': {
+        key: 'crm.clients.edit',
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
+        meta: {
+            pageContainerType: 'contained',
+        },
+        dynamicRoute: true,
+    },
 }
 
 export default crmRoute

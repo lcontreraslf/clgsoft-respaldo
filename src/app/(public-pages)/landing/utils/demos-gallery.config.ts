@@ -73,22 +73,22 @@ export const marketingDemos = [
     {
         id: 'cutomerList',
         name: 'Customer List',
-        path: '/concepts/customers/customer-list',
+        path: '/crm/clients/list',
     },
     {
         id: 'cutomerCreate',
         name: 'Create Customer',
-        path: '/concepts/customers/customer-create',
+        path: '/crm/clients/create',
     },
     {
         id: 'cutomerDetails',
         name: 'Customer Details',
-        path: '/concepts/customers/customer-details/1',
+        path: '/crm/clients/details/1',
     },
     {
         id: 'cutomerEdit',
         name: 'Edit Customer',
-        path: '/concepts/customers/customer-edit/1',
+        path: '/crm/clients/edit/1',
     },
 ]
 

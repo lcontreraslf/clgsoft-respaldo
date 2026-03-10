@@ -50,6 +50,21 @@ Script de logging para migraciones. Sin uso activo confirmado.
 ## Módulos Mantenidos (NO archivados)
 
 - `modules/ecommerce-dashboard/` → activo en `dashboards/ecommerce/`
-- `modules/analytics-dashboard/` → activo en `dashboards/analytics/`
 - `modules/contacts/` → potencial reutilización en `crm/`
 - `modules/products/` → potencial reutilización futura
+- `modules/crm/` → activo en `crm/clients/*`
+- `modules/governance/` → activo en `governance/*`
+- `modules/workspace/` → activo en `workspace/projects/*`
+- `modules/team/` → potencial reutilización futura
+
+## Módulos Archivados (Fase 29)
+
+- `modules/analytics-dashboard/` → movido a `documentation/modules/analytics-dashboard/`
+- `modules/customers/` → eliminado (vacío, duplicado de crm/)
+
+## Limpieza de Rutas (Fase 29)
+
+- Corregidos paths `/concepts/customers/*` → `/crm/clients/*`
+- Eliminadas rutas huérfanas de routes.config
+- Agregadas rutas físicas faltantes `/crm/clients/details/[id]` y `/crm/clients/edit/[id]`
+- Grupo DASHBOARD removido del menú de navegación
