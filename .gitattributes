@@ -1,0 +1,3 @@
+# Force LF for shell scripts (prevents husky binary file error on Windows)
+.husky/* text eol=lf
+*.sh text eol=lf
