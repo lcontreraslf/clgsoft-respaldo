@@ -10,7 +10,7 @@ import { organizations } from './core'
 
 /**
  * Tabla de Clientes (CRM)
- * - RUT almacenado sin puntos ni guión (ej: 12345678K)
+ * - RUT almacenado sin puntos, con guión (ej: 12345678-9)
  * - Validación de formato/dígito verificador en capa Zod (contracts)
  * - Soft delete via deleted_at
  */
@@ -20,7 +20,7 @@ export const clients = pgTable('crm_clients', {
         .notNull()
         .references(() => organizations.id, { onDelete: 'cascade' }),
     name: varchar('name', { length: 255 }).notNull(),
-    rut: varchar('rut', { length: 12 }),
+    rut: text('rut').notNull(),
     giro: text('giro'),
     email: varchar('email', { length: 255 }),
     phone: varchar('phone', { length: 20 }),
