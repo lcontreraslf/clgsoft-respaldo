@@ -233,26 +233,32 @@ _Pendiente — Conectar DB cloud y crear tabla clients_
 - [x] Verificar hook con commit de prueba exitoso
 - Commit: 086775e
 
-## Fase 35 — Módulo CRM Completo
+## Fase 35 — Normalización Módulo Workspace [x]
 
-_Pendiente — Etapa 1_
+- [x] Crear contracts/workspace.contract.ts (Project, Task con organizationId)
+- [x] Crear types.ts con tipos inferidos z.infer
+- [x] Crear repositories/workspace.repository.ts (organizationId obligatorio, stubs)
+- [x] Crear services/workspace.service.ts (5 métodos mock + métodos reales con OrganizationContext)
+- [x] Actualizar 8 páginas workspace: @/server/actions → @/modules/workspace/services
+- [x] typecheck y build: 0 errores
+- Commit: 284592f
 
-- [ ] Repository real
-- [ ] Service real
-- [ ] UI conectada a DB
-- [ ] CRUD completo
-- [ ] Soft delete
-- [ ] Audit log en mutaciones
-- [ ] npm run typecheck ✅
-- [ ] npm run build ✅
+## Fase 36 — Normalización Módulo Governance [x]
 
-## Fase 36 — Primer Flujo Productivo
+- [x] Crear contracts/governance.contract.ts (AuditLog, Events con Zod)
+- [x] Crear types.ts con tipos inferidos z.infer
+- [x] Crear repositories/governance.repository.ts (organizationId obligatorio, stubs)
+- [x] Crear services/governance.service.ts (getLogsMock dinámico + getLogs con OrganizationContext)
+- [x] Actualizar activity-log/page.tsx: @/server/actions → @/modules/governance/services
+- [x] typecheck y build: 0 errores
+- Commit: 126f182
 
-_Pendiente — Etapa 1_
+## Fase 37 — Decisiones Técnicas Arquitectónicas [x]
 
-- [ ] Flujo end-to-end: Login → Cliente → CRUD
-- [ ] requireOrganizationContext() en CRM
-- [ ] Test multi-tenant
-- [ ] npm run typecheck ✅
-- [ ] npm run build ✅
+- [x] Documentar índices compuestos obligatorios en saas-b2b-core.md
+- [x] Documentar campos adicionales: timezone, currency, checksum
+- [x] Documentar localización Chile: RUT sin puntos en DB, validación en Zod
+- [x] Documentar validación ProjectMember → OrganizationMembership en Service
+- [x] Documentar división schema Drizzle por dominio (core/crm/workspace/governance)
+- [x] Ejemplo implementación tabla clients con índices
 
