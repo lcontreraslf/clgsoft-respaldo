@@ -5,7 +5,9 @@ export default defineConfig({
     out: './src/server/db/migrations',
     dialect: 'postgresql',
     dbCredentials: {
-        url: process.env.DATABASE_URL!,
+        url:
+            process.env.DATABASE_URL ||
+            'postgresql://ddl:ddl_dev_pass@localhost:5432/clgsoft',
     },
     verbose: true,
     strict: true,
