@@ -29,6 +29,9 @@ yarn-error.log*
 
 # env files
 .env
+.env.local
+.env*.local
+.env*
 
 # vercel
 .vercel
