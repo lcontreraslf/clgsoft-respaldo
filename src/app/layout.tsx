@@ -1,4 +1,4 @@
-import { auth } from '@/auth'
+import { getAuthSession } from '@/server/auth'
 import AuthProvider from '@/components/auth/AuthProvider'
 import ThemeProvider from '@/components/template/Theme/ThemeProvider'
 import pageMetaConfig from '@/configs/page-meta.config'
@@ -19,7 +19,7 @@ export default async function RootLayout({
 }: Readonly<{
     children: ReactNode
 }>) {
-    const session = await auth()
+    const session = await getAuthSession()
 
     const locale = await getLocale()
 

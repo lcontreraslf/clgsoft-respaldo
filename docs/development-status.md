@@ -1,14 +1,14 @@
 # Estado de Desarrollo — CLG Soft
 
-**Última actualización:** Fase 31  
-**Estado general:** 🟡 En desarrollo estructural
+**Última actualización:** Fase 32 (Limpieza y Bypasses)  
+**Estado general:** 🟡 En desarrollo estructural (Bypasses activos en Local)
 
 ## Próximo paso inmediato
 
-**Fase 32 — Schema Drizzle para `clients`**
+**Fase 32 (Continuación) — Conexión Cloud e Implementación `clients`**
 
-Prerequisito: Base de datos Postgres corriendo
-(local o en la nube) con variables de entorno configuradas.
+Prerequisito: Configurar `DATABASE_URL` cloud en `.env.local`.
+_(Nota: Actualmente el sistema usa un bypass de sesión/tenancy en modo desarrollo para permitir pruebas sin DB)._
 
 ## Progreso por Etapa
 
@@ -37,16 +37,10 @@ Fase 42+ — Documents ⬜ Roadmap
 Fase 43+ — Billing DTE ⬜ Roadmap
 Fase 44+ — Outbox ⬜ Roadmap
 
-## Fases Completadas
-
-| Fase | Descripción                      | Commit  |
-| ---- | -------------------------------- | ------- |
-| 1-21 | Infraestructura base y hardening | —       |
-| 27   | Acotamiento estratégico MVP      | —       |
-| 28   | Normalización arquitectónica     | —       |
-| 29   | Limpieza post-auditoría          | —       |
-| 30   | Fixes post-auditoría v2          | —       |
-| 31   | Eliminación referencias Ecme     | de9456f |
+| Fase | Descripción                     | Commit |
+| ---- | ------------------------------- | ------ |
+| 1-31 | Infraestructura base y branding | —      |
+| 32   | Limpieza, Archivados y Bypasses | Actual |
 
 ## Estado de Módulos
 

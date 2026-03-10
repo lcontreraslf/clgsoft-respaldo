@@ -6,7 +6,7 @@ import Affix from '@/components/shared/Affix'
 import Card from '@/components/ui/Card'
 import Container from '@/components/shared/Container'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
-import { apiGetProductList } from '@/services/ProductService'
+// import { apiGetProductList } from '@/services/ProductService'
 import ProductSelectSection from './components/ProductSelectSection'
 import CustomerDetailSection from './components/CustomerDetailSection'
 import BillingAddressSection from './components/BillingAddressSection'
@@ -122,6 +122,7 @@ const OrderForm = (props: OrderFormProps) => {
 
     const { getTopGapValue } = useLayoutGap()
 
+    /*
     useSWR(
         [
             '/api/products',
@@ -150,6 +151,7 @@ const OrderForm = (props: OrderFormProps) => {
             },
         },
     )
+    */
 
     useEffect(() => {
         if (defaultProducts) {

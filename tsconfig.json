@@ -37,6 +37,7 @@
   ],
   "exclude": [
     "node_modules",
-    "Logo"
+    "Logo",
+    "src/documentation/archived"
   ]
 }

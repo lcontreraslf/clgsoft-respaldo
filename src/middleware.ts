@@ -15,10 +15,10 @@ const publicRoutes = Object.entries(_publicRoutes).map(([key]) => key)
 const authRoutes = Object.entries(_authRoutes).map(([key]) => key)
 
 const apiAuthPrefix = `${appConfig.apiPrefix}/auth`
-
 export default auth((req) => {
     const { nextUrl } = req
-    const isSignedIn = !!req.auth
+    const isDev = process.env.NODE_ENV === 'development'
+    const isSignedIn = isDev ? true : !!req.auth
 
     const isApiAuthRoute = nextUrl.pathname.startsWith(apiAuthPrefix)
     const isPublicRoute = publicRoutes.includes(nextUrl.pathname)
@@ -38,7 +38,7 @@ export default auth((req) => {
     }
 
     /** Redirect to authenticated entry path if signed in & path is public route */
-    if (!isSignedIn && !isPublicRoute) {
+    if (!isDev && !isSignedIn && !isPublicRoute) {
         let callbackUrl = nextUrl.pathname
         if (nextUrl.search) {
             callbackUrl += nextUrl.search

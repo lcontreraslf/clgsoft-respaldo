@@ -48,15 +48,17 @@ export const getCurrentOrganizationContext = async (): Promise<OrganizationConte
     const user = await getCurrentUserContext()
     if (!user) return null
 
-    // Fallback Mock para entornos sin DB activa (evita ECONNREFUSED local)
-    if (process.env.USE_DB !== 'true') {
-        return {
-            organization: {
-                id: 'org-mock-123',
-                name: 'Local Mock Organization',
-                slug: 'local-mock-org',
-            },
-            role: 'owner',
+    // Bypass solo en desarrollo: evita consultas a DB si no es necesario o es usuario dev
+    if (process.env.NODE_ENV === 'development') {
+        if (process.env.USE_DB !== 'true' || user.id === 'dev-user-id') {
+            return {
+                organization: {
+                    id: user.activeTenantId || '00000000-0000-0000-0000-000000000001',
+                    name: 'CLG Soft (Dev Mock)',
+                    slug: 'clg-soft-dev',
+                },
+                role: 'owner',
+            }
         }
     }
 

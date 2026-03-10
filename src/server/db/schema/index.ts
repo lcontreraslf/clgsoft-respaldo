@@ -99,38 +99,31 @@ export const auditLogs = pgTable('audit_logs', {
 })
 
 /**
- * Relaciones
+ * Relationships
  */
-export const organizationsRelations = relations(organizations, ({ many, one }) => ({
-    memberships: many(organizationMemberships),
-    settings: one(organizationSettings, {
-        fields: [organizations.id],
-        references: [organizationSettings.organizationId],
+export const organizationsRelations = relations(
+    organizations,
+    ({ many, one }) => ({
+        memberships: many(organizationMemberships),
+        settings: one(organizationSettings, {
+            fields: [organizations.id],
+            references: [organizationSettings.organizationId],
+        }),
     }),
-}))
+)
 
-export const organizationMembershipsRelations = relations(organizationMemberships, ({ one }) => ({
-    organization: one(organizations, {
-        fields: [organizationMemberships.organizationId],
-        references: [organizations.id],
+export const organizationMembershipsRelations = relations(
+    organizationMemberships,
+    ({ one }) => ({
+        organization: one(organizations, {
+            fields: [organizationMemberships.organizationId],
+            references: [organizations.id],
+        }),
     }),
-}))
+)
 
 /**
- * Tabla de Contactos
- */
-export const contacts = pgTable('contacts', {
-    id: uuid('id').defaultRandom().primaryKey(),
-    organizationId: uuid('organization_id')
-        .notNull()
-        .references(() => organizations.id, { onDelete: 'cascade' }),
-    name: varchar('name', { length: 255 }).notNull(),
-    email: varchar('email', { length: 255 }).notNull(),
-    createdAt: timestamp('created_at').defaultNow().notNull(),
-})
-
-/**
- * Tabla de Clientes
+ * Tabla de Clientes (Temporal - El módulo src/modules/crm depende de esta tabla)
  */
 export const customers = pgTable('customers', {
     id: uuid('id').defaultRandom().primaryKey(),
@@ -143,7 +136,7 @@ export const customers = pgTable('customers', {
 })
 
 /**
- * Tabla de Productos
+ * Tabla de Productos (Temporal - El módulo src/modules/ecommerce-dashboard depende de esta tabla)
  */
 export const products = pgTable('products', {
     id: uuid('id').defaultRandom().primaryKey(),
@@ -151,6 +144,6 @@ export const products = pgTable('products', {
         .notNull()
         .references(() => organizations.id, { onDelete: 'cascade' }),
     name: varchar('name', { length: 255 }).notNull(),
-    price: varchar('price', { length: 255 }), // Usamos varchar por simplicidad inicial, mock usa strings comúnmente en UI
+    price: varchar('price', { length: 255 }), 
     createdAt: timestamp('created_at').defaultNow().notNull(),
 })

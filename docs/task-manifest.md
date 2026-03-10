@@ -199,17 +199,20 @@
 
 ---
 
-## Fase 32 — Schema Drizzle: Primera Entidad Real
+## Fase 32 — Schema Drizzle: Primera Entidad Real [v]
 
-_Pendiente — Etapa 1_
+_Pendiente — Conectar DB cloud y crear tabla clients_
 
-- [ ] Verificar estado actual de tablas en DB
+- [x] Schema base (organizations, memberships, settings, audit_logs)
+- [x] Eliminar y archivar tablas del template (contacts, customers, products)
+- [x] Eliminar Docker local y preparar migración a PostgreSQL cloud
+- [ ] Conectar DATABASE_URL cloud (Próximo Paso)
 - [ ] Definir schema tabla `clients`
 - [ ] Contratos Zod con validación RUT chileno
 - [ ] `npm run db:push`
 - [ ] Verificar aislamiento `organization_id`
-- [ ] npm run typecheck ✅
-- [ ] npm run build ✅
+- [x] npm run typecheck ✅
+- [x] npm run build ✅
 
 ## Fase 33 — Módulo CRM Completo
 
