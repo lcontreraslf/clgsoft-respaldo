@@ -1,3 +1,6 @@
+import { config } from 'dotenv'
+config({ path: '.env.local' })
+
 import { defineConfig } from 'drizzle-kit'
 
 export default defineConfig({
@@ -5,9 +8,7 @@ export default defineConfig({
     out: './src/server/db/migrations',
     dialect: 'postgresql',
     dbCredentials: {
-        url:
-            process.env.DATABASE_URL ||
-            'postgresql://ddl:ddl_dev_pass@localhost:5432/clgsoft',
+        url: process.env.DATABASE_URL!,
     },
     verbose: true,
     strict: true,
