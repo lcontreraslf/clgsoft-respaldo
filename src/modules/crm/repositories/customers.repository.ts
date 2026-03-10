@@ -1,5 +1,5 @@
 import { db } from '@/server/db'
-import { customers } from '@/server/db/schema'
+import { clients } from '@/server/db/schema'
 import { eq, and, ilike, sql, asc } from 'drizzle-orm'
 
 export class CustomersRepository {
@@ -13,20 +13,20 @@ export class CustomersRepository {
         const { organizationId, limit = 10, offset = 0, query, orderBy } = params
 
         const baseWhere = and(
-            eq(customers.organizationId, organizationId),
-            query ? ilike(customers.name, `%${query}%`) : undefined
+            eq(clients.organizationId, organizationId),
+            query ? ilike(clients.name, `%${query}%`) : undefined
         )
 
-        const list = await db.query.customers.findMany({
+        const list = await db.query.clients.findMany({
             where: baseWhere,
             limit,
             offset,
-            orderBy: orderBy || asc(customers.createdAt)
+            orderBy: orderBy || asc(clients.createdAt)
         })
 
         const totalResult = await db
             .select({ count: sql<number>`count(*)` })
-            .from(customers)
+            .from(clients)
             .where(baseWhere)
 
         return {
@@ -36,29 +36,29 @@ export class CustomersRepository {
     }
     
     async getById(id: string, organizationId: string) {
-        return db.query.customers.findFirst({
-            where: and(eq(customers.id, id), eq(customers.organizationId, organizationId))
+        return db.query.clients.findFirst({
+            where: and(eq(clients.id, id), eq(clients.organizationId, organizationId))
         })
     }
 
     async create(organizationId: string, data: any) {
-        const [result] = await db.insert(customers).values({ ...data, organizationId }).returning()
+        const [result] = await db.insert(clients).values({ ...data, organizationId }).returning()
         return result
     }
 
     async update(id: string, organizationId: string, data: any) {
         const [result] = await db
-            .update(customers)
+            .update(clients)
             .set(data)
-            .where(and(eq(customers.id, id), eq(customers.organizationId, organizationId)))
+            .where(and(eq(clients.id, id), eq(clients.organizationId, organizationId)))
             .returning()
         return result
     }
 
     async delete(id: string, organizationId: string) {
         const [result] = await db
-            .delete(customers)
-            .where(and(eq(customers.id, id), eq(customers.organizationId, organizationId)))
+            .delete(clients)
+            .where(and(eq(clients.id, id), eq(clients.organizationId, organizationId)))
             .returning()
         return result
     }
