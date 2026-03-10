@@ -1,80 +1,62 @@
-import { customersRepository } from '../repositories/customers.repository'
+import { getCustomersRepository } from '../repositories'
 import {
     createCustomerSchema,
     updateCustomerSchema,
 } from '../contracts/customers.contract'
 import { activityLogger } from '@/server/logging/activity'
-import type { OrganizationContext } from '@/server/tenancy'
+import { 
+    requireOrganizationContext, 
+    type OrganizationContext 
+} from '@/server/tenancy'
 import type { CreateCustomerDTO, UpdateCustomerDTO } from '../types'
 
-import { userDetailData } from '@/mock/data/usersData'
-import wildCardSearch from '@/utils/wildCardSearch'
-import sortBy, { Primer } from '@/utils/sortBy'
-import paginate from '@/utils/paginate'
-
 export class CustomersService {
-    // ─── Mock-aware: lista paginada (reemplaza @/server/actions/getCustomers) ───
+    /**
+     * Obtener instancia del repositorio (Mock o DB)
+     */
+    private get repository() {
+        return getCustomersRepository()
+    }
+
+    /**
+     * Mantenido por compatibilidad con la UI.
+     * Delega al repositorio real/mock según configuración.
+     */
     async getCustomersMock(params: {
         [key: string]: string | string[] | undefined
     }) {
+        const ctx = await requireOrganizationContext()
+        
         const {
             pageIndex = '1',
             pageSize = '10',
-            sortKey = '',
-            order,
             query,
+            sortKey,
+            order,
         } = params
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const customers = userDetailData as any[]
+        const limit = parseInt(pageSize as string) || 10
+        const page = parseInt(pageIndex as string) || 1
+        const offset = (page - 1) * limit
 
-        let data = structuredClone(customers)
-        let total = customers.length
-
-        if (sortKey) {
-            if (sortKey !== 'totalSpending') {
-                data.sort(
-                    sortBy((sortKey || '') as string, order === 'desc', (a) =>
-                        (a as string).toUpperCase(),
-                    ),
-                )
-            } else {
-                data.sort(
-                    sortBy(sortKey as string, order === 'desc', parseInt as Primer),
-                )
-            }
-        }
-
-        if (query) {
-            data = wildCardSearch(data, query as string)
-            total = data.length
-        }
-
-        data = paginate(
-            data,
-            parseInt(pageSize as string),
-            parseInt(pageIndex as string),
-        )
-
-        return {
-            list: data,
-            total: total,
-        }
+        return this.getAll(ctx, {
+            limit,
+            offset,
+            query: query as string,
+            orderBy: sortKey ? { [sortKey as string]: order } : undefined
+        })
     }
 
-    // ─── Mock-aware: detalle por ID (reemplaza @/server/actions/getCustomer) ───
+    /**
+     * Mantenido por compatibilidad con la UI.
+     * Delega al repositorio real/mock según configuración.
+     */
     async getCustomerMock(id: string) {
-        const user = userDetailData.find((user) => user.id === id)
-
-        if (!user) {
-            return {}
-        }
-
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return user as any
+        const ctx = await requireOrganizationContext()
+        return this.getById(ctx, id)
     }
 
-    // ─── Métodos con repositorio real (multi-tenant) ───────────────────────────
+    // ─── Métodos Unificados (Delegan al Repositorio Factory) ───────────────────
 
     async getAll(ctx: OrganizationContext, params: {
         limit?: number
@@ -82,20 +64,20 @@ export class CustomersService {
         query?: string
         orderBy?: any
     }) {
-        return customersRepository.getAll({
+        return this.repository.getAll({
             organizationId: ctx.organization.id,
             ...params,
         })
     }
 
     async getById(ctx: OrganizationContext, id: string) {
-        return customersRepository.getById(id, ctx.organization.id)
+        return this.repository.getById(id, ctx.organization.id)
     }
 
     async create(ctx: OrganizationContext, data: CreateCustomerDTO, userId: string) {
         const validatedData = createCustomerSchema.parse(data)
         
-        const customer = await customersRepository.create(
+        const customer = await this.repository.create(
             ctx.organization.id,
             validatedData,
         )
@@ -111,10 +93,10 @@ export class CustomersService {
         return customer
     }
 
-    async update(ctx: OrganizationContext, id: string, data: UpdateCustomerDTO, userId: string) {
+    async update(ctx: OrganizationContext, id: string, data: Partial<UpdateCustomerDTO>, userId: string) {
         const validatedData = updateCustomerSchema.parse(data)
 
-        const customer = await customersRepository.update(id, ctx.organization.id, validatedData)
+        const customer = await this.repository.update(id, ctx.organization.id, validatedData)
 
         if (customer) {
             await activityLogger.log(ctx, {
@@ -130,7 +112,7 @@ export class CustomersService {
     }
 
     async delete(ctx: OrganizationContext, id: string, userId: string) {
-        const customer = await customersRepository.delete(id, ctx.organization.id)
+        const customer = await this.repository.delete(id, ctx.organization.id)
 
         if (customer) {
             await activityLogger.log(ctx, {

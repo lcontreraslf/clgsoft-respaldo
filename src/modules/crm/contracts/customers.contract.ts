@@ -36,12 +36,12 @@ function normalizeRut(rut: string): string {
 }
 
 export const customerSchema = z.object({
-    id: z.string().uuid(),
-    organizationId: z.string().uuid(),
-    name: z.string().min(1, 'Name is required'),
-    email: z.string().email('Invalid email address'),
-    rut: z.string().min(1, 'RUT requerido').refine(validateRut, { message: 'RUT inválido' }),
-    createdAt: z.date(),
+  id: z.string().uuid(),
+  organizationId: z.string().uuid(),
+  name: z.string().min(1, 'Name is required'),
+  email: z.string().email('Invalid email address'),
+  rut: z.string().min(1, 'RUT requerido').refine(validateRut, { message: 'RUT inválido' }),
+  createdAt: z.date(),
 })
 
 export const createCustomerSchema = z.object({
