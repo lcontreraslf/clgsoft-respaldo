@@ -1,13 +1,13 @@
 import CustomerDetails from '@/modules/crm/ui/customers/customer-details/[id]/_components/CustomerDetails'
 import NoUserFound from '@/assets/svg/NoUserFound'
-import getCustomer from '@/server/actions/getCustomer'
+import { customersService } from '@/modules/crm/services/customers.service'
 import isEmpty from 'lodash/isEmpty'
 import type { PageProps } from '@/@types/common'
 
 export default async function Page(props: { params: Promise<{ id: string }> }) {
     const params = await props.params
 
-    const data = await getCustomer(params)
+    const data = await customersService.getCustomerMock(params.id)
 
     if (isEmpty(data)) {
         return (

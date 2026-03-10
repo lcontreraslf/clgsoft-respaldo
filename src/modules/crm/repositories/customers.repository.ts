@@ -41,8 +41,8 @@ export class CustomersRepository {
         })
     }
 
-    async create(data: any) {
-        const [result] = await db.insert(customers).values(data).returning()
+    async create(organizationId: string, data: any) {
+        const [result] = await db.insert(customers).values({ ...data, organizationId }).returning()
         return result
     }
 

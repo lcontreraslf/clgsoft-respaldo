@@ -5,12 +5,12 @@ import CustomerListTable from './_components/CustomerListTable'
 import CustomerListActionTools from './_components/CustomerListActionTools'
 import CustomersListTableTools from './_components/CustomersListTableTools'
 import CustomerListSelected from './_components/CustomerListSelected'
-import getCustomers from '@/server/actions/getCustomers'
+import { customersService } from '@/modules/crm/services/customers.service'
 import type { PageProps } from '@/@types/common'
 
 export default async function Page({ searchParams }: PageProps) {
     const params = await searchParams
-    const data = await getCustomers(params)
+    const data = await customersService.getCustomersMock(params)
 
     return (
         <CustomerListProvider customerList={data.list}>

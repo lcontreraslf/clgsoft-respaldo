@@ -10,7 +10,6 @@ export const customerSchema = z.object({
 
 export const createCustomerSchema = customerSchema.omit({
     id: true,
-    organizationId: true,
     createdAt: true,
 })
 
