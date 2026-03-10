@@ -199,20 +199,16 @@
 
 ---
 
-## Fase 32 — Schema Drizzle: Primera Entidad Real [v]
-
-_Pendiente — Conectar DB cloud y crear tabla clients_
+## Fase 32 — Schema Drizzle: División por Dominio [x]
 
 - [x] Schema base (organizations, memberships, settings, audit_logs)
 - [x] Eliminar y archivar tablas del template (contacts, customers, products)
 - [x] Eliminar Docker local y preparar migración a PostgreSQL cloud
-- [ ] Conectar DATABASE_URL cloud (Próximo Paso)
-- [ ] Definir schema tabla `clients`
-- [ ] Contratos Zod con validación RUT chileno
-- [ ] `npm run db:push`
-- [ ] Verificar aislamiento `organization_id`
-- [x] npm run typecheck ✅
-- [x] npm run build ✅
+- [x] Definir schema tabla `clients` (CRM), `projects`, `tasks` (Workspace)
+- [x] Dividir schema por dominio: `core.ts`, `crm.ts`, `workspace.ts`, `governance.ts`
+- [x] Re-exportar todo desde `src/server/db/schema/index.ts`
+- [x] typecheck y build: 0 errores ✅
+- Commit: `bede04a`
 
 ## Fase 33 — Normalización Módulo CRM [x]
 
@@ -262,3 +258,12 @@ _Pendiente — Conectar DB cloud y crear tabla clients_
 - [x] Documentar división schema Drizzle por dominio (core/crm/workspace/governance)
 - [x] Ejemplo implementación tabla clients con índices
 
+
+## Fase 38 — Conexión y Migración DB Cloud [ ]
+
+- [ ] Validar conectividad con Neon Database (DATABASE_URL)
+- [ ] Ejecutar `npx drizzle-kit push` para crear tablas reales
+- [ ] Implementar validación RUT chileno en `customers.contract.ts`
+- [ ] Migrar lógica de Repositorios (Mock -> DB) habilitando `USE_DB=true`
+- [ ] Verificar aislamiento de datos por `organization_id` en entorno real
+- [ ] ⚠️ Pendiente: `delete()` en `CustomersRepository` hace hard delete. Migrar a soft delete (`deletedAt`) al conectar DB real.
