@@ -4,6 +4,11 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    logging: {
+        fetches: {
+            fullUrl: false,
+        },
+    },
     async headers() {
         return [
             {

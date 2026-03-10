@@ -1,3 +1,5 @@
+'use client'
+
 import Container from '@/components/shared/Container'
 import AdaptiveCard from '@/components/shared/AdaptiveCard'
 import Tag from '@/components/ui/Tag'

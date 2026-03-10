@@ -1,8 +1,8 @@
 import Container from '@/components/shared/Container'
-import ActivityLog from '@/app/(protected-pages)/concepts/account/activity-log/_components/ActivityLog'
-import ActivityLogProvider from '@/app/(protected-pages)/concepts/account/activity-log/_components/ActivityLogProvider'
+import ActivityLog from '@/modules/governance/ui/activity-log/_components/ActivityLog'
+import ActivityLogProvider from '@/modules/governance/ui/activity-log/_components/ActivityLogProvider'
 import getLogs from '@/server/actions/getLogs'
-import type { Activities } from '@/app/(protected-pages)/concepts/account/activity-log/types'
+import type { Activities } from '@/modules/governance/ui/activity-log/types'
 
 export default async function AuditLogsPage() {
     const resp = await getLogs(1, 3)

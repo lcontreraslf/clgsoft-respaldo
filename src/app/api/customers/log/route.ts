@@ -4,7 +4,7 @@ import { customerActivityLog } from '@/mock/data/logData'
 import { withAuth } from '@/server/lib/api-guard'
 
 export async function GET() {
-    const auth = await withAuth()
+    const auth = await withAuth({ requireOrganization: true })
     if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status })
 
     try {

@@ -1,4 +1,4 @@
-import CustomerEdit from '@/app/(protected-pages)/concepts/customers/customer-edit/[id]/_components/CustomerEdit'
+import CustomerEdit from '@/modules/crm/ui/customers/customer-edit/[id]/_components/CustomerEdit'
 import NoUserFound from '@/assets/svg/NoUserFound'
 import getCustomer from '@/server/actions/getCustomer'
 import isEmpty from 'lodash/isEmpty'

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { productsRepository } from '@/modules/products/repositories/products.repository'
+import { productsService } from '@/modules/products/services/products.service'
 import { withAuth } from '@/server/lib/api-guard'
 
 export async function GET() {
@@ -8,8 +8,10 @@ export async function GET() {
         return NextResponse.json({ error: auth.error }, { status: auth.status })
     }
     
-    const { organization } = auth
-    const products = await productsRepository.getAll(organization!.id)
+    const { organization, session } = auth
+    const products = await productsService.getAll(
+        { organization: organization!, role: 'admin' }
+    )
     
     return NextResponse.json(products)
 }

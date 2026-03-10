@@ -1,5 +1,5 @@
-import ScrumBoardProvider from '@/app/(protected-pages)/concepts/projects/scrum-board/_components/ScrumBoardProvider'
-import Board from '@/app/(protected-pages)/concepts/projects/scrum-board/_components/Board'
+import ScrumBoardProvider from '@/modules/workspace/ui/projects/scrum-board/_components/ScrumBoardProvider'
+import Board from '@/modules/workspace/ui/projects/scrum-board/_components/Board'
 import getScrumboardData from '@/server/actions/getScrumboardData'
 import getSrcumboardMembers from '@/server/actions/getSrcumboardMembers'
 

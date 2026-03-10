@@ -1,9 +1,10 @@
 {
   "name": "ecme-next",
   "version": "1.2.7",
+  "type": "module",
   "private": true,
   "scripts": {
-    "dev": "concurrently \"next dev --turbopack\" \"wait-on http://localhost:3000 && open-cli http://localhost:3000\"",
+    "dev": "concurrently --raw \"next dev --turbopack\" \"wait-on http://localhost:3000 && open-cli http://localhost:3000\"",
     "prebuild": "npx tsx scripts/tenant-audit.ts",
     "build": "next build",
     "gcp-build": "NODE_OPTIONS='--max-old-space-size=8192' npm run build",

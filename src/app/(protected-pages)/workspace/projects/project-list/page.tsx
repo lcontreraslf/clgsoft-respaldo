@@ -1,6 +1,6 @@
-import ProjectListProvider from '@/app/(protected-pages)/concepts/projects/project-list/_components/ProjectListProvider'
-import ProjectListHeader from '@/app/(protected-pages)/concepts/projects/project-list/_components/ProjectListHeader'
-import ProjectListContent from '@/app/(protected-pages)/concepts/projects/project-list/_components/ProjectListContent'
+import ProjectListProvider from '@/modules/workspace/ui/projects/project-list/_components/ProjectListProvider'
+import ProjectListHeader from '@/modules/workspace/ui/projects/project-list/_components/ProjectListHeader'
+import ProjectListContent from '@/modules/workspace/ui/projects/project-list/_components/ProjectListContent'
 import getProjects from '@/server/actions/getProjects'
 import getSrcumboardMembers from '@/server/actions/getSrcumboardMembers'
 

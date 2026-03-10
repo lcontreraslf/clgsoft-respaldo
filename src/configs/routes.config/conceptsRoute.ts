@@ -160,29 +160,6 @@ const conceptsRoute: Routes = {
         },
         dynamicRoute: true,
     },
-    '/concepts/orders/order-details/[slug]': {
-        key: 'concepts.orders.orderDetails',
-        authority: [OWNER, ADMIN, MEMBER, VIEWER],
-        meta: {
-            header: {
-                contained: true,
-                title: lazy(
-                    () =>
-                        import(
-                            '@/app/(protected-pages)/concepts/orders/order-details/[id]/_components/OrderDetailHeader'
-                        ),
-                ),
-                extraHeader: lazy(
-                    () =>
-                        import(
-                            '@/app/(protected-pages)/concepts/orders/order-details/[id]/_components/OrderDetailHeaderExtra'
-                        ),
-                ),
-            },
-            pageContainerType: 'contained',
-        },
-        dynamicRoute: true,
-    },
     '/concepts/account/settings': {
         key: 'concepts.account.settings',
         authority: [OWNER, ADMIN, MEMBER, VIEWER],

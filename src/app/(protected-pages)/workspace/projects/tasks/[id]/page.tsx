@@ -1,5 +1,5 @@
-import IssueProvider from '@/app/(protected-pages)/concepts/projects/tasks/[id]/_components/IssueProvider'
-import Issue from '@/app/(protected-pages)/concepts/projects/tasks/[id]/_components/Issue'
+import IssueProvider from '@/modules/workspace/ui/projects/tasks/[id]/_components/IssueProvider'
+import Issue from '@/modules/workspace/ui/projects/tasks/[id]/_components/Issue'
 import NotFound from '@/components/shared/NotFound'
 import getTask from '@/server/actions/getTask'
 import getSrcumboardMembers from '@/server/actions/getSrcumboardMembers'

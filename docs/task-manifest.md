@@ -146,3 +146,31 @@
 - [x] Corregir resaltado (highlight) azul en Dashboard, Projects y subsecciones [x]
 - [x] Corregir resaltado (highlight) azul en CRM, Talent, Marketing y Governance [x]
 - [x] Configurar apertura automática del navegador con `npm run dev` (Concurrent + Wait-on) [x]
+
+## Fase 27 — Acotamiento Estratégico del MVP
+
+- [x] Auditoría previa completada (Paso 1)
+- [x] Documentación estratégica actualizada (Paso 2)
+- [x] Rename `customers/` → `crm/` en `src/modules/` + import actualizado
+- [x] Carpeta `modules/_roadmap/` creada con README
+- [x] Módulos `workspace/`, `team/`, `governance/` inicializados en `src/modules/`
+- [x] Redirects agregados en rutas `marketing/` y `talent-hr/`
+- [x] `npm run typecheck` ✅
+- [x] `npm run build` ✅
+
+---
+
+## Fase 28 — Normalización Arquitectónica y Restauración de Dashboard [x]
+
+- [x] Auditoría de navegación y restoration de Dashboard completada
+- [x] Restaurar Dashboard Ecommerce (Módulos y Páginas) y Analytics
+- [x] Limpiar navegación duplicada y corregir ruteo de Sidebar (Infinite Loop fix)
+- [x] Consolidar 'Workspace > Dashboard' como entrada principal de Ecommerce
+- [x] Eliminar redundancia de la sección 'DASHBOARD' del template
+- [x] `npm run typecheck` ✅
+
+## Fase 29 — Estabilización de Navegación y Repositorio [/]
+
+- [x] Eliminar archivos temporales de la raíz
+- [x] Actualizar `docs/roadmap.md` y `docs/task-manifest.md`
+- [ ] Protocolo 'Actualiza Repo' completado

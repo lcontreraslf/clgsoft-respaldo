@@ -1,26 +1,38 @@
-# Ecme - La Plantilla Web Definitiva para Next.js y TypeScript
+# CLG Soft — Plataforma SaaS B2B
 
-Ecme es una plantilla de panel de administración moderna y receptiva construida con Next.js y TypeScript. Diseñada para proporcionar una plataforma altamente personalizable y fácil de usar para construir interfaces de administración, incluye una variedad de componentes reutilizables, páginas prediseñadas y características dinámicas.
+Plataforma de gestión para empresas de servicios en Chile.
+Construida con Next.js 15, TypeScript 5, Drizzle ORM y Postgres.
 
-Esta plantilla es perfecta para desarrollar paneles de administración, aplicaciones web, sistemas CRM, backends de comercio electrónico y más. Ya sea que estés construyendo un panel de administración a pequeña escala o una aplicación empresarial a gran escala, Ecme está diseñada para ser flexible y escalable.
+## Stack Tecnológico
 
-Características Clave:
+- **Framework:** Next.js 15 (App Router) + React 19
+- **Lenguaje:** TypeScript 5 (Strict Mode)
+- **Estilos:** Tailwind CSS 4
+- **Auth:** Auth.js v5
+- **ORM:** Drizzle ORM + Postgres
+- **Infraestructura:** Docker + Kamal
 
-- **Framework Next.js**: Construido con el potente framework Next.js, ofreciendo renderizado del lado del servidor (SSR) de forma nativa.
-- **Diseño Receptivo**: Optimizado para todos los tamaños de pantalla y dispositivos.
-- **Modo Oscuro/Claro**: Cambia fácilmente entre temas claros y oscuros.
-- **Temas Configurables**: Personaliza colores, diseños y más para adaptarse a tus necesidades.
-- **Construido con TypeScript**: Asegura una verificación de tipos robusta y un desarrollo rápido.
-- **Soporte Multi-idioma**: Agrega y gestiona fácilmente múltiples idiomas.
-- **Soporte RTL**: Soporte completo de derecha a izquierda para idiomas como el árabe o el hebreo.
-- **Arquitectura de Componentes Tailwind**: Componentes reutilizables para agilizar tu proceso de desarrollo.
+## Módulos Activos (Etapa 1)
 
----
+- `crm` — Gestión de clientes (RUT chileno, giro SII)
+- `workspace` — Proyectos y tareas (Kanban)
+- `team` — Equipo interno
+- `governance` — Auditoría y roles
 
-### Demo
+## Documentación
 
-Consulta la [Demo en vivo](https://ecme-react.themenate.net/) para explorar la plantilla en acción.
+- [Arquitectura](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+- [Reglas de Desarrollo](docs/reglas-de-desarrollo.md)
+- [Modelo de Datos](docs/data-model/saas-b2b-core.md)
+- [Módulos en Roadmap](docs/data-model/roadmap-modules.md)
+- [Task Manifest](docs/task-manifest.md)
 
-### Guía
+## Desarrollo Local
 
-Visita nuestra [Documentación en línea](https://ecme-react.themenate.net/guide/documentation/introduction) para guías detalladas, instrucciones de configuración y opciones de personalización.
+```bash
+cp .env.example .env.local
+npm install
+npm run db:push
+npm run dev
+```

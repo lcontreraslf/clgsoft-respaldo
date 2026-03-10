@@ -36,3 +36,11 @@
 - Tailwind CSS 4 para estilos.
 - Auth.js v5 para autenticación.
 - Uso de `z.infer` para evitar redundancia de tipos.
+
+## 6. Principio de Acotamiento del MVP
+
+- **Construir**: Solo módulos Etapa 1 (`crm`, `workspace`, `team`, `governance`)
+- **Congelado**: Etapa 2 y 3 sin código activo hasta validación real
+- **Permitido**: Documentar y diseñar schema en `docs/`
+- **Prohibido**: Implementar `talent-hr` o `marketing` sin demanda validada
+- `modules/_roadmap/` es solo documentación de intención, nunca código activo
