@@ -9,6 +9,13 @@ const workspaceRoute: Routes = {
             pageContainerType: 'contained',
         },
     },
+    '/workspace/projects': {
+        key: 'workspace.projects',
+        authority: [OWNER, ADMIN, MEMBER, VIEWER],
+        meta: {
+            pageContainerType: 'contained',
+        },
+    },
     '/workspace/projects/scrum-board': {
         key: 'workspace.projects.scrumBoard',
         authority: [OWNER, ADMIN, MEMBER, VIEWER],
@@ -31,7 +38,7 @@ const workspaceRoute: Routes = {
             pageContainerType: 'contained',
         },
     },
-    '/workspace/projects/project-details/[slug]': {
+    '/workspace/projects/project-details/[id]': {
         key: 'workspace.projects.projectDetails',
         authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {
@@ -44,7 +51,7 @@ const workspaceRoute: Routes = {
         key: 'workspace.projects.projectTasks',
         authority: [OWNER, ADMIN, MEMBER, VIEWER],
     },
-    '/workspace/projects/tasks/[slug]': {
+    '/workspace/projects/tasks/[id]': {
         key: 'workspace.projects.projectIssue',
         authority: [OWNER, ADMIN, MEMBER, VIEWER],
         meta: {

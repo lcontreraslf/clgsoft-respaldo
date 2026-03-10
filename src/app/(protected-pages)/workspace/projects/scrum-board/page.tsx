@@ -1,11 +1,11 @@
 import ScrumBoardProvider from '@/modules/workspace/ui/projects/scrum-board/_components/ScrumBoardProvider'
 import Board from '@/modules/workspace/ui/projects/scrum-board/_components/Board'
 import getScrumboardData from '@/server/actions/getScrumboardData'
-import getSrcumboardMembers from '@/server/actions/getSrcumboardMembers'
+import getScrumboardMembers from '@/server/actions/getScrumboardMembers'
 
 export default async function Page() {
     const data = await getScrumboardData()
-    const projectMembers = await getSrcumboardMembers()
+    const projectMembers = await getScrumboardMembers()
 
     return (
         <ScrumBoardProvider data={data} projectMembers={projectMembers}>

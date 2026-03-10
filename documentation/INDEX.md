@@ -68,3 +68,11 @@ Script de logging para migraciones. Sin uso activo confirmado.
 - Eliminadas rutas huérfanas de routes.config
 - Agregadas rutas físicas faltantes `/crm/clients/details/[id]` y `/crm/clients/edit/[id]`
 - Grupo DASHBOARD removido del menú de navegación
+
+## Fase 30 — Fixes Post-Auditoría v2
+
+- Corregido `[slug]` → `[id]` en workspaceRoute.ts
+- Agregada ruta `/workspace/projects` faltante
+- Corregido typo `getSrcumboardMembers` → `getScrumboardMembers`
+- Archivados configs de navegación huérfanos (dashboards, marketing, talent, concepts)
+- Limpiado protectedRoutes legacy (uiComponents, authDemo, guide)

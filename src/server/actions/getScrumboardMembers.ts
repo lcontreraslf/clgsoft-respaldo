@@ -1,6 +1,6 @@
 import { usersData } from '@/mock/data/usersData'
 
-const getSrcumboardMembers = async () => {
+const getScrumboardMembers = async () => {
     const borderMembersId = ['3', '2', '4', '7', '1', '10', '9']
     const participantMembers = usersData.filter((user) =>
         borderMembersId.includes(user.id),
@@ -11,4 +11,4 @@ const getSrcumboardMembers = async () => {
     }
 }
 
-export default getSrcumboardMembers
+export default getScrumboardMembers

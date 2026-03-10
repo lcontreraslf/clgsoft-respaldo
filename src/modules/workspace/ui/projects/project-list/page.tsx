@@ -2,11 +2,11 @@ import ProjectListProvider from './_components/ProjectListProvider'
 import ProjectListHeader from './_components/ProjectListHeader'
 import ProjectListContent from './_components/ProjectListContent'
 import getProjects from '@/server/actions/getProjects'
-import getSrcumboardMembers from '@/server/actions/getSrcumboardMembers'
+import getScrumboardMembers from '@/server/actions/getScrumboardMembers'
 
 export default async function Page() {
     const projectList = await getProjects()
-    const projectMembers = await getSrcumboardMembers()
+    const projectMembers = await getScrumboardMembers()
 
     return (
         <ProjectListProvider
