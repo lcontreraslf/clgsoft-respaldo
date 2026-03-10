@@ -18,12 +18,12 @@ const Split = ({ children, content, ...rest }: SplitProps) => {
                     />
                     <div className="text-center max-w-[550px]">
                         <h1 className="text-neutral">
-                            The easiest way to build your admin app
+                            La plataforma SaaS para empresas de servicios
                         </h1>
                         <p className="text-neutral opacity-80 mx-auto mt-8 font-semibold">
-                            Experience seamless project management with Ecme.
-                            Simplify your workflow, and achieve your goals
-                            efficiently with our powerful and intuitive tools.
+                            Gestiona tus clientes, proyectos y equipos en una
+                            sola plataforma. Optimiza tus procesos y escala tu
+                            negocio con CLG Soft.
                         </p>
                     </div>
                 </div>

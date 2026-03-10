@@ -76,3 +76,11 @@ Script de logging para migraciones. Sin uso activo confirmado.
 - Corregido typo `getSrcumboardMembers` → `getScrumboardMembers`
 - Archivados configs de navegación huérfanos (dashboards, marketing, talent, concepts)
 - Limpiado protectedRoutes legacy (uiComponents, authDemo, guide)
+
+## Fase 31 — Eliminación de Referencias al Template Ecme
+
+- package.json → name: "clg-soft", version: "1.0.0"
+- APP_NAME → "CLG Soft"
+- page-meta.config.ts → title y description actualizados
+- Split.tsx → texto actualizado a español
+- Landing pages archivadas en documentation/pages/landing/
