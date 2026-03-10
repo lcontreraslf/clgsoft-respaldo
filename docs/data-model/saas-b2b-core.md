@@ -160,3 +160,67 @@ Este documento define el modelo de datos base (12 tablas) diseñado para un SaaS
 ---
 
 _Referencia para el desarrollo del primer módulo real: `clients`._
+
+---
+
+## 5. Decisiones Técnicas Aprobadas (Revisión Arquitectónica)
+
+### 5.1 Índices Compuestos (Crítico para Escalabilidad)
+
+Obligatorios en todas las tablas al implementar schema Drizzle:
+
+- **Todas las tablas:** índice compuesto `(organization_id, id)`
+- **Task:** índice compuesto `(organization_id, project_id, status)`
+- **AuditLog:** índice compuesto `(organization_id, created_at)`
+- **Client:** índice compuesto `(organization_id, rut)`
+
+### 5.2 Campos Adicionales Aprobados
+
+- **OrganizationSettings:** agregar `timezone` (default: `'America/Santiago'`) y `currency` (default: `'CLP'`)
+- **Document:** agregar `checksum` varchar(64) para verificación SHA-256 e integridad de archivos en storage
+
+### 5.3 Localización Chile — RUT
+
+- Almacenar RUT sin puntos ni guión en DB (ej: `12345678K`)
+- Validación de formato y dígito verificador en capa Zod (contracts)
+- NO validar RUT en constraints de DB, solo en aplicación
+- Facilita búsquedas y evita inconsistencias de formato
+
+### 5.4 Validación de Negocio — ProjectMember
+
+- Todo `ProjectMember` debe ser obligatoriamente un `OrganizationMembership` activo
+- Esta validación vive en workspace Service, no en DB
+- El Service debe verificar membresía antes de crear `ProjectMember`
+
+### 5.5 Schema Drizzle — División por Dominio
+
+Al implementar la DB, dividir `src/server/db/schema/` así:
+
+- `core.ts` → organizations, users, memberships, settings
+- `crm.ts` → clients
+- `workspace.ts` → projects, tasks, project_members, time_entries
+- `governance.ts` → audit_logs, events_outbox
+
+### 5.6 Ejemplo de Implementación Cliente (Chile)
+
+```typescript
+// src/server/db/schema/crm.ts
+export const clients = pgTable("crm_clients", {
+    id: uuid("id").primaryKey().defaultRandom(),
+    organizationId: uuid("organization_id")
+        .references(() => organizations.id).notNull(),
+    name: varchar("name", { length: 255 }).notNull(),
+    rut: varchar("rut", { length: 12 }),  // Formato: 12345678K
+    giro: text("giro"),                    // Actividad económica SII
+    email: varchar("email", { length: 255 }),
+    phone: varchar("phone", { length: 20 }),
+    notes: text("notes"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+    deletedAt: timestamp("deleted_at"),
+}, (table) => ({
+    orgIdx: index("clients_org_idx").on(table.organizationId),
+    rutIdx: index("clients_rut_idx").on(table.organizationId, table.rut),
+}))
+```
+

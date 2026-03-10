@@ -1,15 +1,14 @@
 import IssueProvider from './_components/IssueProvider'
 import Issue from './_components/Issue'
 import NotFound from '@/components/shared/NotFound'
-import getTask from '@/server/actions/getTask'
-import getScrumboardMembers from '@/server/actions/getScrumboardMembers'
+import { workspaceService } from '@/modules/workspace/services/workspace.service'
 import isEmpty from 'lodash/isEmpty'
 
 export default async function Page(props: { params: Promise<{ id: string }> }) {
     const params = await props.params
 
-    const data = await getTask(params)
-    const memberList = await getScrumboardMembers()
+    const data = await workspaceService.getTaskMock(params)
+    const memberList = await workspaceService.getMembersMock()
 
     if (isEmpty(data)) {
         return (

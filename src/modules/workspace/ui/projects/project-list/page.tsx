@@ -1,12 +1,11 @@
 import ProjectListProvider from './_components/ProjectListProvider'
 import ProjectListHeader from './_components/ProjectListHeader'
 import ProjectListContent from './_components/ProjectListContent'
-import getProjects from '@/server/actions/getProjects'
-import getScrumboardMembers from '@/server/actions/getScrumboardMembers'
+import { workspaceService } from '@/modules/workspace/services/workspace.service'
 
 export default async function Page() {
-    const projectList = await getProjects()
-    const projectMembers = await getScrumboardMembers()
+    const projectList = await workspaceService.getProjectsMock()
+    const projectMembers = await workspaceService.getMembersMock()
 
     return (
         <ProjectListProvider
