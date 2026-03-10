@@ -27,12 +27,20 @@ Construida con Next.js 15, TypeScript 5, Drizzle ORM y Postgres.
 - [Modelo de Datos](docs/data-model/saas-b2b-core.md)
 - [Módulos en Roadmap](docs/data-model/roadmap-modules.md)
 - [Task Manifest](docs/task-manifest.md)
+- [Estado de Desarrollo](docs/development-status.md)
 
 ## Desarrollo Local
 
 ```bash
-cp .env.example .env.local
+# 1. Instalar dependencias
 npm install
+
+# 2. Configurar variables de entorno
+cp .env.example .env.local
+
+# 3. Crear tablas en DB
 npm run db:push
+
+# 4. Iniciar servidor de desarrollo
 npm run dev
 ```

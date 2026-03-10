@@ -23,7 +23,7 @@ El sistema está diseñado para ser multi-tenant desde su base.
 1. **PROHIBIDO** importar `db` directamente en componentes de la UI o páginas de `src/app`.
 2. Todo acceso a datos debe pasar por un **Repository** dentro de un módulo (`src/modules/*/repositories`).
 3. Los repositories deben aceptar `organizationId` para garantizar el aislamiento de datos.
-4. Para la convivencia con mocks, se utiliza un patrón de factoría (`getDomainRepository()`) que decide qué implementación usar según variables de entorno (`NEXT_PUBLIC_USE_DB`).
+4. Para la convivencia con mocks, se utiliza un patrón de factoría (`getDomainRepository()`) que decide qué implementación usar según variables de entorno (`USE_DB`).
 
 ## 🚀 Comandos Útiles
 
@@ -36,5 +36,5 @@ El sistema está diseñado para ser multi-tenant desde su base.
 
 ```env
 DATABASE_URL="postgres://user:password@localhost:5432/dbname"
-NEXT_PUBLIC_USE_DB="false" # Cambiar a true para usar implementaciones de DB
+USE_DB="false" # Cambiar a true para usar implementaciones de DB
 ```

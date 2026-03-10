@@ -5,7 +5,7 @@ Este documento registra decisiones críticas sobre la evolución del esquema y l
 ## Estrategia de Migración (Shadow Migration)
 
 1. **Fase Mock**: Los repositorios devuelven datos estáticos (situación actual).
-2. **Fase Dual (NEXT_PUBLIC_USE_DB)**: Posibilidad de conmutar entre Mock y DB mediante variable de entorno.
+2. **Fase Dual (USE_DB)**: Posibilidad de conmutar entre Mock y DB mediante variable de entorno.
 3. **Fase Native**: Los repositorios usan exclusivamente Drizzle/Postgres.
 
 ## Próximos Cambios en el Esquema
