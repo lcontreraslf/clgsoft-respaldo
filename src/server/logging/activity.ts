@@ -17,7 +17,7 @@ export const activityLogger = {
             action: string
             entityType: string
             entityId?: string
-            metadata?: Record<string, any>
+            metadata?: Record<string, unknown>
         }
     ) {
         if (process.env.USE_DB !== 'true') {
@@ -25,7 +25,7 @@ export const activityLogger = {
         }
         try {
             await db.insert(auditLogs).values({
-                organizationId: ctx.organization.id as any, // Conversión a uuid
+                organizationId: ctx.organization.id, // Conversión a uuid
                 actorUserId: params.actorUserId,
                 action: params.action,
                 entityType: params.entityType,
