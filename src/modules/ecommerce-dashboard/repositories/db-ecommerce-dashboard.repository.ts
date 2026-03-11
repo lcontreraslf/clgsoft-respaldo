@@ -1,7 +1,5 @@
-import { OrganizationContext } from '@/server/tenancy'
 import { EcommerceDashboardData } from '../contracts/ecommerce-dashboard.contract'
 import { EcommerceDashboardRepository } from './ecommerce-dashboard.repository'
-import { db } from '@/server/db'
 import { eCommerceData } from '@/mocks/dashboardData' // Fallback a mock si la DB está vacía
 import { EcommerceDashboardDataSchema } from '../contracts/ecommerce-dashboard.contract'
 
