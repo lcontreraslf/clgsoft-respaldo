@@ -1,8 +1,9 @@
+'use client'
 import React from 'react'
 import PostLoginLayout from '@/components/layouts/PostLoginLayout'
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
-const Layout = async ({ children }: { children: ReactNode }) => {
+const Layout = ({ children }: { children: ReactNode }) => {
     return <PostLoginLayout>{children}</PostLoginLayout>
 }
 

@@ -12,7 +12,7 @@ export const getAuthSession = async () => {
                 name: 'Developer Admin',
                 email: 'dev@clgsoft.com',
                 authority: ['admin', 'owner'],
-                activeTenantId: '00000000-0000-0000-0000-000000000001'
+                activeTenantId: 'e530e5e4-4703-42cd-a8ad-9efc3cda0580'
             },
             expires: new Date(Date.now() + 3600 * 1000).toISOString()
         }
