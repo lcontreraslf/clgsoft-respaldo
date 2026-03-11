@@ -56,7 +56,7 @@ export default auth((req) => {
     if (isSignedIn && nextUrl.pathname !== '/access-denied' && !nextUrl.pathname.startsWith(appConfig.apiPrefix)) {
         const routeMeta = protectedRoutes[nextUrl.pathname]
         const existingRoute = routeMeta
-        const includedRole = routeMeta?.authority.some((role) => req.auth?.user?.authority?.includes(role))
+        const includedRole = isDev || routeMeta?.authority.some((role) => req.auth?.user?.authority?.includes(role))
         if (existingRoute && !includedRole) {
             return Response.redirect(
                 new URL('/access-denied', nextUrl),

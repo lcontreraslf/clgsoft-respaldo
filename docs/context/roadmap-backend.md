@@ -161,6 +161,20 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 
 ---
 
+## Deuda Técnica
+
+**Resueltos:**
+- ~~`as unknown as` en factory CRM~~ ✅
+- ~~`as any` en activityLogger~~ ✅
+- ~~`organizationId` ignorado en MockCustomersRepository~~ ✅
+
+**Pendientes próxima sesión:**
+- `delete()` hard delete en `CustomersRepository`
+- `workspace.repository.ts` sin implementación real
+- `governance.repository.ts` sin implementación real
+
+---
+
 ## 4. Fase Hardening / Pre-Producción
 
 **Prioridad:** Estabilización y optimización técnica una vez validado el dominio de producto.

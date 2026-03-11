@@ -14,6 +14,7 @@
     "CHECKLIST PRE-COMMIT OBLIGATORIA: Cuando el usuario diga 'Actualiza Repo', antes de tocar git, DEBES confirmar: 1. ¿Limpié la raíz de archivos .txt/.log temporales? 2. ¿Actualicé docs/task-manifest.md y docs/roadmap.md con el estado real? Solo si ambas son 'Sí', procedes.",
     "PROHIBICIÓN ESTRICTA DE PUSH: ANTES de cualquier git push, tienes PROHIBIDO ejecutarlo hasta imprimir exactamente 'ESPERANDO AUTORIZACIÓN PARA PUSH' y el usuario responda explícitamente 'Ejecuta'.",
     "NUNCA usar organizationId con fallback o valor por defecto. Si falta el contexto, la operación debe lanzar error.",
-    "npm run typecheck y npm run build deben pasar sin errores antes de cualquier commit."
+    "npm run typecheck y npm run build deben pasar sin errores antes de cualquier commit.",
+    "## Carpeta `docs/context/` — Solo para IA Externa\n\n- Esta carpeta contiene ÚNICAMENTE copias de archivos fuente para dar contexto a IAs externas (Gemini, ChatGPT, etc.)\n- Los archivos aquí son COPIAS — no son la fuente de verdad\n- NUNCA editar archivos dentro de `docs/context/` directamente\n- NUNCA leer `docs/context/` para tomar decisiones de código — siempre leer los archivos originales en `src/`\n- Para mantener sincronizada esta carpeta ejecutar: `npm run context:sync`\n- Esta carpeta se actualiza al final de cada sesión significativa de desarrollo"
   ]
 }

@@ -44,7 +44,7 @@ async function main() {
         .insert(schema.organizationMemberships)
         .values({
             organizationId: targetOrg.id,
-            userId: 'dev-user-123', // ID estático para pruebas locales
+            userId: '21', // ID estático para pruebas locales
             role: 'owner',
         })
         .onConflictDoNothing()
