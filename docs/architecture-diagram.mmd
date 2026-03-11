@@ -1,0 +1,40 @@
+graph TD
+    subgraph APP["src/app/ — Presentación"]
+        PAGE["page.tsx · RSC"]
+        LAYOUT["layout.tsx"]
+        API["api/ · Route Handlers"]
+    end
+
+    subgraph MODULES["src/modules/ — Dominio"]
+        subgraph CRM["crm/"]
+            CRM_UI["ui/"]
+            CRM_SVC["services/"]
+            CRM_REPO["repositories/"]
+            CRM_CONTRACT["contracts/ · Zod"]
+        end
+        subgraph WS["workspace/"]
+            WS_LAYERS["ui · services · repos · contracts"]
+        end
+        subgraph GOV["governance/"]
+            GOV_LAYERS["ui · services · repos · contracts"]
+        end
+    end
+
+    subgraph SERVER["src/server/ — Infraestructura"]
+        AUTH["auth/ · Auth.js v5"]
+        DB["db/ · Drizzle ORM"]
+        TENANCY["tenancy/ · Multi-tenant"]
+        LOGGING["logging/ · Pino"]
+    end
+
+    subgraph INFRA["☁️ Cloud"]
+        NEON["Neon PostgreSQL"]
+    end
+
+    PAGE -->|"1. getOrgContext()"| TENANCY
+    TENANCY -->|"2. getAuthSession()"| AUTH
+    PAGE -->|"3. service.getAll(ctx)"| CRM_SVC
+    CRM_SVC -->|"4. repo.query(orgId)"| CRM_REPO
+    CRM_REPO -->|"5. db.select"| DB
+    DB -->|"6. SQL"| NEON
+    CRM_CONTRACT -->|"z.infer"| CRM_SVC
