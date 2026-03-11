@@ -1,6 +1,6 @@
 import { db } from '@/server/db'
 import { clients } from '@/server/db/schema'
-import { eq, and, ilike, sql, asc } from 'drizzle-orm'
+import { eq, and, ilike, isNull, sql, asc } from 'drizzle-orm'
 import type { CustomerUI } from '../types'
 import type { CreateCustomerInput, UpdateCustomerInput } from '../contracts/customers.contract'
 import type { CustomersRepositoryInterface } from './customers.repository.interface'
@@ -41,27 +41,28 @@ function toCustomerUI(row: typeof clients.$inferSelect): CustomerUI {
   }
 }
 
-
 export class CustomersRepository implements CustomersRepositoryInterface {
+    // Fix 1: eliminado orderBy?: any — orden fijo por createdAt asc
+    // Fix 2: isNull(clients.deletedAt) en baseWhere — soft delete correcto
     async getAll(params: {
         organizationId: string
         limit?: number
         offset?: number
         query?: string
-        orderBy?: any
     }) {
-        const { organizationId, limit = 10, offset = 0, query, orderBy } = params
+        const { organizationId, limit = 10, offset = 0, query } = params
 
         const baseWhere = and(
             eq(clients.organizationId, organizationId),
-            query ? ilike(clients.name, `%${query}%`) : undefined
+            isNull(clients.deletedAt),
+            query ? ilike(clients.name, `%${query}%`) : undefined,
         )
 
         const rows = await db.query.clients.findMany({
             where: baseWhere,
             limit,
             offset,
-            orderBy: orderBy || asc(clients.createdAt)
+            orderBy: asc(clients.createdAt),
         })
 
         const totalResult = await db
@@ -71,13 +72,17 @@ export class CustomersRepository implements CustomersRepositoryInterface {
 
         return {
             list: rows.map(toCustomerUI),
-            total: Number(totalResult[0]?.count || 0)
+            total: Number(totalResult[0]?.count ?? 0),
         }
     }
-    
+
     async getById(id: string, organizationId: string): Promise<CustomerUI | null> {
         const row = await db.query.clients.findFirst({
-            where: and(eq(clients.id, id), eq(clients.organizationId, organizationId))
+            where: and(
+                eq(clients.id, id),
+                eq(clients.organizationId, organizationId),
+                isNull(clients.deletedAt),
+            ),
         })
         return row ? toCustomerUI(row) : null
     }
@@ -90,16 +95,30 @@ export class CustomersRepository implements CustomersRepositoryInterface {
     async update(id: string, organizationId: string, data: UpdateCustomerInput): Promise<CustomerUI | null> {
         const [result] = await db
             .update(clients)
-            .set(data)
-            .where(and(eq(clients.id, id), eq(clients.organizationId, organizationId)))
+            .set({ ...data, updatedAt: new Date() })
+            .where(
+                and(
+                    eq(clients.id, id),
+                    eq(clients.organizationId, organizationId),
+                    isNull(clients.deletedAt),
+                ),
+            )
             .returning()
         return result ? toCustomerUI(result) : null
     }
 
+    // Fix 3: soft delete — setea deletedAt en lugar de borrar físicamente
     async delete(id: string, organizationId: string): Promise<CustomerUI | null> {
         const [result] = await db
-            .delete(clients)
-            .where(and(eq(clients.id, id), eq(clients.organizationId, organizationId)))
+            .update(clients)
+            .set({ deletedAt: new Date() })
+            .where(
+                and(
+                    eq(clients.id, id),
+                    eq(clients.organizationId, organizationId),
+                    isNull(clients.deletedAt),
+                ),
+            )
             .returning()
         return result ? toCustomerUI(result) : null
     }
