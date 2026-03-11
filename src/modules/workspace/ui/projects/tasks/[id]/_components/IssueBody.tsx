@@ -317,9 +317,9 @@ const IssueBody = () => {
                     <IssueField title="Due date" icon={<TbClock />}>
                         <div className="flex items-center gap-1 px-3 rounded-xl hover:bg-gray-200: dark:hover:bg-gray-700 focus:bg-gray-200 dark:focus:bg-gray-700 cursor-pointer w-full min-h-[46px] relative">
                             <span className="font-semibold">
-                                {dayjs
-                                    .unix(issueData.dueDate || 0)
-                                    .format('MMMM DD')}
+                                {issueData.dueDate
+                                    ? dayjs.unix(issueData.dueDate).format('MMMM DD')
+                                    : 'No due date'}
                             </span>
                             <DatePicker
                                 className="opacity-0 cursor-pointer absolute"

@@ -130,11 +130,11 @@ const NewProjectForm = ({ onClose }: { onClose: () => void }) => {
             id: newId,
             name: title,
             desc: content,
-            totalTask: totalTask as number,
-            completedTask: completedTask as number,
+            totalTask: totalTask ?? 0,
+            completedTask: completedTask ?? 0,
             progression:
                 totalTask && totalTask > 0
-                    ? ((completedTask as number) / totalTask) * 100
+                    ? ((completedTask ?? 0) / totalTask) * 100
                     : 0,
             member,
         }
