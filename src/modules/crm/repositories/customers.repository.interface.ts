@@ -7,7 +7,6 @@ export interface CustomersRepositoryInterface {
     limit?: number
     offset?: number
     query?: string
-    orderBy?: any
   }): Promise<{ list: CustomerUI[]; total: number }>
   getById(id: string, organizationId: string): Promise<CustomerUI | null>
   create(organizationId: string, data: CreateCustomerInput): Promise<CustomerUI>

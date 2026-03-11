@@ -7,7 +7,8 @@ export const projectSchema = z.object({
     organizationId: z.string().uuid(),
     name: z.string().min(1, 'Name is required'),
     description: z.string().optional(),
-    status: z.enum(['active', 'archived', 'completed']).default('active'),
+    // Alineado con pgEnum 'project_status' del schema DB
+    status: z.enum(['draft', 'active', 'archived']).default('draft'),
     createdAt: z.date(),
 })
 
@@ -20,6 +21,10 @@ export const updateProjectSchema = createProjectSchema.partial().omit({
     organizationId: true,
 })
 
+export type Project = z.infer<typeof projectSchema>
+export type CreateProjectDTO = z.infer<typeof createProjectSchema>
+export type UpdateProjectDTO = z.infer<typeof updateProjectSchema>
+
 // ─── Task ─────────────────────────────────────────────────────────────────────
 
 export const taskSchema = z.object({
@@ -28,8 +33,10 @@ export const taskSchema = z.object({
     projectId: z.string().uuid().optional(),
     title: z.string().min(1, 'Title is required'),
     description: z.string().optional(),
-    status: z.enum(['open', 'in-progress', 'done', 'closed']).default('open'),
-    priority: z.enum(['low', 'medium', 'high', 'critical']).default('medium'),
+    // Alineado con pgEnum 'task_status' del schema DB
+    status: z.enum(['todo', 'doing', 'done']).default('todo'),
+    // Alineado con pgEnum 'task_priority' del schema DB
+    priority: z.enum(['low', 'medium', 'high']).default('medium'),
     assigneeId: z.string().uuid().optional(),
     createdAt: z.date(),
 })
@@ -42,3 +49,7 @@ export const createTaskSchema = taskSchema.omit({
 export const updateTaskSchema = createTaskSchema.partial().omit({
     organizationId: true,
 })
+
+export type Task = z.infer<typeof taskSchema>
+export type CreateTaskDTO = z.infer<typeof createTaskSchema>
+export type UpdateTaskDTO = z.infer<typeof updateTaskSchema>

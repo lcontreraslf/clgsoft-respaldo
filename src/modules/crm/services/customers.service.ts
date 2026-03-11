@@ -9,6 +9,7 @@ import {
     type OrganizationContext 
 } from '@/server/tenancy'
 import type { CreateCustomerDTO, UpdateCustomerDTO } from '../types'
+import { z } from 'zod'
 
 export class CustomersService {
     /**
@@ -28,22 +29,27 @@ export class CustomersService {
         const ctx = await requireOrganizationContext()
         
         const {
-            pageIndex = '1',
-            pageSize = '10',
+            pageIndex,
+            pageSize,
             query,
-            sortKey,
-            order,
         } = params
 
-        const limit = parseInt(pageSize as string) || 10
-        const page = parseInt(pageIndex as string) || 1
+        const paginationSchema = z.object({
+            limit: z.coerce.number().min(1).max(100).default(10),
+            page: z.coerce.number().min(1).default(1),
+        })
+
+        const { limit, page } = paginationSchema.parse({
+            limit: pageSize,
+            page: pageIndex,
+        })
+
         const offset = (page - 1) * limit
 
         return this.getAll(ctx, {
             limit,
             offset,
             query: query as string,
-            orderBy: sortKey ? { [sortKey as string]: order } : undefined
         })
     }
 
@@ -62,7 +68,6 @@ export class CustomersService {
         limit?: number
         offset?: number
         query?: string
-        orderBy?: any
     }) {
         return this.repository.getAll({
             organizationId: ctx.organization.id,

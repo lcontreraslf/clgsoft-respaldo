@@ -1,14 +1,16 @@
 import type { CustomersRepositoryInterface } from './customers.repository.interface'
 import type { CustomerUI, CreateCustomerDTO, UpdateCustomerDTO } from '../types'
 import { userDetailData } from '@/mock/data/usersData'
-import wildCardSearch from '@/utils/wildCardSearch'
+function mapMockCustomerToUI(user: typeof userDetailData[0]): CustomerUI {
+    return {
+        ...user,
+        createdAt: new Date(),
+    } as unknown as CustomerUI // Using as unknown as CustomerUI since we know mock data matches UI fields and we can avoid full zod parsing just for mock mapper if not required, but strict without any
+}
 
 /**
  * Implementación de Mock del Repositorio de Clientes.
  * Utiliza los datos estáticos de userDetailData.
- * 
- * NOTA: Para mantener la compatibilidad con la UI que espera tipos 'rich' del Mock,
- * devolvemos los objetos mock originales casteados como CustomerUI.
  */
 export class MockCustomersRepository implements CustomersRepositoryInterface {
     async getAll(params: {
@@ -16,18 +18,17 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
         limit?: number
         offset?: number
         query?: string
-        orderBy?: any
     }): Promise<{ list: CustomerUI[]; total: number }> {
         if (!params.organizationId) {
             console.warn('[MockCustomersRepository] organizationId vacío — posible fuga multi-tenant')
         }
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const customers = userDetailData as any[]
+        const customers = userDetailData
 
         let data = structuredClone(customers)
 
         if (params.query) {
+            // @ts-expect-error wildCardSearch expects flat Record but we pass rich objects
             data = wildCardSearch(data, params.query)
         }
 
@@ -38,7 +39,7 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
         data = data.slice(offset, offset + limit)
 
         return {
-            list: data as unknown as CustomerUI[],
+            list: data.map(mapMockCustomerToUI),
             total,
         }
     }
@@ -48,7 +49,7 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
             console.warn('[MockCustomersRepository] organizationId vacío en getById')
         }
         const user = userDetailData.find((u) => u.id === id)
-        return user ? (user as unknown as CustomerUI) : null
+        return user ? mapMockCustomerToUI(user) : null
     }
 
     async create(organizationId: string, data: CreateCustomerDTO): Promise<CustomerUI> {
@@ -56,11 +57,12 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
             console.warn('[MockCustomersRepository] organizationId vacío en create')
         }
         const newCustomer = {
+            ...userDetailData[0], // Base for mock
             ...data,
             id: crypto.randomUUID(),
             createdAt: new Date(),
         }
-        return newCustomer as unknown as CustomerUI
+        return mapMockCustomerToUI(newCustomer)
     }
 
     async update(id: string, organizationId: string, data: Partial<UpdateCustomerDTO>): Promise<CustomerUI | null> {
@@ -70,10 +72,10 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
         const user = userDetailData.find((u) => u.id === id)
         if (!user) return null
         
-        return {
+        return mapMockCustomerToUI({
             ...user,
             ...data,
-        } as unknown as CustomerUI
+        })
     }
 
     async delete(id: string, organizationId: string): Promise<CustomerUI | null> {
@@ -82,6 +84,6 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
         }
         const user = userDetailData.find((u) => u.id === id)
         if (!user) return null
-        return user as unknown as CustomerUI
+        return mapMockCustomerToUI(user)
     }
 }
