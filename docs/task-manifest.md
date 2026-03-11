@@ -278,8 +278,10 @@
 - `workspace.repository.ts` sin implementación real
 - `governance.repository.ts` sin implementación real
 - `npm run lint` cuelga (bug pre-existente)
-- Bypasses auth/tenancy solo válidos en `NODE_ENV=development`
-- IDs hardcodeados en `src/server/auth/index.ts` y `src/server/tenancy/index.ts` → migrar a seed/env cuando se implemente login real
+- Bypasses auth/tenancy solo válidos en `NODE_ENV=development` ✅
+- IDs hardcodeados en `src/server/auth/index.ts` y `src/server/tenancy/index.ts` → migrar a seed/env cuando se implemente login real ✅
+- `as any` y fallbacks en componentes UI de Workspace ✅
+- Validación Zod runtime en Server Actions de Auth ✅
 
 ## Fase 39 — Sembrado de Datos Demo (CRM) y Fixes Tipos [x]
 
@@ -293,6 +295,22 @@
 - [x] Fase 39.3 — Fix activityLogger: eliminar as any en organizationId, tipar metadata como Record<string, unknown> ✅
 
 **Pendientes próxima sesión:**
-- [x] Fase 39.4 — Implementar workspace.repository.ts con queries Drizzle reales
-- [x] Fase 39.5 — Implementar governance.repository.ts con queries Drizzle reales
+- [x] Fase 39.4 — Implementar workspace.repository.ts con queries Drizzle reales ✅
+- [x] Fase 39.5 — Implementar governance.repository.ts con queries Drizzle reales ✅
 - [ ] Fase 39.6 — Soft delete en CustomersRepository.delete()
+
+## Fase 40 — Refactorización y Hardening Quirúrgico [x]
+
+- [x] **40.1 Tipos dominio CRM**: Eliminación de `any` en mappers y limpieza de interfaces.
+- [x] **40.2 Workspace Service**: Normalización de tipos (Date/Unix) y remoción de casts.
+- [x] **40.3 API Routes Params**: Validación Zod en endpoints de búsqueda y logs.
+- [x] **40.4 Workspace UI**: Fix división por cero y implementación de fallbacks seguros ("No message").
+- [x] **40.5 Auth Narrowing**: Eliminación de casts en `handleSignIn` mediante `instanceof AuthError`.
+- [x] **40.6 Project Multi-tenancy**: Activación de `requireOrganization` en todas las rutas de API de proyectos.
+- [x] **40.7 Clean Code**: Remoción de `console.log` en producción.
+- [x] **40.8 Auth Validation**: Validación Zod runtime en todas las Server Actions de autenticación.
+- [x] **40.9 Governance Normalization**: Migración de `AuditLogDTO` a tipo inferido de Zod.
+- [x] **40.10 Final Polish**: Limpieza de imports muertos y validación de build total.
+
+---
+_Última actualización: 11 de Marzo 2024 - Fase 40: Hardening y Refactorización completada._
