@@ -26,12 +26,12 @@ export class WorkspaceService {
     getScrumboardDataMock(): Columns {
         const mappedData: Columns = {}
         Object.entries(scrumboardData).forEach(([key, tickets]) => {
-            mappedData[key] = tickets.map((ticket: any) => ({
+            mappedData[key] = (tickets as any[]).map((ticket) => ({
                 ...ticket,
-                dueDate: ticket.dueDate instanceof Date ? ticket.dueDate.getTime() : ticket.dueDate,
+                dueDate: ticket.dueDate instanceof Date ? (ticket.dueDate as Date).getTime() : ticket.dueDate,
                 comments: ticket.comments?.map((c: any) => ({
                     ...c,
-                    date: c.date instanceof Date ? c.date.getTime() : c.date,
+                    date: c.date instanceof Date ? (c.date as Date).getTime() : c.date,
                 })),
             })) as Ticket[]
         })
@@ -56,7 +56,7 @@ export class WorkspaceService {
     getTasksMock(): Groups {
         const mappedData: Groups = {}
         Object.entries(tasksData).forEach(([key, items]) => {
-            mappedData[key] = items.map((task: any) => ({
+            mappedData[key] = (items as any[]).map((task) => ({
                 ...task,
                 dueDate: typeof task.dueDate === 'string' ? new Date(task.dueDate).getTime() : task.dueDate,
             }))
@@ -70,9 +70,9 @@ export class WorkspaceService {
     getTaskMock(_params: { [key: string]: string | string[] | undefined }): IssueDetail {
         return {
             ...issueData,
-            comments: issueData.comments.map((c) => ({
+            comments: issueData.comments.map((c: any) => ({
                 ...c,
-                date: c.date instanceof Date ? c.date.toISOString() : String(c.date),
+                date: c.date instanceof Date ? (c.date as Date).toISOString() : String(c.date),
             })),
         } as unknown as IssueDetail
     }
@@ -80,24 +80,23 @@ export class WorkspaceService {
     // ─── Métodos con repositorio real (multi-tenant) ───────────────────────────
 
     async getProjects(ctx: OrganizationContext) {
-        return await workspaceRepository.getProjects(ctx.organization.id)
+        return workspaceRepository.getProjects(ctx.organization.id)
     }
 
     async getProjectById(ctx: OrganizationContext, id: string) {
-        return await workspaceRepository.getProjectById(id, ctx.organization.id)
+        return workspaceRepository.getProjectById(id, ctx.organization.id)
     }
 
     async createProject(ctx: OrganizationContext, data: CreateProjectDTO, userId: string) {
         const project = await workspaceRepository.createProject(ctx.organization.id, data)
 
         if (project) {
-            const p = project as Project
             await activityLogger.log(ctx, {
                 actorUserId: userId,
                 action: 'CREATE',
                 entityType: 'PROJECT',
-                entityId: p.id,
-                metadata: { name: p.name },
+                entityId: project.id,
+                metadata: { name: project.name },
             })
         }
 
@@ -105,24 +104,23 @@ export class WorkspaceService {
     }
 
     async getTasks(ctx: OrganizationContext) {
-        return await workspaceRepository.getTasks(ctx.organization.id)
+        return workspaceRepository.getTasks(ctx.organization.id)
     }
 
     async getTaskById(ctx: OrganizationContext, id: string) {
-        return await workspaceRepository.getTaskById(id, ctx.organization.id)
+        return workspaceRepository.getTaskById(id, ctx.organization.id)
     }
 
     async createTask(ctx: OrganizationContext, data: CreateTaskDTO, userId: string) {
         const task = await workspaceRepository.createTask(ctx.organization.id, data)
 
         if (task) {
-            const t = task as Task
             await activityLogger.log(ctx, {
                 actorUserId: userId,
                 action: 'CREATE',
                 entityType: 'TASK',
-                entityId: t.id,
-                metadata: { title: t.title },
+                entityId: task.id,
+                metadata: { title: task.title },
             })
         }
 
