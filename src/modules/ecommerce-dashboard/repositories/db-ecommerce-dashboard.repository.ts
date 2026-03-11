@@ -11,7 +11,6 @@ import { EcommerceDashboardDataSchema } from '../contracts/ecommerce-dashboard.c
  */
 export class DbEcommerceDashboardRepository implements EcommerceDashboardRepository {
     async getDashboardData(organizationId: string): Promise<EcommerceDashboardData> {
-        console.log(`[DB Repository] Obteniendo datos para la org: ${organizationId}`)
 
         // TODO: Implementar consultas SQL reales usando 'db'
         // Por el bien de la demo y para evitar tableros vacíos durante la migración,

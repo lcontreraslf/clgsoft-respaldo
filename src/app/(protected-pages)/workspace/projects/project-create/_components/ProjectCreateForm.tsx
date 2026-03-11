@@ -124,7 +124,6 @@ const ProjectCreateForm = () => {
 
     const onSubmit = async (formValue: FormSchema) => {
         setSubmiting(true)
-        console.log('Nuevo Proyecto:', formValue)
         
         // Simular guardado
         await new Promise(resolve => setTimeout(resolve, 1500))
