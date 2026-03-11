@@ -2,24 +2,25 @@ import { logger } from '@/server/lib/logger'
 import { NextResponse, NextRequest } from 'next/server'
 import { projectListData, projectDetailsData } from '@/mock/data/projectsData'
 import { withAuth } from '@/server/lib/api-guard'
+import { workspaceService } from '@/modules/workspace/services/workspace.service'
 
 export async function GET(
     _: NextRequest,
     { params }: { params: Promise<{ id: string }> },
 ) {
-    const auth = await withAuth()
+    const auth = await withAuth({ requireOrganization: true })
     if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status })
 
     const id = (await params).id
 
     try {
-        let project = projectListData.find((product) => product.id === id)
+        const project = await workspaceService.getProjectById(auth as any, id)
 
         if (!project) {
-            project = projectListData[0]
+            return NextResponse.json({ error: 'Project not found' }, { status: 404 })
         }
 
-        return NextResponse.json({ ...projectDetailsData, ...project })
+        return NextResponse.json(project)
     } catch (error) {
         logger.error(error, 'Error in Handler')
         return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })

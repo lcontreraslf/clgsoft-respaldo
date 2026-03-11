@@ -15,13 +15,29 @@ export const auditLogEventSchema = z.object({
     assignee: z.string().optional(),
 })
 
-export const auditLogSchema = z.object({
+// Legacy UI Schema
+export const uiAuditLogSchema = z.object({
     id: z.string(),
     date: z.number(),
     events: z.array(auditLogEventSchema),
 })
 
+// DB Schema (Real source of truth)
+export const auditLogSchema = z.object({
+    id: z.string(),
+    organizationId: z.string().nullable(),
+    actorUserId: z.string(),
+    action: z.string(),
+    entityType: z.string(),
+    entityId: z.string().nullable(),
+    metadata: z.record(z.string(), z.unknown()).nullable(),
+    ip: z.string().nullable(),
+    userAgent: z.string().nullable(),
+    requestId: z.string().nullable(),
+    createdAt: z.date(),
+})
+
 export const getLogsResponseSchema = z.object({
-    data: z.array(auditLogSchema),
+    data: z.array(z.union([auditLogSchema, uiAuditLogSchema])),
     loadable: z.boolean(),
 })

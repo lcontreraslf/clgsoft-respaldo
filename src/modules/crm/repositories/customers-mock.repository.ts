@@ -4,8 +4,18 @@ import { userDetailData } from '@/mock/data/usersData'
 function mapMockCustomerToUI(user: typeof userDetailData[0]): CustomerUI {
     return {
         ...user,
+        organizationId: 'mock-org-id',
+        rut: '12.345.678-9',
         createdAt: new Date(),
-    } as unknown as CustomerUI // Using as unknown as CustomerUI since we know mock data matches UI fields and we can avoid full zod parsing just for mock mapper if not required, but strict without any
+        personalInfo: {
+            ...user.personalInfo,
+            title: (user.personalInfo as any).title || 'Mr.',
+            address: (user.personalInfo as any).address || '',
+        },
+        orderHistory: (user as any).orderHistory || [],
+        paymentMethod: (user as any).paymentMethod || [],
+        subscription: (user as any).subscription || [],
+    } as CustomerUI
 }
 
 /**

@@ -1,6 +1,6 @@
 import { governanceRepository } from '../repositories/governance.repository'
 import type { OrganizationContext } from '@/server/tenancy'
-import type { GetLogsResponse, AuditLog } from '../types'
+import type { GetLogsResponse, AuditLog, UIAuditLog } from '../types'
 
 import { logData } from '@/mock/data/logData'
 
@@ -14,7 +14,7 @@ export class GovernanceService {
     ): Promise<GetLogsResponse> {
         let loadable = true
         const count = (pageIndex - 1) * pageSize
-        let logs = logData as AuditLog[]
+        let logs = logData as UIAuditLog[]
 
         if (count >= logs.length) {
             loadable = false

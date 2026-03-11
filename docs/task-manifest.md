@@ -293,6 +293,6 @@
 - [x] Fase 39.3 — Fix activityLogger: eliminar as any en organizationId, tipar metadata como Record<string, unknown> ✅
 
 **Pendientes próxima sesión:**
-- [ ] Fase 39.4 — Implementar workspace.repository.ts con queries Drizzle reales
-- [ ] Fase 39.5 — Implementar governance.repository.ts con queries Drizzle reales
+- [x] Fase 39.4 — Implementar workspace.repository.ts con queries Drizzle reales
+- [x] Fase 39.5 — Implementar governance.repository.ts con queries Drizzle reales
 - [ ] Fase 39.6 — Soft delete en CustomersRepository.delete()

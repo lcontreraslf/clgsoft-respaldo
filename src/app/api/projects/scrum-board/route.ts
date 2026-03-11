@@ -2,13 +2,14 @@ import { logger } from '@/server/lib/logger'
 import { NextResponse } from 'next/server'
 import getScrumboardData from '@/server/actions/getScrumboardData'
 import { withAuth } from '@/server/lib/api-guard'
+import { workspaceService } from '@/modules/workspace/services/workspace.service'
 
 export async function GET() {
-    const auth = await withAuth()
+    const auth = await withAuth({ requireOrganization: true })
     if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status })
 
     try {
-        const scrumboardData = await getScrumboardData()
+        const scrumboardData = workspaceService.getScrumboardDataMock()
 
         return NextResponse.json(scrumboardData)
     } catch (error) {
