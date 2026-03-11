@@ -18,7 +18,9 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
         query?: string
         orderBy?: any
     }): Promise<{ list: CustomerUI[]; total: number }> {
-        void params.organizationId
+        if (!params.organizationId) {
+            console.warn('[MockCustomersRepository] organizationId vacío — posible fuga multi-tenant')
+        }
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const customers = userDetailData as any[]
@@ -42,13 +44,17 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
     }
 
     async getById(id: string, organizationId: string): Promise<CustomerUI | null> {
-        void organizationId
+        if (!organizationId) {
+            console.warn('[MockCustomersRepository] organizationId vacío en getById')
+        }
         const user = userDetailData.find((u) => u.id === id)
         return user ? (user as unknown as CustomerUI) : null
     }
 
     async create(organizationId: string, data: CreateCustomerDTO): Promise<CustomerUI> {
-        void organizationId
+        if (!organizationId) {
+            console.warn('[MockCustomersRepository] organizationId vacío en create')
+        }
         const newCustomer = {
             ...data,
             id: crypto.randomUUID(),
@@ -58,7 +64,9 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
     }
 
     async update(id: string, organizationId: string, data: Partial<UpdateCustomerDTO>): Promise<CustomerUI | null> {
-        void organizationId
+        if (!organizationId) {
+            console.warn('[MockCustomersRepository] organizationId vacío en update')
+        }
         const user = userDetailData.find((u) => u.id === id)
         if (!user) return null
         
@@ -69,7 +77,9 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
     }
 
     async delete(id: string, organizationId: string): Promise<CustomerUI | null> {
-        void organizationId
+        if (!organizationId) {
+            console.warn('[MockCustomersRepository] organizationId vacío en delete')
+        }
         const user = userDetailData.find((u) => u.id === id)
         if (!user) return null
         return user as unknown as CustomerUI
