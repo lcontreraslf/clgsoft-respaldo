@@ -3,6 +3,7 @@ import { clients } from '@/server/db/schema'
 import { eq, and, ilike, sql, asc } from 'drizzle-orm'
 import type { CustomerUI } from '../types'
 import type { CreateCustomerInput, UpdateCustomerInput } from '../contracts/customers.contract'
+import type { CustomersRepositoryInterface } from './customers.repository.interface'
 
 function toCustomerUI(row: typeof clients.$inferSelect): CustomerUI {
   return {
@@ -40,7 +41,8 @@ function toCustomerUI(row: typeof clients.$inferSelect): CustomerUI {
   }
 }
 
-export class CustomersRepository {
+
+export class CustomersRepository implements CustomersRepositoryInterface {
     async getAll(params: {
         organizationId: string
         limit?: number

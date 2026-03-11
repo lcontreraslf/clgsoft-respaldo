@@ -10,7 +10,7 @@ export function getCustomersRepository(): CustomersRepositoryInterface {
     if (process.env.USE_DB === 'true') {
         // La clase CustomersRepository de customers.repository.ts
         // debe cumplir estructuralmente con la interfaz.
-        return new CustomersRepository() as unknown as CustomersRepositoryInterface
+        return new CustomersRepository()
     }
 
     if (process.env.NODE_ENV === 'production') {
