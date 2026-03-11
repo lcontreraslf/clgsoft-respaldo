@@ -4,7 +4,13 @@ import { NextResponse, NextRequest } from 'next/server'
 import { searchQueryPoolData } from '@/mock/data/commonData'
 import wildCardSearch from '@/utils/wildCardSearch'
 import { withAuth } from '@/server/lib/api-guard'
-import { paginationSchema } from '@/lib/schemas/pagination'
+import { z } from 'zod'
+
+const searchSchema = z.object({
+    query: z.string().min(2, 'Query too short'),
+    pageIndex: z.coerce.number().int().min(1).default(1),
+    pageSize: z.coerce.number().int().min(1).max(100).default(20),
+})
 
 export async function GET(request: NextRequest) {
     const auth = await withAuth()
@@ -12,22 +18,17 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ error: auth.error }, { status: auth.status })
     }
 
-    const searchParams = request.nextUrl.searchParams
-    const query = searchParams.get('query') as any
+    const searchParams = Object.fromEntries(request.nextUrl.searchParams.entries())
+    const validation = searchSchema.safeParse(searchParams)
 
-    // Validar query de búsqueda
-    if (!query || query.length < 2) {
-        return NextResponse.json({ error: 'Query too short', status: 400 })
+    if (!validation.success) {
+        return NextResponse.json({ 
+            error: validation.error.issues[0].message || 'Invalid query params', 
+            status: 400 
+        })
     }
-    
-    const params = paginationSchema.safeParse({
-        pageIndex: Number(searchParams.get('pageIndex')) || 1,
-        pageSize: Number(searchParams.get('pageSize')) || 20,
-    })
-    
-    if (!params.success) {
-        return NextResponse.json({ error: 'Invalid query params', status: 400 })
-    }
+
+    const { query } = validation.data
 
     try {
         const result = wildCardSearch(searchQueryPoolData, query, 'title')

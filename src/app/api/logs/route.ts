@@ -3,7 +3,18 @@ import { logger } from '@/server/lib/logger'
 import { NextResponse, NextRequest } from 'next/server'
 import getLogs from '@/server/actions/getLogs'
 import { withAuth } from '@/server/lib/api-guard'
-import { paginationSchema } from '@/lib/schemas/pagination'
+import { z } from 'zod'
+
+const logsSchema = z.object({
+    pageIndex: z.coerce.number().int().min(1).default(1),
+    pageSize: z.coerce.number().int().min(1).max(100).default(20),
+    sort: z.string().optional(),
+    order: z.enum(['asc', 'desc']).optional(),
+    filter: z.preprocess((val) => {
+        if (typeof val === 'string') return val.split(',')
+        return val
+    }, z.array(z.string()).optional().default([])),
+})
 
 export async function GET(request: NextRequest) {
     const auth = await withAuth({ requiredRole: 'admin' })
@@ -11,21 +22,14 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ error: auth.error }, { status: auth.status })
     }
 
-    const searchParams = request.nextUrl.searchParams
-    const params = paginationSchema.safeParse({
-        pageIndex: Number(searchParams.get('pageIndex')) || 1,
-        pageSize: Number(searchParams.get('pageSize')) || 20,
-        sort: searchParams.get('sort'),
-        order: searchParams.get('order'),
-    })
+    const searchParams = Object.fromEntries(request.nextUrl.searchParams.entries())
+    const validation = logsSchema.safeParse(searchParams)
     
-    if (!params.success) {
+    if (!validation.success) {
         return NextResponse.json({ error: 'Invalid query params', status: 400 })
     }
 
-    const { pageIndex, pageSize, sort, order } = params.data
-
-    const filter = searchParams.get('filter') as any
+    const { pageIndex, pageSize, sort, order, filter } = validation.data
 
     try {
         const response = await getLogs(pageIndex, pageSize, filter)
