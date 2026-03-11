@@ -2,30 +2,18 @@ import { db } from '@/server/db'
 import { auditLogs } from '@/server/db/schema'
 import { eq, and, inArray, desc, sql } from 'drizzle-orm'
 
+import { AuditLog } from '../types'
+
 // ─── DTO ──────────────────────────────────────────────────────────────────────
 
-export interface AuditLogDTO {
-    id: string
-    organizationId: string | null
-    actorUserId: string
-    action: string
-    entityType: string
-    entityId: string | null
-    metadata: Record<string, unknown> | null
-    ip: string | null
-    userAgent: string | null
-    requestId: string | null
-    createdAt: Date
-}
-
 export interface AuditLogListResult {
-    list: AuditLogDTO[]
+    list: AuditLog[]
     total: number
 }
 
 // ─── Mapper ───────────────────────────────────────────────────────────────────
 
-function toAuditLogDTO(row: typeof auditLogs.$inferSelect): AuditLogDTO {
+function toAuditLogDTO(row: typeof auditLogs.$inferSelect): AuditLog {
     return {
         id: row.id,
         organizationId: row.organizationId ?? null,
@@ -84,7 +72,7 @@ export class GovernanceRepository {
     /**
      * Obtiene un registro de auditoría por ID, validando pertenencia a la organización.
      */
-    async getById(id: string, organizationId: string): Promise<AuditLogDTO | null> {
+    async getById(id: string, organizationId: string): Promise<AuditLog | null> {
         const row = await db.query.auditLogs.findFirst({
             where: and(
                 eq(auditLogs.id, id),
