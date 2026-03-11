@@ -3,12 +3,23 @@
 import { signIn } from '@/auth'
 import appConfig from '@/configs/app.config'
 
+import { z } from 'zod'
+
+const oauthSignInSchema = z.object({
+    signInMethod: z.string().min(1),
+    callbackUrl: z.string().optional(),
+})
+
 const handleOauthSignIn = async (
-    signInMethod: string,
+    method: string,
     callbackUrl?: string,
 ) => {
+    const { signInMethod, callbackUrl: validatedCallbackUrl } = oauthSignInSchema.parse({
+        signInMethod: method,
+        callbackUrl,
+    })
     await signIn(signInMethod, {
-        redirectTo: callbackUrl || appConfig.authenticatedEntryPath,
+        redirectTo: validatedCallbackUrl || appConfig.authenticatedEntryPath,
     })
 }
 

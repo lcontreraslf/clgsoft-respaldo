@@ -4,11 +4,18 @@ import { signIn } from '@/auth'
 import appConfig from '@/configs/app.config'
 import { AuthError } from 'next-auth'
 import type { SignInCredential } from '@/@types/auth'
+import { z } from 'zod'
+
+const signInSchema = z.object({
+    email: z.string().email(),
+    password: z.string().min(1),
+})
 
 export const onSignInWithCredentials = async (
-    { email, password }: SignInCredential,
+    credentials: SignInCredential,
     callbackUrl?: string,
 ) => {
+    const { email, password } = signInSchema.parse(credentials)
     try {
         await signIn('credentials', {
             email,
