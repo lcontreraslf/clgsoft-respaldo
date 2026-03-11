@@ -271,15 +271,28 @@
 
 ## Deuda técnica activa
 
+- ~~`as unknown as` en factory CRM~~ ✅
+- ~~`as any` en activityLogger~~ ✅
+- ~~`organizationId` ignorado en MockCustomersRepository~~ ✅
 - `delete()` en `CustomersRepository` hace hard delete → migrar a soft delete
+- `workspace.repository.ts` sin implementación real
+- `governance.repository.ts` sin implementación real
 - `npm run lint` cuelga (bug pre-existente)
 - Bypasses auth/tenancy solo válidos en `NODE_ENV=development`
 - IDs hardcodeados en `src/server/auth/index.ts` y `src/server/tenancy/index.ts` → migrar a seed/env cuando se implemente login real
 
-## Fase 39 — Sembrado de Datos Demo (CRM) [x]
+## Fase 39 — Sembrado de Datos Demo (CRM) y Fixes Tipos [x]
 
 - [x] Agregar `.onConflictDoNothing()` a `seed.ts` ✅
 - [x] Implementar inserción de Cliente Demo con RUT `76354771-K` ✅
 - [x] Configurar `dotenv` en `seed.ts` para carga de `.env.local` ✅
 - [x] Ejecutar sembrado exitosamente en Neon ✅
 - Push commit `03beb12` ✅
+- [x] Fase 39.1 — Fix MockCustomersRepository: validación organizationId con warnings ✅
+- [x] Fase 39.2 — Eliminar as unknown as en factory CRM: CustomersRepository implements CustomersRepositoryInterface explícito ✅
+- [x] Fase 39.3 — Fix activityLogger: eliminar as any en organizationId, tipar metadata como Record<string, unknown> ✅
+
+**Pendientes próxima sesión:**
+- [ ] Fase 39.4 — Implementar workspace.repository.ts con queries Drizzle reales
+- [ ] Fase 39.5 — Implementar governance.repository.ts con queries Drizzle reales
+- [ ] Fase 39.6 — Soft delete en CustomersRepository.delete()
