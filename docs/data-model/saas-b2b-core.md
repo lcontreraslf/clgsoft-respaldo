@@ -1,7 +1,7 @@
 # Modelo de Datos Core: SaaS B2B
 
 **Proyecto:** CLG Soft — Modular Monolith Multi-tenant  
-**Última actualización:** Marzo 2026
+**Última actualización:** 11 de Marzo 2026
 
 Este documento define el modelo de datos base (12 tablas) diseñado para un SaaS B2B multi-tenant que permite escalar sin reescrituras. Está optimizado para **Postgres + Drizzle**, **Auth.js v5** y aislamiento por `organization_id`.
 
@@ -79,6 +79,7 @@ Este documento define el modelo de datos base (12 tablas) diseñado para un SaaS
 - `id` (uuid pk)
 - `organization_id` (fk organizations.id)
 - `name` (text)
+- `rut` (text) — Campo rut implementado con validación Módulo 11 y normalización automática. Formato de almacenamiento: sin puntos, con guión (ej: 76354771-K).
 - `email`, `phone`, `notes` (text nullable)
 - `created_at`, `updated_at`, `deleted_at`
 

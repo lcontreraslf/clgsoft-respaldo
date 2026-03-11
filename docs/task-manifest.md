@@ -259,11 +259,27 @@
 - [x] Ejemplo implementación tabla clients con índices
 
 
-## Fase 38 — Conexión y Migración DB Cloud [ ]
+## Fase 38 — Conexión y Migración DB Cloud [x]
 
-- [ ] Validar conectividad con Neon Database (DATABASE_URL)
-- [ ] Ejecutar `npx drizzle-kit push` para crear tablas reales
-- [ ] Implementar validación RUT chileno en `customers.contract.ts`
-- [ ] Migrar lógica de Repositorios (Mock -> DB) habilitando `USE_DB=true`
-- [ ] Verificar aislamiento de datos por `organization_id` en entorno real
-- [ ] ⚠️ Pendiente: `delete()` en `CustomersRepository` hace hard delete. Migrar a soft delete (`deletedAt`) al conectar DB real.
+- [x] Validar conectividad con Neon Database (DATABASE_URL) ✅
+- [x] Fase 38.1 — Validación RUT Chileno (Módulo 11) en contratos Zod ✅
+- [x] Fase 38.2 — db:push schema Drizzle a Neon ✅
+- [x] Fase 38.3 — Seed inicial idempotente con cliente demo (RUT 76354771-K) ✅
+- [x] Fase 38.4 — Repository Factory Pattern con CustomerUI mapper ✅
+- [x] Fase 38.5 — Activar USE_DB=true y validar flujo CRM completo ✅
+- [x] Fase 38.6 — Fix bypass tenancy dev (org ID Acme Corp real) ✅
+
+## Deuda técnica activa
+
+- `delete()` en `CustomersRepository` hace hard delete → migrar a soft delete
+- `npm run lint` cuelga (bug pre-existente)
+- Bypasses auth/tenancy solo válidos en `NODE_ENV=development`
+- IDs hardcodeados en `src/server/auth/index.ts` y `src/server/tenancy/index.ts` → migrar a seed/env cuando se implemente login real
+
+## Fase 39 — Sembrado de Datos Demo (CRM) [x]
+
+- [x] Agregar `.onConflictDoNothing()` a `seed.ts` ✅
+- [x] Implementar inserción de Cliente Demo con RUT `76354771-K` ✅
+- [x] Configurar `dotenv` en `seed.ts` para carga de `.env.local` ✅
+- [x] Ejecutar sembrado exitosamente en Neon ✅
+- Push commit `03beb12` ✅

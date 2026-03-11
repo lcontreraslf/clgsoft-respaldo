@@ -48,40 +48,32 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 
 - ✅ Arquitectura modular limpia
 - ✅ Identidad CLG Soft aplicada
-- ✅ UI funcionando con mocks
 - ✅ Multi-tenancy implementado
-- ✅ Auth.js configurado
-- ✅ Drizzle ORM instalado
-- ❌ Sin tablas reales en DB
-- ❌ Sin datos reales
+- ✅ Auth.js y Drizzle ORM instalados
+- ✅ Patrón page → service → repository → DB funcionando en producción
+- ✅ Primer flujo completo CRM validado end-to-end con datos reales
+- ✅ `USE_DB=true` activo y estable
 
 ---
 
-#### Etapa 1 — Conectar la DB (Próxima)
+#### Etapa 1 — Conectar la DB (Completada)
 
-**Fase 32 — Schema Drizzle: Primera Entidad Real**
+**Fase 39 — Soft delete en CustomersRepository.delete()**
 
-- [ ] Verificar tablas existentes: organizations, users, memberships
-- [ ] Tabla `clients` con RUT chileno, giro SII, soft delete
-- [ ] Contratos Zod con validación de RUT chileno
-- [ ] Migración: `npm run db:push`
-- [ ] Verificar aislamiento por `organization_id`
+- [ ] Implementar borrado lógico
+- [ ] Actualizar listados para omitir registros eliminados
 
-**Fase 33 — Módulo CRM Completo**
+**Fase 40 — Login real con Auth.js (eliminar bypasses de desarrollo)**
 
-- [ ] Repository real (reemplaza mock)
-- [ ] Service real conectado al repository
-- [ ] UI conectada a DB real
-- [ ] CRUD completo: listar, crear, editar, eliminar
-- [ ] Soft delete (`deleted_at`)
-- [ ] Audit log en cada mutación
+- [ ] Remover bypass hardcodeado
+- [ ] Conectar Auth.js a DB
+- [ ] Sesiones reales de usuario
 
-**Fase 34 — Primer Flujo Productivo Validado**
+**Fase 41 — CRUD completo CRM (create, edit, delete desde UI)**
 
-- [ ] Login → Dashboard → Crear cliente → Listar → Editar
-- [ ] `requireOrganizationContext()` en páginas CRM
-- [ ] Test del flujo completo end-to-end
-- [ ] Confirmar aislamiento multi-tenant funcionando
+- [ ] Conectar actions de UI a endpoint o repository DB
+- [ ] Validar UI
+- [ ] Auditoría de base de datos a nivel de tabla
 
 ---
 
@@ -195,4 +187,4 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 
 ---
 
-_Última actualización: Marzo 2026 - Fase 32: Limpieza, Archivado de Template y Bypasses de Seguridad en Desarrollo._
+_Última actualización: 11 de Marzo 2026 - Fase 38 y 39: Conexión Real a DB y Sembrado CRM._
