@@ -6,20 +6,11 @@ import CustomerListActionTools from '@/modules/crm/ui/customers/customer-list/_c
 import CustomersListTableTools from '@/modules/crm/ui/customers/customer-list/_components/CustomersListTableTools'
 import CustomerListSelected from '@/modules/crm/ui/customers/customer-list/_components/CustomerListSelected'
 import { customersService } from '@/modules/crm/services/customers.service'
-import { getCurrentOrganizationContext } from '@/server/tenancy'
-import { redirect } from 'next/navigation'
 import type { PageProps } from '@/@types/common'
 
 export default async function Page({ searchParams }: PageProps) {
     const params = await searchParams
-    const ctx = await getCurrentOrganizationContext()
-    if (!ctx) redirect('/access-denied')
-
-    const data = await customersService.getAll(ctx, {
-        limit: parseInt(params.pageSize as string) || 10,
-        offset: ((parseInt(params.pageIndex as string) || 1) - 1) * (parseInt(params.pageSize as string) || 10),
-        query: params.query as string | undefined,
-    })
+    const data = await customersService.getCustomersMock(params)
 
     return (
         <CustomerListProvider customerList={data.list}>
@@ -33,7 +24,9 @@ export default async function Page({ searchParams }: PageProps) {
                         <CustomersListTableTools />
                         <CustomerListTable
                             customerListTotal={data.total}
-                            pageIndex={parseInt(params.pageIndex as string) || 1}
+                            pageIndex={
+                                parseInt(params.pageIndex as string) || 1
+                            }
                             pageSize={parseInt(params.pageSize as string) || 10}
                         />
                     </div>
