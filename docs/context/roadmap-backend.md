@@ -24,6 +24,9 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 - **Expansión de Dominio (Fases 22-26):** Implementación de módulos CRM, Talent & HR, Marketing y Governance.
 - **Navegación & DX:** Sistema de rutas unificado y automatización del entorno de desarrollo.
 - **Patrón Repository:** Capa de acceso a datos blindada y tipada para multi-tenancy.
+- **Auditoría Codex Fase 40:** Eliminación masiva de `any`, validación Zod runtime, limpieza de `console.log`, y guards de API fortalecidos.
+- **Auditoría Antigravity Fase 41:** Hardening de tipado, multi-tenancy en mocks, union types para estados/prioridades y esquemas centralizados en contratos.
+- **Repositorios Workspace & Governance:** Implementación real con Drizzle ORM completada y verificada.
 
 ---
 
@@ -60,16 +63,16 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 
 **Fase 39 — Soft delete en CustomersRepository.delete()**
 
-- [ ] Implementar borrado lógico
-- [ ] Actualizar listados para omitir registros eliminados
+- ✅ Implementar borrado lógico
+- ✅ Actualizar listados para omitir registros eliminados (isNull deletedAt)
 
-**Fase 40 — Login real con Auth.js (eliminar bypasses de desarrollo)**
+**Fase 40 roadmap — Login real con Auth.js (eliminar bypasses de desarrollo) — PENDIENTE**
 
 - [ ] Remover bypass hardcodeado
 - [ ] Conectar Auth.js a DB
 - [ ] Sesiones reales de usuario
 
-**Fase 41 — CRUD completo CRM (create, edit, delete desde UI)**
+**Fase 41 roadmap — CRUD completo CRM desde UI conectado a DB — PENDIENTE**
 
 - [ ] Conectar actions de UI a endpoint o repository DB
 - [ ] Validar UI
@@ -81,21 +84,20 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 
 **Fase 35 — Schema + Módulo Workspace/Projects**
 
-- [ ] Tabla `projects` asociada a `clients`
-- [ ] CRUD proyectos con miembros
-- [ ] Repository y service reales
+- ✅ Repositorio Drizzle real implementado
+- [ ] CRUD proyectos con miembros (Service y UI conectados a DB PENDIENTE)
 
 **Fase 36 — Schema + Módulo Workspace/Tasks**
 
-- [ ] Tabla `tasks` asociada a `projects`
-- [ ] Kanban funcional con datos reales
+- ✅ Repositorio Drizzle real implementado
+- [ ] Kanban funcional con datos reales (PENDIENTE)
 - [ ] Estados: todo/doing/done
 
 **Fase 37 — Governance Real**
 
-- [ ] `audit_logs` conectado a DB
-- [ ] Registro automático de mutaciones CRM
-- [ ] UI de audit logs con datos reales
+- ✅ Repositorio Drizzle real implementado
+- [ ] Registro automático de mutaciones CRM (Conexión PENDIENTE)
+- [ ] UI de audit logs con datos reales (PENDIENTE)
 
 ---
 
@@ -164,14 +166,15 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 ## Deuda Técnica
 
 **Resueltos:**
+- ✅ `delete()` hard delete en `CustomersRepository`
+- ✅ `workspace.repository.ts` con implementación real Drizzle
+- ✅ `governance.repository.ts` con implementación real Drizzle
 - ~~`as unknown as` en factory CRM~~ ✅
 - ~~`as any` en activityLogger~~ ✅
 - ~~`organizationId` ignorado en MockCustomersRepository~~ ✅
 
 **Pendientes próxima sesión:**
-- `delete()` hard delete en `CustomersRepository`
-- `workspace.repository.ts` sin implementación real
-- `governance.repository.ts` sin implementación real
+- 🔴 DT-001: Mapping UI ↔ DB en IssueBody (workspace) — PENDIENTE, bloqueante para migración workspace a DB
 
 ---
 
@@ -201,4 +204,4 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 
 ---
 
-_Última actualización: 11 de Marzo 2026 - Fase 38 y 39: Sembrado CRM y refactorización de tipos y repositorios._
+_Última actualización: 11 de Marzo 2026 - Fases 40-41: Auditorías Codex & Antigravity completadas. Repositorios workspace y governance con Drizzle real._

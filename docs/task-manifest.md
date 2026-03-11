@@ -294,23 +294,59 @@
 - [x] Fase 39.2 — Eliminar as unknown as en factory CRM: CustomersRepository implements CustomersRepositoryInterface explícito ✅
 - [x] Fase 39.3 — Fix activityLogger: eliminar as any en organizationId, tipar metadata como Record<string, unknown> ✅
 
-**Pendientes próxima sesión:**
-- [x] Fase 39.4 — Implementar workspace.repository.ts con queries Drizzle reales ✅
-- [x] Fase 39.5 — Implementar governance.repository.ts con queries Drizzle reales ✅
-- [ ] Fase 39.6 — Soft delete en CustomersRepository.delete()
+## Fase 39 (bis) — Correcciones CustomersRepository
 
-## Fase 40 — Refactorización y Hardening Quirúrgico [x]
+- [x] Soft delete real en customers.repository.ts (deletedAt vs db.delete) [x]
+- [x] isNull(deletedAt) en getAll, getById y update [x]
+- [x] Eliminado orderBy?: any e updatedAt añadido en update [x]
 
-- [x] **40.1 Tipos dominio CRM**: Eliminación de `any` en mappers y limpieza de interfaces.
-- [x] **40.2 Workspace Service**: Normalización de tipos (Date/Unix) y remoción de casts.
-- [x] **40.3 API Routes Params**: Validación Zod en endpoints de búsqueda y logs.
-- [x] **40.4 Workspace UI**: Fix división por cero y implementación de fallbacks seguros ("No message").
-- [x] **40.5 Auth Narrowing**: Eliminación de casts en `handleSignIn` mediante `instanceof AuthError`.
-- [x] **40.6 Project Multi-tenancy**: Activación de `requireOrganization` en todas las rutas de API de proyectos.
-- [x] **40.7 Clean Code**: Remoción de `console.log` en producción.
-- [x] **40.8 Auth Validation**: Validación Zod runtime en todas las Server Actions de autenticación.
-- [x] **40.9 Governance Normalization**: Migración de `AuditLogDTO` a tipo inferido de Zod.
-- [x] **40.10 Final Polish**: Limpieza de imports muertos y validación de build total.
+## Fase 39 (ter) — Repositorios Drizzle: Workspace y Governance
+
+- [x] workspace.repository.ts: queries reales, soft delete, mappers tipados desde $inferSelect [x]
+- [x] governance.repository.ts: audit_logs con paginación, filtro inArray, getById [x]
+- [x] customers-mock.repository.ts: organizationId obligatorio con throw [x]
+
+## Fase 40 — Auditoría Codex: Eliminación de any y Hardening
+
+- [x] crm/types.ts: any[] eliminado en orderHistory, paymentMethod, subscription [x]
+- [x] customers.repository.interface.ts: orderBy?: any eliminado [x]
+- [x] customers-mock.repository.ts: as unknown as eliminado, mapper tipado [x]
+- [x] customers.service.ts: orderBy any y fallback || eliminados [x]
+- [x] workspace.service.ts: any en retornos y parámetros eliminados [x]
+- [x] api/search/route.ts: Zod con z.coerce, sin as any [x]
+- [x] api/logs/route.ts: Zod para filter y paginación [x]
+- [x] NewProjectForm.tsx: división por cero corregida [x]
+- [x] IssueFooter.tsx: render condicional para comment.message [x]
+- [x] handleSignIn.ts: instanceof AuthError, sin as any [x]
+- [x] api/projects/[id]/route.ts: requireOrganization: true [x]
+- [x] api/projects/scrum-board/route.ts: requireOrganization: true [x]
+- [x] console.log eliminados (4 archivos) [x]
+- [x] handleSignIn/Up/OauthSignIn: schema.parse() al inicio [x]
+- [x] governance.contract.ts creado, AuditLogDTO desde z.infer [x]
+- [x] imports muertos eliminados en db-ecommerce-dashboard.repository.ts [x]
+
+## Fase 41 — Auditoría Antigravity: Hardening Tipado y Multi-tenancy
+
+- [x] customers-mock.repository.ts: throw Error si organizationId falta [x]
+- [x] workspace.service.ts: mappers RawTicket/RawTask, sin any ni as unknown as [x]
+- [x] api/projects/[id]/route.ts: narrowing estructural OrganizationContext [x]
+- [x] api/projects/scrum-board/members/route.ts: requireOrganization: true [x]
+- [x] getLogs.tsx: UIAuditLog[] desde contrato governance, sin any [x]
+- [x] IssueBody.tsx: IssueStatus/IssuePriority con as const, ?? en render [x]
+- [x] api/search/route.ts: SearchItem/SearchResultCategory, sin eslint-disable [x]
+- [x] ProjectCreateForm.tsx: schema movido a workspace.contract.ts [x]
+- [x] workspace.contract.ts: createProjectFormSchema y MemberOption añadidos [x]
+- [x] imports muertos eliminados en api/projects/[id] y scrum-board/route.ts [x]
+- [x] workspace.service.ts: await consistente en todos los métodos async [x]
+
+## Deuda Técnica Registrada
+
+### DT-001 — Mapping UI ↔ DB en IssueBody (workspace)
+- **Archivo:** src/modules/workspace/ui/projects/tasks/[id]/_components/IssueBody.tsx
+- **Detectado:** Fase 41.6 — Marzo 2026
+- **Descripción:** IssueStatus/IssuePriority usan literales UI ('Pending', 'In progress', 'Completed') que no coinciden con valores del schema DB ('todo', 'doing', 'done'). Sin impacto actual porque workspace usa mocks.
+- **Acción requerida:** Crear mapper explícito DB → UI en workspace.service.ts al migrar workspace a Drizzle real.
+- **Bloqueante para:** Fase 35/36 — migración workspace a DB real.
 
 ---
-_Última actualización: 11 de Marzo 2024 - Fase 40: Hardening y Refactorización completada._
+_Última actualización: 11 de Marzo 2026 - Fases 40-41: Auditorías Codex & Antigravity completadas._
