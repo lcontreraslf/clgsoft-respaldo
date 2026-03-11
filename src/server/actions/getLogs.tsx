@@ -1,30 +1,45 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { logData } from '@/mock/data/logData'
+import { z } from 'zod'
+import { uiAuditLogSchema, auditLogEventSchema } from '@/modules/governance/contracts/governance.contract'
 
-const getLogs = async (pageIndex: number = 1, pageSize: number = 20, filter?: string[]) => {
+type UIAuditLog = z.infer<typeof uiAuditLogSchema>
+type AuditLogEvent = z.infer<typeof auditLogEventSchema>
+
+export interface GetLogsResponse {
+    data: UIAuditLog[]
+    loadable: boolean
+}
+
+const getLogs = async (
+    pageIndex: number = 1, 
+    pageSize: number = 20, 
+    filter?: string[]
+): Promise<GetLogsResponse> => {
     let loadable = true
     const count = (pageIndex - 1) * pageSize
-    let logs = logData
+    
+    // Explicitly type logData as UIAuditLog[] for mock processing
+    let logs: UIAuditLog[] = logData as unknown as UIAuditLog[]
+    
     if (count >= logs.length) {
         loadable = false
     }
+    
     logs = logs.slice(count, pageIndex * pageSize)
 
-    if (filter) {
-        logs = structuredClone(logs).map((log) => {
-            log.events = log.events.filter((event: any) =>
+    if (filter && filter.length > 0) {
+        logs = logs.map((log): UIAuditLog => ({
+            ...log,
+            events: log.events.filter((event: AuditLogEvent) =>
                 filter.includes(event.type),
-            ) as any
-            return log
-        }) as any
+            )
+        }))
     }
 
-    const response = {
+    return {
         data: logs,
         loadable,
     }
-
-    return response
 }
 
 export default getLogs

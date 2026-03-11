@@ -1,5 +1,15 @@
 import { z } from 'zod'
 
+// ─── Shared UI Schemas ────────────────────────────────────────────────────────
+
+export const memberOptionSchema = z.object({
+    value: z.string(),
+    label: z.string(),
+    img: z.string(),
+})
+
+export type MemberOption = z.infer<typeof memberOptionSchema>
+
 // ─── Project ──────────────────────────────────────────────────────────────────
 
 export const projectSchema = z.object({
@@ -24,6 +34,20 @@ export const updateProjectSchema = createProjectSchema.partial().omit({
 export type Project = z.infer<typeof projectSchema>
 export type CreateProjectDTO = z.infer<typeof createProjectSchema>
 export type UpdateProjectDTO = z.infer<typeof updateProjectSchema>
+
+// ─── UI / Form Schemas ────────────────────────────────────────────────────────
+
+export const projectCreateFormSchema = z.object({
+    title: z.string().min(1, { message: 'Nombre del proyecto requerido' }),
+    description: z.string().min(1, { message: 'Descripción requerida' }),
+    client: z.string().min(1, { message: 'Cliente requerido' }),
+    company: z.string().min(1, { message: 'Empresa requerida' }),
+    deadlines: z.array(z.date()).length(2, { message: 'Seleccione un rango de fechas' }),
+    assignees: z.array(memberOptionSchema).optional(),
+    attachments: z.array(z.any()).optional(),
+})
+
+export type ProjectCreateFormSchema = z.infer<typeof projectCreateFormSchema>
 
 // ─── Task ─────────────────────────────────────────────────────────────────────
 

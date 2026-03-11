@@ -1,6 +1,5 @@
 import { logger } from '@/server/lib/logger'
 import { NextResponse, NextRequest } from 'next/server'
-import { projectListData, projectDetailsData } from '@/mock/data/projectsData'
 import { withAuth } from '@/server/lib/api-guard'
 import { workspaceService } from '@/modules/workspace/services/workspace.service'
 import type { OrganizationContext } from '@/server/tenancy'
@@ -14,8 +13,21 @@ export async function GET(
 
     const id = (await params).id
 
+    if (!auth.organization?.id) {
+        return NextResponse.json({ error: 'Organization context required' }, { status: 403 })
+    }
+
+    const organizationContext: OrganizationContext = {
+        organization: {
+            id: auth.organization.id,
+            name: (auth.organization as any).name ?? '',
+            slug: (auth.organization as any).slug ?? '',
+        },
+        role: (auth.role as any) ?? 'viewer',
+    }
+
     try {
-        const project = await workspaceService.getProjectById(auth as OrganizationContext, id)
+        const project = await workspaceService.getProjectById(organizationContext, id)
 
         if (!project) {
             return NextResponse.json({ error: 'Project not found' }, { status: 404 })

@@ -1,21 +1,33 @@
 import type { CustomersRepositoryInterface } from './customers.repository.interface'
 import type { CustomerUI, CreateCustomerDTO, UpdateCustomerDTO } from '../types'
 import { userDetailData } from '@/mock/data/usersData'
-function mapMockCustomerToUI(user: typeof userDetailData[0]): CustomerUI {
+
+type MockUser = typeof userDetailData[0]
+
+function mapMockCustomerToUI(user: MockUser): CustomerUI {
     return {
-        ...user,
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        img: user.img,
+        role: user.role,
+        status: user.status,
+        lastOnline: user.lastOnline,
+        totalSpending: user.totalSpending,
         organizationId: 'mock-org-id',
         rut: '12.345.678-9',
         createdAt: new Date(),
         personalInfo: {
             ...user.personalInfo,
-            title: (user.personalInfo as any).title || 'Mr.',
-            address: (user.personalInfo as any).address || '',
+            title: user.title ?? 'Mr.',
+            address: user.personalInfo.address ?? '',
         },
-        orderHistory: (user as any).orderHistory || [],
-        paymentMethod: (user as any).paymentMethod || [],
-        subscription: (user as any).subscription || [],
-    } as CustomerUI
+        orderHistory: user.orderHistory ?? [],
+        paymentMethod: user.paymentMethod ?? [],
+        subscription: user.subscription ?? [],
+    }
 }
 
 /**
@@ -30,16 +42,19 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
         query?: string
     }): Promise<{ list: CustomerUI[]; total: number }> {
         if (!params.organizationId) {
-            console.warn('[MockCustomersRepository] organizationId vacío — posible fuga multi-tenant')
+            throw new Error('organizationId is required')
         }
 
         const customers = userDetailData
 
         let data = structuredClone(customers)
 
+        // Simulación de búsqueda si se requiere (simplificada para mock)
         if (params.query) {
-            // @ts-expect-error wildCardSearch expects flat Record but we pass rich objects
-            data = wildCardSearch(data, params.query)
+           data = data.filter(c => 
+               c.name.toLowerCase().includes(params.query!.toLowerCase()) ||
+               c.email.toLowerCase().includes(params.query!.toLowerCase())
+           )
         }
 
         const total = data.length
@@ -56,7 +71,7 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
 
     async getById(id: string, organizationId: string): Promise<CustomerUI | null> {
         if (!organizationId) {
-            console.warn('[MockCustomersRepository] organizationId vacío en getById')
+            throw new Error('organizationId is required')
         }
         const user = userDetailData.find((u) => u.id === id)
         return user ? mapMockCustomerToUI(user) : null
@@ -64,33 +79,35 @@ export class MockCustomersRepository implements CustomersRepositoryInterface {
 
     async create(organizationId: string, data: CreateCustomerDTO): Promise<CustomerUI> {
         if (!organizationId) {
-            console.warn('[MockCustomersRepository] organizationId vacío en create')
+            throw new Error('organizationId is required')
         }
-        const newCustomer = {
-            ...userDetailData[0], // Base for mock
+        const baseUser = userDetailData[0]
+        const newCustomer: MockUser = {
+            ...baseUser,
             ...data,
             id: crypto.randomUUID(),
-            createdAt: new Date(),
         }
         return mapMockCustomerToUI(newCustomer)
     }
 
     async update(id: string, organizationId: string, data: Partial<UpdateCustomerDTO>): Promise<CustomerUI | null> {
         if (!organizationId) {
-            console.warn('[MockCustomersRepository] organizationId vacío en update')
+            throw new Error('organizationId is required')
         }
         const user = userDetailData.find((u) => u.id === id)
         if (!user) return null
         
-        return mapMockCustomerToUI({
+        const updatedUser: MockUser = {
             ...user,
             ...data,
-        })
+        } as MockUser
+
+        return mapMockCustomerToUI(updatedUser)
     }
 
     async delete(id: string, organizationId: string): Promise<CustomerUI | null> {
         if (!organizationId) {
-            console.warn('[MockCustomersRepository] organizationId vacío en delete')
+            throw new Error('organizationId is required')
         }
         const user = userDetailData.find((u) => u.id === id)
         if (!user) return null

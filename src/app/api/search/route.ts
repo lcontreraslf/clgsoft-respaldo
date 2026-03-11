@@ -1,5 +1,4 @@
 import { logger } from '@/server/lib/logger'
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse, NextRequest } from 'next/server'
 import { searchQueryPoolData } from '@/mock/data/commonData'
 import wildCardSearch from '@/utils/wildCardSearch'
@@ -11,6 +10,20 @@ const searchSchema = z.object({
     pageIndex: z.coerce.number().int().min(1).default(1),
     pageSize: z.coerce.number().int().min(1).max(100).default(20),
 })
+
+type SearchItem = {
+    key: string
+    path: string
+    title: string
+    icon: string
+    category: string
+    categoryTitle: string
+}
+
+type SearchResultCategory = {
+    title: string | number
+    data: SearchItem[]
+}
 
 export async function GET(request: NextRequest) {
     const auth = await withAuth()
@@ -31,7 +44,11 @@ export async function GET(request: NextRequest) {
     const { query } = validation.data
 
     try {
-        const result = wildCardSearch(searchQueryPoolData, query, 'title')
+        const result = wildCardSearch(
+            searchQueryPoolData as Record<string, string | number>[], 
+            query, 
+            'title'
+        ) as unknown as SearchItem[]
 
         const categories: (string | number)[] = []
 
@@ -41,12 +58,12 @@ export async function GET(request: NextRequest) {
             }
         })
 
-        const data = categories.map((category) => {
+        const data: SearchResultCategory[] = categories.map((category) => {
             return {
                 title: category,
                 data: result
                     .filter((elm) => elm.categoryTitle === category)
-                    .filter((_, index) => index < 5),
+                    .slice(0, 5),
             }
         })
 

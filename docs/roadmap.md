@@ -163,15 +163,13 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 
 ## Deuda Técnica
 
-**Resueltos:**
-- ~~`as unknown as` en factory CRM~~ ✅
-- ~~`as any` en activityLogger~~ ✅
-- ~~`organizationId` ignorado en MockCustomersRepository~~ ✅
+Consulta el [**Registro de Deuda Técnica**](file:///c:/clg-soft/docs/technical-debt.md) para el detalle de hallazgos y planes de remediación.
 
-**Pendientes próxima sesión:**
-- `delete()` hard delete en `CustomersRepository`
-- `workspace.repository.ts` sin implementación real
-- `governance.repository.ts` sin implementación real
+**Resumen de Pendientes:**
+- DT-001: Mapping UI ↔ DB en IssueBody (Workspace).
+- `delete()` hard delete en `CustomersRepository`.
+- `workspace.repository.ts` sin implementación real.
+- `governance.repository.ts` sin implementación real.
 
 ---
 

@@ -4,12 +4,13 @@ import getScrumboardMembers from '@/server/actions/getScrumboardMembers'
 import { withAuth } from '@/server/lib/api-guard'
 
 export async function GET() {
-    const auth = await withAuth()
+    const auth = await withAuth({ requireOrganization: true })
     if (auth.error)
         return NextResponse.json({ error: auth.error }, { status: auth.status })
 
     try {
-        const scrumboardMembers = await getScrumboardMembers()
+        const organizationId = auth.organization?.id ?? ''
+        const scrumboardMembers = await getScrumboardMembers(organizationId)
 
         return NextResponse.json(scrumboardMembers)
     } catch (error) {

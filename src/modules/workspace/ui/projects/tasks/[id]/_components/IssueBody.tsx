@@ -34,6 +34,9 @@ export const labelList = [
     { id: '4', title: 'Optimization' },
 ]
 
+export type IssueStatus = 'Pending' | 'In progress' | 'Completed'
+export type IssuePriority = 'Low' | 'Medium' | 'High'
+
 export const taskLabelColors: Record<string, string> = {
     'Live issue': 'bg-rose-200 dark:bg-rose-200 dark:text-gray-900',
     Task: 'bg-blue-200 dark:bg-blue-200 dark:text-gray-900',
@@ -44,11 +47,11 @@ export const taskLabelColors: Record<string, string> = {
     Pending: 'bg-amber-200 dark:bg-amber-200 dark:text-gray-900',
 }
 
-const statusList: string[] = ['Pending', 'In progress', 'Completed']
+const statusList: IssueStatus[] = ['Pending', 'In progress', 'Completed']
 
-const priorityList: string[] = ['Low', 'Medium', 'High']
+const priorityList: IssuePriority[] = ['Low', 'Medium', 'High']
 
-const flagColors: Record<string, { text: string; bg: string }> = {
+const flagColors: Record<IssuePriority, { text: string; bg: string }> = {
     Low: {
         text: 'text-success',
         bg: 'bg-success',
@@ -91,13 +94,13 @@ const IssueBody = () => {
 
     const handleChangeStatusClick = (value: string) => {
         const newData = createNewData()
-        newData.status = value
+        newData.status = value as IssueStatus
         updateIssueData(newData)
     }
 
     const handlePriorityChange = (value: string) => {
         const newData = createNewData()
-        newData.priority = value
+        newData.priority = value as IssuePriority
         updateIssueData(newData)
     }
 
@@ -211,7 +214,7 @@ const IssueBody = () => {
                                     issueData.status && taskLabelColors[issueData.status]
                                 )}
                             >
-                                {issueData.status || 'No Status'}
+                                {issueData.status ?? 'No Status'}
                             </Tag>
                         }
                     >
@@ -236,11 +239,11 @@ const IssueBody = () => {
                                 <TbFlag2Filled
                                     className={classNames(
                                         'text-lg',
-                                        issueData.priority && flagColors[issueData.priority]?.text
+                                        issueData.priority && flagColors[issueData.priority as IssuePriority]?.text
                                     )}
                                 />
                                 <span className="font-semibold">
-                                    {issueData.priority}
+                                    {issueData.priority ?? 'No Priority'}
                                 </span>
                             </div>
                         }

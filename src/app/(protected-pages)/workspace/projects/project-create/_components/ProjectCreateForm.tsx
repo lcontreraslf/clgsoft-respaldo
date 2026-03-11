@@ -21,25 +21,11 @@ import { HiOutlineCloudUpload } from 'react-icons/hi'
 
 const { DatePickerRange } = DatePicker
 
-type MemberListOption = {
-    value: string
-    label: string
-    img: string
-}
-
-const validationSchema = z.object({
-    title: z.string().min(1, { message: 'Nombre del proyecto requerido' }),
-    description: z.string().min(1, { message: 'Descripción requerida' }),
-    client: z.string().min(1, { message: 'Cliente requerido' }),
-    company: z.string().min(1, { message: 'Empresa requerida' }),
-    deadlines: z.array(z.date()).length(2, { message: 'Seleccione un rango de fechas' }),
-    assignees: z.array(
-        z.object({ value: z.string(), label: z.string(), img: z.string() }),
-    ).optional(),
-    attachments: z.array(z.any()).optional(),
-})
-
-type FormSchema = z.infer<typeof validationSchema>
+import { 
+    projectCreateFormSchema, 
+    type ProjectCreateFormSchema as FormSchema,
+    type MemberOption as MemberListOption 
+} from '@/modules/workspace/contracts/workspace.contract'
 
 const { MultiValueLabel } = components
 const { useUniqueId } = hooks
@@ -119,7 +105,7 @@ const ProjectCreateForm = () => {
             assignees: [],
             attachments: [],
         },
-        resolver: zodResolver(validationSchema),
+        resolver: zodResolver(projectCreateFormSchema),
     })
 
     const onSubmit = async (formValue: FormSchema) => {

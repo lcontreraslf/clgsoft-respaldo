@@ -1,6 +1,5 @@
 import { logger } from '@/server/lib/logger'
 import { NextResponse } from 'next/server'
-import getScrumboardData from '@/server/actions/getScrumboardData'
 import { withAuth } from '@/server/lib/api-guard'
 import { workspaceService } from '@/modules/workspace/services/workspace.service'
 
