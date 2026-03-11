@@ -53,9 +53,9 @@ export const getCurrentOrganizationContext = async (): Promise<OrganizationConte
         if (process.env.USE_DB !== 'true' || user.id === 'dev-user-id') {
             return {
                 organization: {
-                    id: user.activeTenantId || '00000000-0000-0000-0000-000000000001',
-                    name: 'CLG Soft (Dev Mock)',
-                    slug: 'clg-soft-dev',
+                    id: user.activeTenantId || 'e530e5e4-4703-42cd-a8ad-9efc3cda0580',
+                    name: 'Acme Corp',
+                    slug: 'acme-corp',
                 },
                 role: 'owner',
             }
