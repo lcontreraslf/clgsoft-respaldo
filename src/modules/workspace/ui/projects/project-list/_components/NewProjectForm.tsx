@@ -133,7 +133,9 @@ const NewProjectForm = ({ onClose }: { onClose: () => void }) => {
             totalTask: totalTask as number,
             completedTask: completedTask as number,
             progression:
-                ((completedTask as number) / (totalTask as number)) * 100 || 0,
+                totalTask && totalTask > 0
+                    ? ((completedTask as number) / totalTask) * 100
+                    : 0,
             member,
         }
 

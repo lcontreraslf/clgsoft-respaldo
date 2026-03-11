@@ -207,11 +207,11 @@ const IssueBody = () => {
                         icon={<TbCircle />}
                         dropdownTrigger={
                             <Tag
-                                className={`${
-                                    taskLabelColors[issueData.status || '']
-                                }`}
+                                className={classNames(
+                                    issueData.status && taskLabelColors[issueData.status]
+                                )}
                             >
-                                {issueData.status}
+                                {issueData.status || 'No Status'}
                             </Tag>
                         }
                     >
@@ -236,10 +236,7 @@ const IssueBody = () => {
                                 <TbFlag2Filled
                                     className={classNames(
                                         'text-lg',
-                                        `${
-                                            flagColors[issueData.priority || '']
-                                                ?.text
-                                        }`,
+                                        issueData.priority && flagColors[issueData.priority]?.text
                                     )}
                                 />
                                 <span className="font-semibold">

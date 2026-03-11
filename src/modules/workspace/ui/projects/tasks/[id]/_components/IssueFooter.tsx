@@ -85,8 +85,10 @@ const IssueFooter = () => {
                                                     </span>
                                                 </div>
                                                 <div>
-                                                    {ReactHtmlParser(
-                                                        comment.message || '',
+                                                    {comment.message ? (
+                                                        ReactHtmlParser(comment.message)
+                                                    ) : (
+                                                        <span className="text-gray-400 italic">No message</span>
                                                     )}
                                                 </div>
                                             </div>
