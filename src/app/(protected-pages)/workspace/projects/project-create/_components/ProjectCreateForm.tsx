@@ -72,9 +72,13 @@ const CustomControlMulti = ({ children, ...props }: MultiValueGenericProps) => {
     )
 }
 
+import { createProject } from '@/server/actions/workspace/createProject'
+import { useRouter } from 'next/navigation'
+
 const ProjectCreateForm = () => {
     const newId = useUniqueId()
     const [isSubmiting, setSubmiting] = useState(false)
+    const router = useRouter()
 
     // Mock members for now as in the template
     const memberList: MemberListOption[] = [
@@ -111,17 +115,34 @@ const ProjectCreateForm = () => {
     const onSubmit = async (formValue: FormSchema) => {
         setSubmiting(true)
         
-        // Simular guardado
-        await new Promise(resolve => setTimeout(resolve, 1500))
-        
-        toast.push(
-            <Notification title="Proyecto Creado" type="success">
-                El proyecto "{formValue.title}" ha sido registrado exitosamente para {formValue.client}.
-            </Notification>
-        )
-        
-        setSubmiting(false)
-        reset()
+        try {
+            const result = await createProject(formValue)
+            
+            if (result.success) {
+                toast.push(
+                    <Notification title="Proyecto Creado" type="success">
+                        El proyecto "{formValue.title}" ha sido registrado exitosamente.
+                    </Notification>
+                )
+                setSubmiting(false)
+                reset()
+                router.push('/workspace/projects/project-list')
+            } else {
+                toast.push(
+                    <Notification title="Error" type="danger">
+                        {result.error}
+                    </Notification>
+                )
+                setSubmiting(false)
+            }
+        } catch (error) {
+            toast.push(
+                <Notification title="Error de Validación" type="danger">
+                    Error al procesar el formulario
+                </Notification>
+            )
+            setSubmiting(false)
+        }
     }
 
     return (

@@ -5,9 +5,8 @@ import Spinner from '@/components/ui/Spinner'
 import ProjectDetailsHeader from './ProjectDetailsHeader'
 import ProjectDetailsNavigation from './ProjectDetailsNavigation'
 import useResponsive from '@/utils/hooks/useResponsive'
-import { apiGetProject } from '@/services/ProjectService'
-import useSWR from 'swr'
 import type { GetProjectDetailsResponse } from '../types'
+import type { Project as ProjectContract } from '@/modules/workspace/contracts/workspace.contract'
 
 const defaultNavValue = 'overview'
 const settingsNavValue = 'settings'
@@ -20,16 +19,27 @@ const ProjectDetailsAttachments = lazy(
 const ProjectDetailsActivity = lazy(() => import('./ProjectDetailsActivity'))
 const ProjectDetailsSetting = lazy(() => import('./ProjectDetailsSetting'))
 
-const ProjectDetails = ({ id }: { id: string }) => {
-    const { data, mutate } = useSWR<GetProjectDetailsResponse, { id: string }>(
-        [`/api/projects/${id}`],
-        () => apiGetProject({ id }),
-        {
-            revalidateOnFocus: false,
-            revalidateIfStale: false,
-            revalidateOnReconnect: false,
+const ProjectDetails = ({ project }: { project: ProjectContract }) => {
+    // Mapper para mantener compatibilidad con la estructura visual actual
+    const data: GetProjectDetailsResponse = {
+        name: project.name,
+        content: project.description ?? '',
+        client: {
+            clientName: 'Default Client',
+            skateHolder: { name: 'N/A', img: '' },
+            projectManager: { name: 'N/A', img: '' },
         },
-    )
+        schedule: {
+            startDate: project.createdAt.getTime(),
+            dueDate: project.createdAt.getTime(),
+            status: project.status,
+            completion: 0,
+        },
+    }
+
+    // Mock mutate para no romper las funciones de edición por ahora (no persisten en esta fase)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const mutate = (_newData: GetProjectDetailsResponse, _revalidate?: boolean) => {}
 
     const { larger } = useResponsive()
 
