@@ -55,5 +55,5 @@ export async function withAuth(options?: {
         }
     }
 
-    return { session, organization }
+    return { session, organization, role: orgRole }
 }
