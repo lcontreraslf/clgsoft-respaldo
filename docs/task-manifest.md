@@ -229,15 +229,16 @@
 - [x] Verificar hook con commit de prueba exitoso
 - Commit: 086775e
 
-## Fase 35 — Normalización Módulo Workspace [x]
+## Fase 35 — Conexión Real Módulo Workspace [x]
 
-- [x] Crear contracts/workspace.contract.ts (Project, Task con organizationId)
-- [x] Crear types.ts con tipos inferidos z.infer
-- [x] Crear repositories/workspace.repository.ts (organizationId obligatorio, stubs)
-- [x] Crear services/workspace.service.ts (5 métodos mock + métodos reales con OrganizationContext)
-- [x] Actualizar 8 páginas workspace: @/server/actions → @/modules/workspace/services
-- [x] typecheck y build: 0 errores
-- Commit: 284592f
+- [x] Crear contracts/workspace.contract.ts (Project, Task con organizationId) [x]
+- [x] Crear types.ts con tipos inferidos z.infer [x]
+- [x] Crear repositories/workspace.repository.ts (Queries Drizzle reales para Projects y Tasks) [x]
+- [x] Crear services/workspace.service.ts (Conexión a Repository real con OrganizationContext) [x]
+- [x] Migrar páginas project-list, tasks y project-details a datos de DB [x]
+- [x] Implementar Server Action createProject con validación Zod [x]
+- [x] npm run typecheck y build: 0 errores [x]
+- Commit: `1f0c3fb`
 
 ## Fase 36 — Normalización Módulo Governance [x]
 
@@ -275,12 +276,12 @@
 - ~~`as any` en activityLogger~~ ✅
 - ~~`organizationId` ignorado en MockCustomersRepository~~ ✅
 - `delete()` en `CustomersRepository` hace hard delete → migrar a soft delete
-- `workspace.repository.ts` sin implementación real
+- ~~`workspace.repository.ts` sin implementación real~~ ✅
 - `governance.repository.ts` sin implementación real
 - `npm run lint` cuelga (bug pre-existente)
 - Bypasses auth/tenancy solo válidos en `NODE_ENV=development` ✅
 - IDs hardcodeados en `src/server/auth/index.ts` y `src/server/tenancy/index.ts` → migrar a seed/env cuando se implemente login real ✅
-- `as any` y fallbacks en componentes UI de Workspace ✅
+- ~~`as any` y fallbacks en componentes UI de Workspace~~ ✅
 - Validación Zod runtime en Server Actions de Auth ✅
 
 ## Fase 39 — Sembrado de Datos Demo (CRM) y Fixes Tipos [x]
@@ -349,4 +350,4 @@
 - **Bloqueante para:** Fase 35/36 — migración workspace a DB real.
 
 ---
-_Última actualización: 11 de Marzo 2026 - Fases 40-41: Auditorías Codex & Antigravity completadas._
+_Última actualización: 11 de Marzo 2026 - Fase 35: Conexión Real Workspace/Projects (4 sub-fases) completada exitosamente._

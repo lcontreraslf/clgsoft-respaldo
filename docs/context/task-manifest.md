@@ -229,15 +229,16 @@
 - [x] Verificar hook con commit de prueba exitoso
 - Commit: 086775e
 
-## Fase 35 — Normalización Módulo Workspace [x]
+## Fase 35 — Conexión Real Módulo Workspace [x]
 
-- [x] Crear contracts/workspace.contract.ts (Project, Task con organizationId)
-- [x] Crear types.ts con tipos inferidos z.infer
-- [x] Crear repositories/workspace.repository.ts (organizationId obligatorio, stubs)
-- [x] Crear services/workspace.service.ts (5 métodos mock + métodos reales con OrganizationContext)
-- [x] Actualizar 8 páginas workspace: @/server/actions → @/modules/workspace/services
-- [x] typecheck y build: 0 errores
-- Commit: 284592f
+- [x] Crear contracts/workspace.contract.ts (Project, Task con organizationId) [x]
+- [x] Crear types.ts con tipos inferidos z.infer [x]
+- [x] Crear repositories/workspace.repository.ts (Queries Drizzle reales para Projects y Tasks) [x]
+- [x] Crear services/workspace.service.ts (Conexión a Repository real con OrganizationContext) [x]
+- [x] Migrar páginas project-list, tasks y project-details a datos de DB [x]
+- [x] Implementar Server Action createProject con validación Zod [x]
+- [x] npm run typecheck y build: 0 errores [x]
+- Commit: `1f0c3fb`
 
 ## Fase 36 — Normalización Módulo Governance [x]
 
@@ -293,6 +294,5 @@
 - [x] Fase 39.3 — Fix activityLogger: eliminar as any en organizationId, tipar metadata como Record<string, unknown> ✅
 
 **Pendientes próxima sesión:**
-- [ ] Fase 39.4 — Implementar workspace.repository.ts con queries Drizzle reales
-- [ ] Fase 39.5 — Implementar governance.repository.ts con queries Drizzle reales
+- [ ] Fase 36 — Implementar governance.repository.ts con queries Drizzle reales
 - [ ] Fase 39.6 — Soft delete en CustomersRepository.delete()
