@@ -44,3 +44,20 @@
 - **Permitido**: Documentar y diseñar schema en `docs/`
 - **Prohibido**: Implementar `talent-hr` o `marketing` sin demanda validada
 - `modules/_roadmap/` es solo documentación de intención, nunca código activo
+
+---
+
+## 7. Calidad de Código — Reglas Permanentes para Todo Código Nuevo o Modificado
+
+Estas reglas aplican sin excepción a CUALQUIER archivo creado o modificado, independientemente de la tarea:
+
+- PROHIBIDO `any` explícito o implícito — usar tipos derivados de `z.infer` o `$inferSelect`
+- PROHIBIDO `as any`, `as unknown as` o doble cast — usar narrowing estructural o mapper tipado explícito
+- Todo parámetro `unknown` debe validarse con `schema.parse()` de Zod antes de usarse — nunca castear
+- `console.log`, `console.warn`, `console.error` prohibidos en producción — usar logger estructurado de `src/server/logging/`
+- `organizationId` siempre desde `requireOrganizationContext()` — nunca hardcodeado ni con fallback string
+- Schemas Zod SIEMPRE en `contracts/` del módulo correspondiente — nunca embebidos en components, pages ni actions
+- Tipos de retorno explícitos obligatorios en todas las funciones `async` de server actions, services y repositories
+- Imports sin usar prohibidos — cada import debe referenciarse en el cuerpo del archivo
+- Soft delete obligatorio en entidades con columna `deleted_at` — nunca `db.delete()` en estas tablas
+- `isNull(deletedAt)` obligatorio en todas las queries de lectura sobre tablas con soft delete
