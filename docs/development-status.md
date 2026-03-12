@@ -1,7 +1,7 @@
 # Estado de Desarrollo — CLG Soft
 
-**Última actualización:** Fase 40 (Hardening y Refactorización Quirúrgica)  
-**Estado general:** 🟢 Base técnica estable, multi-tenant blindado, listo para escalado de negocio.
+**Última actualización:** Fase 41 (Hardening de Tipado y Multi-tenancy)  
+**Estado general:** 🟢 Código altamente tipado, multi-tenant blindado, listo para migración de Workspace a DB.
 
 ## Próximo paso inmediato
 
