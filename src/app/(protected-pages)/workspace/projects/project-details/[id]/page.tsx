@@ -7,12 +7,16 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
     const params = await props.params
     const ctx = await requireOrganizationContext()
     
-    // Real DB call
+    // Real DB calls
     const project = await workspaceService.getProjectById(ctx, params.id)
+    const tasks = await workspaceService.getTasks(ctx, params.id)
+    
+    // Member list (mock for now as per current phase pattern)
+    const members = await workspaceService.getMembersMock()
 
     if (!project) {
         return <NotFound />
     }
 
-    return <ProjectDetails project={project} />
+    return <ProjectDetails project={project} tasks={tasks} members={members} />
 }

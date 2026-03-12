@@ -1,11 +1,10 @@
 {
-  "name": "clg-soft",
-  "version": "1.0.0",
+  "name": "ecme-next",
+  "version": "1.2.7",
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "concurrently --raw \"next dev --turbopack\" \"wait-on http://localhost:3000 && open-cli http://localhost:3000\"",
-    "context:sync": "tsx scripts/sync-context.ts",
+    "dev": "npx tsx scripts/dev.ts",
     "prebuild": "npx tsx scripts/tenant-audit.ts",
     "build": "next build",
     "gcp-build": "NODE_OPTIONS='--max-old-space-size=8192' npm run build",
@@ -102,8 +101,6 @@
     "@typescript-eslint/parser": "^8.5.0",
     "autoprefixer": "^10.4.20",
     "color": "^4.2.3",
-    "concurrently": "^9.2.1",
-    "dotenv": "^17.3.1",
     "drizzle-kit": "^0.31.9",
     "eslint": "^9",
     "eslint-config-next": "16.1.4",
@@ -115,8 +112,7 @@
     "postcss-nesting": "^13.0.0",
     "prettier": "^3.4.2",
     "tailwindcss": "^4.0.4",
-    "typescript": "^5",
-    "wait-on": "^9.0.4"
+    "typescript": "^5"
   },
   "lint-staged": {
     "src/**/*.{ts,tsx}": [

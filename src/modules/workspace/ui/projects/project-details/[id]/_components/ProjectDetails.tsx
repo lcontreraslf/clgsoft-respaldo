@@ -6,7 +6,10 @@ import ProjectDetailsHeader from './ProjectDetailsHeader'
 import ProjectDetailsNavigation from './ProjectDetailsNavigation'
 import useResponsive from '@/utils/hooks/useResponsive'
 import type { GetProjectDetailsResponse } from '../types'
-import type { Project as ProjectContract } from '@/modules/workspace/contracts/workspace.contract'
+import type { 
+    Project as ProjectContract, 
+    Task as TaskContract 
+} from '@/modules/workspace/contracts/workspace.contract'
 
 const defaultNavValue = 'overview'
 const settingsNavValue = 'settings'
@@ -19,7 +22,13 @@ const ProjectDetailsAttachments = lazy(
 const ProjectDetailsActivity = lazy(() => import('./ProjectDetailsActivity'))
 const ProjectDetailsSetting = lazy(() => import('./ProjectDetailsSetting'))
 
-const ProjectDetails = ({ project }: { project: ProjectContract }) => {
+type ProjectDetailsProps = {
+    project: ProjectContract
+    tasks: TaskContract[]
+    members: { participantMembers: any[]; allMembers: any[] }
+}
+
+const ProjectDetails = ({ project, tasks, members }: ProjectDetailsProps) => {
     // Mapper para mantener compatibilidad con la estructura visual actual
     const data: GetProjectDetailsResponse = {
         name: project.name,
@@ -123,7 +132,11 @@ const ProjectDetails = ({ project }: { project: ProjectContract }) => {
                                     />
                                 )}
                                 {selectedNav === 'tasks' && (
-                                    <ProjectDetailsTask />
+                                    <ProjectDetailsTask 
+                                        projectId={project.id} 
+                                        tasks={tasks}
+                                        members={members}
+                                    />
                                 )}
                                 {selectedNav === 'attachments' && (
                                     <ProjectDetailsAttachments />

@@ -15,7 +15,11 @@ import type { Task } from '../types'
 
 const { TBody } = Table
 
-const TaskList = () => {
+type TaskListProps = {
+    projectId?: string
+}
+
+const TaskList = ({ projectId = '' }: TaskListProps) => {
     const [selectedCreateTaskButton, setSelectedCreateTaskButton] = useState('')
 
     const { updateOrdered, updateGroups, ordered, groups } = useTasksStore()
@@ -215,6 +219,7 @@ const TaskList = () => {
                                                         selectedCreateTaskButton
                                                     }
                                                     groupKey={key}
+                                                    projectId={projectId}
                                                     onAddTaskClick={
                                                         setSelectedCreateTaskButton
                                                     }

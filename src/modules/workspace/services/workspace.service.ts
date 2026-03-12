@@ -170,8 +170,8 @@ export class WorkspaceService {
         return project
     }
 
-    async getTasks(ctx: OrganizationContext): Promise<TaskContract[]> {
-        return await workspaceRepository.getTasks(ctx.organization.id)
+    async getTasks(ctx: OrganizationContext, projectId?: string): Promise<TaskContract[]> {
+        return await workspaceRepository.getTasks(ctx.organization.id, projectId)
     }
 
     async getTaskById(ctx: OrganizationContext, id: string): Promise<TaskContract | null> {

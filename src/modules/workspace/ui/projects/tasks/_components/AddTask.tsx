@@ -11,6 +11,11 @@ import Badge from '@/components/ui/Badge'
 import DatePicker from '@/components/ui/DatePicker'
 import { labelClass } from '../utils'
 import { useTasksStore } from '../_store/tasksStore'
+import { createTask } from '@/server/actions/workspace/createTask'
+import {
+    mapTaskStatusToDB,
+    mapTaskPriorityToDB,
+} from '@/modules/workspace/ui/helpers/taskStatus'
 import {
     TbPlus,
     TbCircleCheck,
@@ -21,9 +26,11 @@ import {
 import dayjs from 'dayjs'
 import uniqueId from 'lodash/uniqueId'
 import type { Task } from '../types'
+import type { TaskStatusUI, TaskPriorityUI } from '@/modules/workspace/ui/helpers/taskStatus'
 
 type AddTaskProps = {
     groupKey: string
+    projectId: string
     isCreatingTask: boolean
     onAddTaskClick: (key: string) => void
     onCreateTask: (task: Task) => void
@@ -31,24 +38,26 @@ type AddTaskProps = {
 
 const { TBody, Tr, Td } = Table
 
-const priorityList: string[] = ['Low', 'Medium', 'High']
-
-const statusList: string[] = ['Pending', 'In Progress']
+const priorityList: TaskPriorityUI[] = ['Low', 'Medium', 'High']
+const statusList: TaskStatusUI[] = ['Pending', 'In progress', 'Completed']
 
 const AddTask = ({
     groupKey,
+    projectId,
     isCreatingTask,
     onAddTaskClick,
     onCreateTask,
 }: AddTaskProps) => {
     const inputRef = useRef<HTMLInputElement>(null)
+    const descriptionRef = useRef<HTMLTextAreaElement>(null)
 
     const [focused, setFocused] = useState(false)
-
-    const [status, setStatus] = useState('')
-    const [priority, setPriority] = useState('')
+    const [status, setStatus] = useState<TaskStatusUI | ''>('')
+    const [priority, setPriority] = useState<TaskPriorityUI | ''>('')
     const [assignee, setAssignee] = useState('')
     const [dueDate, setDuedate] = useState<number | null>(null)
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState<string | null>(null)
 
     const { boardMembers } = useTasksStore()
 
@@ -58,26 +67,51 @@ const AddTask = ({
         }
     }, [isCreatingTask])
 
-    const handleCreateClick = () => {
-        const task: Task = {
-            id: uniqueId('task_'),
-            name: inputRef.current?.value || 'Untitled task',
-            progress: status || statusList[0],
+    const handleCreateClick = async () => {
+        const title = inputRef.current?.value?.trim()
+        if (!title) {
+            inputRef.current?.focus()
+            return
+        }
+
+        const resolvedStatus = (status || 'Pending') as TaskStatusUI
+        const resolvedPriority = (priority || 'Low') as TaskPriorityUI
+
+        setLoading(true)
+        setError(null)
+
+        const result = await createTask({
+            projectId: projectId || undefined,
+            title,
+            description: descriptionRef.current?.value?.trim() || undefined,
+            status: mapTaskStatusToDB(resolvedStatus),
+            priority: mapTaskPriorityToDB(resolvedPriority),
+            dueDate: dueDate ? dayjs.unix(dueDate).toISOString() : undefined,
+        })
+
+        setLoading(false)
+
+        if (!result.success) {
+            setError(result.error)
+            return
+        }
+
+        // Optimistic update: create a UI-compatible task object
+        const uiTask: Task = {
+            id: result.task.id,
+            name: result.task.title,
+            progress: resolvedStatus,
             assignee: {
                 id: assignee,
-                name:
-                    boardMembers.find((member) => member.id === assignee)
-                        ?.name || '',
-                img:
-                    boardMembers.find((member) => member.id === assignee)
-                        ?.img || '',
+                name: boardMembers.find((m) => m.id === assignee)?.name || '',
+                img: boardMembers.find((m) => m.id === assignee)?.img || '',
             },
-            priority: priority || priorityList[0],
+            priority: resolvedPriority,
             dueDate,
             checked: false,
         }
 
-        onCreateTask(task)
+        onCreateTask(uiTask)
         setStatus('')
         setPriority('')
         setAssignee('')
@@ -102,13 +136,21 @@ const AddTask = ({
                                         <TbCircleCheck />
                                     </Td>
                                     <Td className="w-[500px]">
-                                        <input
-                                            ref={inputRef}
-                                            className="outline-0 font-semibold w-full heading-text bg-transparent"
-                                            placeholder="Enter task name"
-                                            onFocus={() => setFocused(true)}
-                                            onBlur={() => setFocused(false)}
-                                        />
+                                        <div className="flex flex-col gap-1">
+                                            <input
+                                                ref={inputRef}
+                                                className="outline-0 font-semibold w-full heading-text bg-transparent"
+                                                placeholder="Enter task name"
+                                                onFocus={() => setFocused(true)}
+                                                onBlur={() => setFocused(false)}
+                                            />
+                                            <textarea
+                                                ref={descriptionRef}
+                                                className="outline-0 text-sm w-full bg-transparent resize-none text-gray-500 placeholder-gray-400"
+                                                placeholder="Description (optional)"
+                                                rows={1}
+                                            />
+                                        </div>
                                     </Td>
                                     <Td className="w-[150px]">
                                         <Dropdown
@@ -118,9 +160,7 @@ const AddTask = ({
                                                         <Tag
                                                             className={`${
                                                                 status
-                                                                    ? labelClass[
-                                                                          status
-                                                                      ]
+                                                                    ? labelClass[status]
                                                                     : ''
                                                             }`}
                                                         >
@@ -136,18 +176,18 @@ const AddTask = ({
                                             }
                                             placement="bottom-end"
                                         >
-                                            {statusList.map((status) => (
+                                            {statusList.map((s) => (
                                                 <Dropdown.Item
-                                                    key={status}
-                                                    eventKey={status}
-                                                    onSelect={setStatus}
+                                                    key={s}
+                                                    eventKey={s}
+                                                    onSelect={() => setStatus(s)}
                                                 >
                                                     <div className="flex items-center">
                                                         <Badge
-                                                            innerClass={`${labelClass[status]}`}
+                                                            innerClass={`${labelClass[s]}`}
                                                         />
                                                         <span className="ml-2 rtl:mr-2">
-                                                            {status}
+                                                            {s}
                                                         </span>
                                                     </div>
                                                 </Dropdown.Item>
@@ -162,9 +202,7 @@ const AddTask = ({
                                                         <Tag
                                                             className={`${
                                                                 priority
-                                                                    ? labelClass[
-                                                                          priority
-                                                                      ]
+                                                                    ? labelClass[priority]
                                                                     : ''
                                                             }`}
                                                         >
@@ -180,18 +218,18 @@ const AddTask = ({
                                             }
                                             placement="bottom-end"
                                         >
-                                            {priorityList.map((priority) => (
+                                            {priorityList.map((p) => (
                                                 <Dropdown.Item
-                                                    key={priority}
-                                                    eventKey={priority}
-                                                    onSelect={setPriority}
+                                                    key={p}
+                                                    eventKey={p}
+                                                    onSelect={() => setPriority(p)}
                                                 >
                                                     <div className="flex items-center">
                                                         <Badge
-                                                            innerClass={`${labelClass[priority]}`}
+                                                            innerClass={`${labelClass[p]}`}
                                                         />
                                                         <span className="ml-2 rtl:mr-2">
-                                                            {priority}
+                                                            {p}
                                                         </span>
                                                     </div>
                                                 </Dropdown.Item>
@@ -231,7 +269,7 @@ const AddTask = ({
                                         </div>
                                     </Td>
                                     <Td className="py-1">
-                                        <div className="flex items-center justify-between">
+                                        <div className="flex items-center justify-between gap-2">
                                             <Dropdown
                                                 placement="bottom"
                                                 renderTitle={
@@ -243,10 +281,8 @@ const AddTask = ({
                                                                     size="sm"
                                                                     src={
                                                                         boardMembers.find(
-                                                                            (
-                                                                                member,
-                                                                            ) =>
-                                                                                member.id ===
+                                                                            (m) =>
+                                                                                m.id ===
                                                                                 assignee,
                                                                         )?.img
                                                                     }
@@ -254,10 +290,8 @@ const AddTask = ({
                                                                 <span className="font-bold heading-text">
                                                                     {
                                                                         boardMembers.find(
-                                                                            (
-                                                                                member,
-                                                                            ) =>
-                                                                                member.id ===
+                                                                            (m) =>
+                                                                                m.id ===
                                                                                 assignee,
                                                                         )?.name
                                                                     }
@@ -284,33 +318,35 @@ const AddTask = ({
                                                             )
                                                         }
                                                     >
-                                                        <div className="flex items-center justify-between">
-                                                            <div className="flex items-center">
-                                                                <Avatar
-                                                                    shape="circle"
-                                                                    size={22}
-                                                                    src={
-                                                                        member.img
-                                                                    }
-                                                                />
-                                                                <span className="ml-2 rtl:mr-2">
-                                                                    {
-                                                                        member.name
-                                                                    }
-                                                                </span>
-                                                            </div>
+                                                        <div className="flex items-center">
+                                                            <Avatar
+                                                                shape="circle"
+                                                                size={22}
+                                                                src={member.img}
+                                                            />
+                                                            <span className="ml-2 rtl:mr-2">
+                                                                {member.name}
+                                                            </span>
                                                         </div>
                                                     </Dropdown.Item>
                                                 ))}
                                             </Dropdown>
 
-                                            <Button
-                                                size="sm"
-                                                variant="solid"
-                                                onClick={handleCreateClick}
-                                            >
-                                                Create
-                                            </Button>
+                                            <div className="flex flex-col items-end gap-1">
+                                                {error && (
+                                                    <span className="text-red-500 text-xs">
+                                                        {error}
+                                                    </span>
+                                                )}
+                                                <Button
+                                                    size="sm"
+                                                    variant="solid"
+                                                    loading={loading}
+                                                    onClick={handleCreateClick}
+                                                >
+                                                    Create
+                                                </Button>
+                                            </div>
                                         </div>
                                     </Td>
                                 </Tr>

@@ -1,0 +1,53 @@
+{
+  // ─── Exclusiones de indexado ─────────────────────────────────────────────────
+  "files.exclude": {
+    "node_modules": true,
+    ".next": true,
+    "dist": true,
+    "build": true,
+    "coverage": true
+  },
+  "search.exclude": {
+    "node_modules": true,
+    ".next": true,
+    "dist": true,
+    "build": true,
+    "coverage": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.next/**": true,
+    "**/dist/**": true,
+    "**/build/**": true
+  },
+
+  // ─── TypeScript ──────────────────────────────────────────────────────────────
+  "typescript.tsserver.maxTsServerMemory": 3072,
+  "typescript.disableAutomaticTypeAcquisition": true,
+  "typescript.suggest.autoImports": true,
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "typescript.tsserver.experimental.enableProjectDiagnostics": false,
+
+  // ─── Editor ──────────────────────────────────────────────────────────────────
+  "editor.minimap.enabled": false,
+  "editor.renderWhitespace": "none",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // ─── Extensiones ─────────────────────────────────────────────────────────────
+  "extensions.autoUpdate": false,
+
+  // ─── Tailwind CSS 4 ──────────────────────────────────────────────────────────
+  "tailwindCSS.experimental.classRegex": [
+    ["clsx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+    ["cn\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+  ],
+
+  // ─── Drizzle / SQL ───────────────────────────────────────────────────────────
+  "[sql]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}
