@@ -87,15 +87,15 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 
 **Fase 36 — Schema + Módulo Workspace/Tasks**
 
-- [ ] Tabla `tasks` asociada a `projects`
-- [ ] Kanban funcional con datos reales
-- [ ] Estados: todo/doing/done
+- [x] Tabla `tasks` asociada a `projects`
+- [/] Kanban funcional con datos reales (Pendiente: DT-002 Scrum Board)
+- [x] Estados: todo/doing/done (List View conectada a DB real)
 
 **Fase 37 — Governance Real**
 
-- [ ] `audit_logs` conectado a DB
-- [ ] Registro automático de mutaciones CRM
-- [ ] UI de audit logs con datos reales
+- [x] `audit_logs` conectado a DB (activityLogger en CRM y Workspace)
+- [x] Registro automático de mutaciones CRM
+- [ ] UI de audit logs con datos reales (Visualización en Governance > Audit Logs)
 
 ---
 
@@ -166,7 +166,7 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 Consulta el [**Registro de Deuda Técnica**](file:///c:/clg-soft/docs/technical-debt.md) para el detalle de hallazgos y planes de remediación.
 
 **Resumen de Pendientes:**
-- DT-001: Mapping UI ↔ DB en IssueBody (Workspace).
+- [x] DT-001: Mapping UI ↔ DB en IssueBody (Workspace) — Resuelto en Fase 37.
 - `delete()` hard delete en `CustomersRepository`.
 - `workspace.repository.ts` sin implementación real.
 - `governance.repository.ts` sin implementación real.

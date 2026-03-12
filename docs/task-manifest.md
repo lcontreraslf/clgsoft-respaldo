@@ -342,12 +342,12 @@
 
 ## Deuda Técnica Registrada
 
-### DT-001 — Mapping UI ↔ DB en IssueBody (workspace)
+### DT-001 — Mapping UI ↔ DB en IssueBody (workspace) [x]
 - **Archivo:** src/modules/workspace/ui/projects/tasks/[id]/_components/IssueBody.tsx
 - **Detectado:** Fase 41.6 — Marzo 2026
-- **Descripción:** IssueStatus/IssuePriority usan literales UI ('Pending', 'In progress', 'Completed') que no coinciden con valores del schema DB ('todo', 'doing', 'done'). Sin impacto actual porque workspace usa mocks.
-- **Acción requerida:** Crear mapper explícito DB → UI en workspace.service.ts al migrar workspace a Drizzle real.
-- **Bloqueante para:** Fase 35/36 — migración workspace a DB real.
+- **Descripción:** IssueStatus/IssuePriority usan literales UI ('Pending', 'In progress', 'Completed') que no coinciden con valores del schema DB ('todo', 'doing', 'done').
+- **Resolución:** Implementado `mapTasksToGroups` centralizado en `taskStatus.ts` (Fase 37).
+- **Acción requerida:** Ninguna.
 
 ---
 _Última actualización: 11 de Marzo 2026 - Fase 35: Conexión Real Workspace/Projects (4 sub-fases) completada exitosamente._
@@ -368,4 +368,12 @@ _Última actualización: 11 de Marzo 2026 - Fase 35: Conexión Real Workspace/Pr
 - **Bloqueante para:** Fase 38 — Kanban/Scrum Board con DB real.
 
 ---
-_Última actualización: 11 de Marzo 2026 - DT-002 registrado. Scrum Board bloqueante para Fase 38._
+_Última actualización: 12 de Marzo 2026 - Fase 37 parcial: Tasks CRUD real y Governance Audit Logs inicializado._
+
+## Fase 37 — Tasks CRUD Real & Governance Base ✅
+
+- [x] Sub-fase 37.1: Conexión de Tasks a DB real en List View [x]
+- [x] Sub-fase 37.2: Server Action `createTask` con validación Zod y activityLogger [x]
+- [x] Sub-fase 37.3: Centralización de mappers DB ↔ UI en `taskStatus.ts` (Resolución DT-001) [x]
+- [x] Sub-fase 37.4: Eliminación de archivos duplicados y limpieza de tipos `any` [x]
+- [x] Sub-fase 37.5: Optimizaciones de IDE (.vscode) y DX (scripts/dev.ts) [x]
