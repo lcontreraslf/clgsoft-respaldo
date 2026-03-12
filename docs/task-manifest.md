@@ -351,3 +351,21 @@
 
 ---
 _Última actualización: 11 de Marzo 2026 - Fase 35: Conexión Real Workspace/Projects (4 sub-fases) completada exitosamente._
+
+## Fase 35 — Workspace Projects conectado a DB real ✅
+
+- [x] Sub-fase 35.1: project-list/page.tsx conectado a workspaceService.getProjects(ctx) [x]
+- [x] Sub-fase 35.2: tasks/page.tsx conectado a workspaceService.getTasks(ctx) con mapper TaskContract → Groups [x]
+- [x] Sub-fase 35.3: project-details conectado a getProjectById, NotFound para proyectos inexistentes [x]
+- [x] Sub-fase 35.4: server action createProject con validación Zod, audit log y redirect [x]
+
+## Deuda Técnica Registrada
+
+### DT-002 — Scrum Board con datos mock
+- **Detectado:** Fase 36 (descartada) — Marzo 2026
+- **Descripción:** El scrum board usa Columns = Record<string, Ticket[]> con estructura rica (cover, attachments, comments, members por ticket) incompatible con el schema DB actual de tasks. Migrar ahora sería conectar datos reales a una UI diseñada para mocks con 80% de campos vacíos.
+- **Acción requerida:** Extender schema tasks con board_column (varchar) antes de migrar. Crear mapper TaskContract[] → Columns agrupando por board_column.
+- **Bloqueante para:** Fase 38 — Kanban/Scrum Board con DB real.
+
+---
+_Última actualización: 11 de Marzo 2026 - DT-002 registrado. Scrum Board bloqueante para Fase 38._

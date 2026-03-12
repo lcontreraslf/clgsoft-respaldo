@@ -39,169 +39,158 @@ El proyecto ha superado la fase de prototipado y cuenta con una base sólida par
 
 ---
 
-## 3. Fase Actual — MVP Productivo (Etapa 1)
+## 3. Flujo de Desarrollo — Valor por Etapa
 
-> **Principio rector:** "Un software con 3 módulos completos y usuarios reales
-> vale más que 8 módulos a medio terminar. Construir para el caso real,
-> no para el caso imaginario."
+> **Principio rector:** Completar flujos verticales de negocio antes de optimizar infraestructura.
+> Un flujo Cliente → Proyecto → Tarea funcionando con usuarios reales vale más que 10 módulos a medio conectar.
 
-### Estado Actual del Proyecto (Post Fase 31)
-
-#### Base consolidada
-
-- ✅ Arquitectura modular limpia
-- ✅ Identidad CLG Soft aplicada
-- ✅ Multi-tenancy implementado
-- ✅ Auth.js y Drizzle ORM instalados
-- ✅ Patrón page → service → repository → DB funcionando en producción
-- ✅ Primer flujo completo CRM validado end-to-end con datos reales
-- ✅ `USE_DB=true` activo y estable
-
----
-
-#### Etapa 1 — Conectar la DB (Completada)
-
-**Fase 39 — Soft delete en CustomersRepository.delete()**
-
-- ✅ Implementar borrado lógico
-- ✅ Actualizar listados para omitir registros eliminados (isNull deletedAt)
-
-**Fase 40 roadmap — Login real con Auth.js (eliminar bypasses de desarrollo) — PENDIENTE**
-
-- [ ] Remover bypass hardcodeado
-- [ ] Conectar Auth.js a DB
-- [ ] Sesiones reales de usuario
-
-**Fase 41 roadmap — CRUD completo CRM desde UI conectado a DB — PENDIENTE**
-
-- [ ] Conectar actions de UI a endpoint o repository DB
-- [ ] Validar UI
-- [ ] Auditoría de base de datos a nivel de tabla
-
----
-
-#### Etapa 2 — Expansión de Dominio
-
-**Fase 35 — Schema + Módulo Workspace/Projects**
-
-- ✅ Repositorio Drizzle real implementado
-- [ ] CRUD proyectos con miembros (Service y UI conectados a DB PENDIENTE)
-
-**Fase 36 — Schema + Módulo Workspace/Tasks**
-
-- ✅ Repositorio Drizzle real implementado
-- [ ] Kanban funcional con datos reales (PENDIENTE)
-- [ ] Estados: todo/doing/done
-
-**Fase 37 — Governance Real**
-
-- ✅ Repositorio Drizzle real implementado
-- [ ] Registro automático de mutaciones CRM (Conexión PENDIENTE)
-- [ ] UI de audit logs con datos reales (PENDIENTE)
-
----
-
-#### Etapa 3 — Hardening para Producción
-
-**Fase 38 — Seguridad**
-
-- [ ] Fix endpoints auth (forgot/reset/sign-up)
-- [ ] Zod en todos los endpoints API
-- [ ] `requireOrganizationContext()` en todas las páginas
-
-**Fase 39 — Observabilidad**
-
-- [ ] Logging estructurado real
-- [ ] Rate limiting en APIs
-- [ ] Manejo de errores consistente
-
-**Fase 40 — Deployment**
-
-- [ ] Variables de entorno de producción
-- [ ] Docker + Kamal configurado
-- [ ] CI/CD pipeline
-- [ ] Primer deploy real
-
----
-
-#### Etapa 4 — Producto (Con Usuarios Reales)
-
-**Fase 41+ — Time Entries**
-
-- [ ] Tabla `time_entries`
-- [ ] Registro de horas por proyecto/tarea
-- [ ] Reportes de tiempo por cliente
-
-**Fase 42+ — Documents**
-
-- [ ] Tabla `documents`
-- [ ] Storage real (R2/S3)
-- [ ] Archivos por cliente y proyecto
-
-**Fase 43+ — Billing (Diferenciador Chile)**
-
-- [ ] Cotizaciones
-- [ ] Facturas electrónicas DTE/SII
-- [ ] Seguimiento de pagos
-
-**Fase 44+ — Events Outbox**
-
-- [ ] Tabla `events_outbox`
-- [ ] Emails y notificaciones
-- [ ] Webhooks
-
----
-
-#### Regla de Oro para Cada Fase
-
+### Regla de Oro para Cada Fase
 > Cada fase debe terminar con:
->
 > - ✅ `npm run typecheck` sin errores
 > - ✅ `npm run build` exitoso
-> - ✅ Flujo funcional end-to-end verificado
+> - ✅ Flujo funcional end-to-end verificado manualmente
 > - ✅ Commiteado en GitHub
+
+---
+
+## ETAPA 1 — Base Consolidada ✅ COMPLETADA
+
+- ✅ Arquitectura modular limpia (page → service → repository → db)
+- ✅ Multi-tenancy con organizationId obligatorio en todas las capas
+- ✅ Auth.js v5 + Drizzle ORM + Neon PostgreSQL operativos
+- ✅ Módulo CRM completo con datos reales (clientes CRUD + audit log)
+- ✅ Auditorías Codex Fase 40 + Antigravity Fase 41: codebase sin any, tipado estricto
+- ✅ Repositorios workspace y governance con Drizzle real implementados
+- ✅ Fase 35: project-list, tasks, project-details y createProject conectados a DB
+
+---
+
+## ETAPA 2 — Flujo Cliente → Proyecto → Tarea (En Curso)
+
+### Fase 36 — Completar flujo Cliente ↔ Proyecto
+
+**Objetivo:** Un usuario puede crear un proyecto asociado a un cliente y ver esa relación en ambas direcciones.
+
+- [ ] Selector de cliente (`client_id`) en formulario de creación de proyecto
+- [ ] En detalle de cliente CRM: sección con proyectos asociados al cliente
+- [ ] En detalle de proyecto: mostrar cliente asociado y tareas del proyecto
+- [ ] Migrar project-details para mostrar datos reales completos (nombre, estado, fechas, cliente)
+
+### Fase 37 — Tasks CRUD real
+
+**Objetivo:** Un usuario puede gestionar tareas dentro de un proyecto desde la UI con persistencia real.
+
+- [ ] Crear tarea desde UI con project_id obligatorio y validación Zod
+- [ ] Editar tarea (título, descripción, status, priority, dueDate)
+- [ ] Eliminar tarea con soft delete (deletedAt)
+- [ ] Cambio de status desde lista de tareas sin entrar al detalle
+- [ ] Conectar tasks/[id] (issue detail) a DB real — resuelve DT-001 (mapping UI ↔ DB)
+
+### Fase 38 — Kanban/Scrum Board con DB real
+
+**Objetivo:** El scrum board refleja las tareas reales de la DB con persistencia de columnas.
+
+- [ ] Extender schema tasks con columna board_column (varchar, texto libre para nombre de columna)
+- [ ] Migrar scrum-board/page.tsx a datos reales usando workspaceService.getTasks(ctx)
+- [ ] Crear mapper TaskContract[] → Columns agrupando por board_column
+- [ ] Persistir cambios de columna (drag & drop) en DB via server action
+- [ ] Resuelve DT-002 (Scrum Board con datos mock)
+
+---
+
+## ETAPA 3 — Trazabilidad y Governance
+
+### Fase 39 — Audit Logs UI conectada a DB
+
+**Objetivo:** Los administradores ven en tiempo real las acciones realizadas en su organización.
+
+- [ ] Crear mapper AuditLog[] → UIAuditLog[] agrupando registros por día (createdAt)
+- [ ] Conectar audit-logs/page.tsx a governanceService.getLogs(ctx) reemplazando getLogsMock
+- [ ] Actualizar getLogs.tsx server action para usar DB real con paginación
+- [ ] Validar que mutaciones de CRM y Projects aparecen correctamente en la UI
+- [ ] Manejar estado vacío (organización sin logs aún)
+
+### Fase 40 — Governance completo
+
+**Objetivo:** Todas las mutaciones críticas del sistema quedan registradas automáticamente.
+
+- [ ] Registrar automáticamente mutaciones de Tasks en audit_logs
+- [ ] Compliance y Policies pages con contenido real o placeholder productivo
+- [ ] Verificar cobertura de audit log en todos los módulos activos
+
+---
+
+## ETAPA 4 — Valor Diferencial Chile
+
+### Fase 41 — Time Entries
+
+**Objetivo:** Registro de horas trabajadas por proyecto y tarea — núcleo del valor SaaS.
+
+- [ ] Tabla time_entries conectada a projects y tasks (schema ya definido en saas-b2b-core.md)
+- [ ] UI para registrar horas: inicio, fin, duración, notas
+- [ ] Reporte de tiempo por cliente y por proyecto
+- [ ] Total de horas como métrica en project-details
+
+### Fase 42 — Documents
+
+**Objetivo:** Archivos adjuntos por cliente y proyecto con storage real.
+
+- [ ] Tabla documents con storage_provider y storage_key
+- [ ] Integración con Cloudflare R2 o AWS S3
+- [ ] Upload de archivos desde detalle de cliente y proyecto
+- [ ] Listado y descarga de documentos por entidad
+
+### Fase 43 — Billing Chile
+
+**Objetivo:** Cotizaciones y facturación electrónica compatible con SII Chile.
+
+- [ ] Módulo de cotizaciones asociadas a clientes y proyectos
+- [ ] Generación de facturas electrónicas DTE formato SII
+- [ ] Seguimiento de estado de pagos
+- [ ] Historial de facturación por cliente
+
+---
+
+## ETAPA 5 — Producción
+
+### Fase 44 — Login real con Auth.js
+
+**Objetivo:** Eliminar todos los bypasses de desarrollo y conectar sesiones reales.
+
+- [ ] Remover bypass hardcodeado de autenticación
+- [ ] Conectar Auth.js v5 a tabla users en DB
+- [ ] Sesiones reales con JWT persistido
+- [ ] Flujo completo: registro → login → sesión → logout
+
+### Fase 45 — Hardening Pre-producción
+
+**Objetivo:** Estabilización técnica antes del primer deploy real.
+
+- [ ] Rate limiting en APIs y endpoints de autenticación
+- [ ] CI/CD pipeline con db:migrate automático
+- [ ] Backup automático diario PostgreSQL (Neon snapshots)
+- [ ] Variables de entorno auditadas para producción
+- [ ] Observabilidad: logs estructurados con sistema de monitoreo
+
+### Fase 46 — Primer Deploy Real
+
+**Objetivo:** Plataforma accesible para primeros usuarios reales.
+
+- [ ] Docker + Kamal configurado para producción
+- [ ] Dominio personalizado con SSL
+- [ ] Smoke tests post-deploy
+- [ ] Onboarding del primer tenant real
 
 ---
 
 ## Deuda Técnica
 
-**Resueltos:**
-- ✅ `delete()` hard delete en `CustomersRepository`
-- ✅ `workspace.repository.ts` con implementación real Drizzle
-- ✅ `governance.repository.ts` con implementación real Drizzle
-- ~~`as unknown as` en factory CRM~~ ✅
-- ~~`as any` en activityLogger~~ ✅
-- ~~`organizationId` ignorado en MockCustomersRepository~~ ✅
+Consulta el [**Registro de Deuda Técnica**](file:///c:/clg-soft/docs/technical-debt.md) para el detalle completo.
 
-**Pendientes próxima sesión:**
-- 🔴 DT-001: Mapping UI ↔ DB en IssueBody (workspace) — PENDIENTE, bloqueante para migración workspace a DB
+**Pendientes:**
+- 🔴 DT-001: Mapping UI ↔ DB en IssueBody (workspace) — bloqueante para Fase 37
+- 🔴 DT-002: Scrum Board con datos mock — bloqueante para Fase 38. El scrum board usa Columns = Record<string, Ticket[]> con estructura rica (cover, attachments, comments por ticket) incompatible con el schema DB actual. Requiere extender tasks con board_column antes de migrar.
 
 ---
 
-## 4. Fase Hardening / Pre-Producción
-
-**Prioridad:** Estabilización y optimización técnica una vez validado el dominio de producto.
-
-- [ ] **Migraciones:** Pipelines de CI/CD para herramientas de migración (`db:migrate`).
-- [ ] **Backup:** Estrategia de snapshots automáticos diarios en PostgreSQL.
-- [ ] **Observabilidad:** Logs estructurados con sistemas de monitoreo.
-- [ ] **Rate Limiting:** Protección contra abuso en APIs y autenticación.
-- [ ] **Storage R2/S3:** Persistencia de archivos de clientes en la nube.
-
----
-
-## 5. Fase de Producción y Escalamiento
-
-- **Feature Flags:** Control de accesos según el plan del tenant.
-- **Cuotas de Uso:** Límites de negocio por organización.
-- **Background Jobs:** BullMQ para procesamiento asíncrono pesado.
-
----
-
-## 6. Regla de Oro del Desarrollador
-
-> **"La prioridad es usar la arquitectura validada para construir producto. Las optimizaciones y el hardening no deben preceder a la validación del dominio real."**
-
----
-
-_Última actualización: 11 de Marzo 2026 - Fases 40-41: Auditorías Codex & Antigravity completadas. Repositorios workspace y governance con Drizzle real._
+_Última actualización: 11 de Marzo 2026 - Fase 35 completada. Roadmap reordenado por flujo de valor Cliente → Proyecto → Tarea._
